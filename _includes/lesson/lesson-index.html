@@ -2,13 +2,13 @@
 {% assign current_lang = page.lang | default: site.default_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 
-<div class="lesson-timetable-bar" id="lesson-timetable-bar">
-  <span class="lesson-timetable-title">
+<div class="lesson-index-bar" id="lesson-index-bar">
+  <span class="lesson-index-title">
     {% include icon.html name="calendar-check-o" %} {{ locale.ui.syllabus_nav | default: "Syllabus Navigation" }}:
   </span>
-  <div class="lesson-timetable-links" id="lesson-timetable-links"></div>
+  <div class="lesson-index-links" id="lesson-index-links"></div>
   {% if page.lecture_notes_url %}
-  <a href="{{ page.lecture_notes_url | relative_url }}" class="btn btn-xs btn-info lesson-timetable-cta">
+  <a href="{{ page.lecture_notes_url | relative_url }}" class="btn btn-xs btn-info lesson-index-cta">
     {% include icon.html name="file-text-o" %} {{ locale.ui.lecture_notes_page | default: locale.ui.lecture_notes | default: "Lecture Notes" }}
   </a>
   {% endif %}

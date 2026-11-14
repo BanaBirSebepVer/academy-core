@@ -1,8 +1,9 @@
 ---
-title: "Final Project"
+layout: lesson/grading
+title: Final Project
 percentage: 50
-section_type: "exam"
 order: 2
+sitemap: false
 ---
 
 This is a collaborative group capstone, though each student receives an individual grade. Each member must author and publish at least **10 original articles** and submit documentation.

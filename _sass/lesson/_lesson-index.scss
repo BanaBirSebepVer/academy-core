@@ -1,6 +1,6 @@
 /**
  * Lesson Timetable & Single Course Components
- * Handles the lesson timetable quick navigation bar, schedule links,
+ * Handles the lesson index quick navigation bar, schedule links,
  * scope & goals box, and course material download cards
  * Uses color variables from color.css
  */
@@ -8,7 +8,7 @@
 /* ===================================================
    LESSON TIMETABLE / QUICK NAV BAR
    =================================================== */
-.lesson-timetable-bar {
+.lesson-index-bar {
   background: var(--bg-alt);
   border-bottom: 1px solid var(--border-main);
   padding: 12px 40px;
@@ -18,7 +18,7 @@
   align-items: center;
 }
 
-.lesson-timetable-title {
+.lesson-index-title {
   font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
@@ -27,34 +27,34 @@
   margin-right: 5px;
 }
 
-.lesson-timetable-title i {
+.lesson-index-title i {
   color: var(--primary);
 }
 
-.lesson-timetable-cta {
+.lesson-index-cta {
   margin-left: auto;
 }
 
-.lesson-timetable-links {
+.lesson-index-links {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
 
-.lesson-timetable-links .btn {
+.lesson-index-links .btn {
   transition: all 0.2s ease;
 }
 
-.lesson-timetable-links .btn.active,
-.lesson-timetable-bar .btn.active {
+.lesson-index-links .btn.active,
+.lesson-index-bar .btn.active {
   background-color: var(--primary);
   color: var(--text-inverse);
   border-color: var(--primary);
 }
 
-.lesson-timetable-links .btn:hover,
-.lesson-timetable-bar .btn:hover {
+.lesson-index-links .btn:hover,
+.lesson-index-bar .btn:hover {
   border-color: var(--primary);
   color: var(--text-main);
 }

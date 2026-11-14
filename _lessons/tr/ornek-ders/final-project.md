@@ -1,8 +1,9 @@
 ---
-title: "Final Projesi"
+layout: lesson/grading
+title: Final Projesi
 percentage: 50
-section_type: "exam"
 order: 2
+sitemap: false
 ---
 
 Bu bir grup projesi olacak ama herkes bireysel olarak not alacak. Her üye **10 içerik** yazmalı ve bunları sisteme yüklemelidir.

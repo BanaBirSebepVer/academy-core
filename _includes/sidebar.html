@@ -23,7 +23,7 @@
 {% assign profile_image = index_page.image | default: index_page.avatar | default: site.avatar | default: "/assets/images/default-avatar.svg" %}
 {% assign profile_institution = index_page.institution | default: site.institution %}
 {% if profile_institution == nil or profile_institution == "" %}
-  {% assign first_lesson = site.lessons | where: "lang", current_lang | first %}
+  {% assign first_lesson = site.lessons | where: "lang", current_lang | where: "layout", "lesson/single" | first %}
   {% assign profile_institution = first_lesson.institution %}
 {% endif %}
 

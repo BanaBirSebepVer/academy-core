@@ -1,16 +1,12 @@
 ---
-title: "Hafta 1"
-topic: "Dijital Gazetecilik ve Web Etiğine Giriş"
-duty: "Grup oluşturma, portalın niş konseptini belirleme ve hedef kitleyi tanımlama."
-practice: "—"
+layout: lesson/week
 order: 1
-section_type: "week"
+label: Hafta 1
+topic: Dijital Gazetecilik ve Web Etiğine Giriş
+reading: —
+sitemap: false
 ---
 
 Dijital gazeteciliğin evrimi, geleneksel medyadan dijital haberciliğe geçiş süreçleri ve internet ortamında gazetecilik etik ilkeleri ele alınır.
 
-#### Haftalık Hedefler ve Uygulama Detayları
-
-- **Konu Başlığı:** Dijital Gazetecilik ve Web Etiğine Giriş
-- **Uygulama Modülü:** —
-- **Görev:** Grup oluşturma, portalın niş konseptini belirleme ve hedef kitleyi tanımlama.
+**Görev:** Grup oluşturma, portalın niş konseptini belirleme ve hedef kitleyi tanımlama.

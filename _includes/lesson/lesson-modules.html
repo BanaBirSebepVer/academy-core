@@ -1,19 +1,71 @@
-<!-- Hidden Week Content Store for Interactive Syllabus Table Accordion -->
-<div class="lesson-week-content-store" style="display: none;" aria-hidden="true">
-  {% assign path_parts = page.path | split: "/" %}
-  {% assign parts_count = path_parts.size %}
-  {% assign last_idx = parts_count | minus: 1 %}
-  {% assign dir_parts = "" | split: "" %}
-  {% for p in path_parts %}
-    {% if forloop.index0 < last_idx %}
-      {% assign dir_parts = dir_parts | push: p %}
+{% assign current_lang = page.lang | default: site.default_lang %}
+{% assign locale = site.data.locales[current_lang] %}
+{% assign path_parts = page.path | split: "/" %}
+{% assign last_idx = path_parts.size | minus: 1 %}
+{% assign dir_parts = "" | split: "" %}
+{% for p in path_parts %}
+  {% if forloop.index0 < last_idx %}
+    {% assign dir_parts = dir_parts | push: p %}
+  {% endif %}
+{% endfor %}
+{% assign course_dir = dir_parts | join: "/" | append: "/" %}
+{% assign course_docs = site.lessons | where_exp: "item", "item.path contains course_dir" %}
+
+{% if page.modules and page.modules.size > 0 %}
+<div class="lesson-modules-wrapper">
+  {% assign week_buffer = "" | split: "" %}
+  {% assign grading_buffer = "" | split: "" %}
+
+  {% for mod_filename in page.modules %}
+    {% assign expected_path = course_dir | append: mod_filename %}
+    {% assign mod = course_docs | where: "path", expected_path | first %}
+
+    {% if mod %}
+      {% if mod.layout == "lesson/week" %}
+        {% if grading_buffer.size > 0 %}
+          {% include lesson/render-grading-group.html items=grading_buffer %}
+          {% assign grading_buffer = "" | split: "" %}
+        {% endif %}
+        {% assign week_buffer = week_buffer | push: mod %}
+      {% elsif mod.layout == "lesson/grading" and mod.percentage != nil and mod.items == nil %}
+        {% if week_buffer.size > 0 %}
+          {% include lesson/render-schedule-table.html weeks=week_buffer %}
+          {% assign week_buffer = "" | split: "" %}
+        {% endif %}
+        {% assign grading_buffer = grading_buffer | push: mod %}
+      {% else %}
+        {% if week_buffer.size > 0 %}
+          {% include lesson/render-schedule-table.html weeks=week_buffer %}
+          {% assign week_buffer = "" | split: "" %}
+        {% endif %}
+        {% if grading_buffer.size > 0 %}
+          {% include lesson/render-grading-group.html items=grading_buffer %}
+          {% assign grading_buffer = "" | split: "" %}
+        {% endif %}
+
+        {% if mod.layout == "lesson/description" %}
+          {% include lesson/module-section.html module=mod type="description" %}
+        {% elsif mod.layout == "lesson/outcomes" %}
+          {% include lesson/module-section.html module=mod type="outcomes" %}
+        {% elsif mod.layout == "lesson/policy" %}
+          {% include lesson/module-section.html module=mod type="policy" %}
+        {% elsif mod.layout == "lesson/grading" %}
+          {% include lesson/module-grading.html module=mod %}
+        {% elsif mod.layout == "lesson/notes" %}
+          {% include lesson/module-section.html module=mod type="notes" %}
+        {% else %}
+          {% assign mod_type = mod.layout | split: "/" | last | default: "section" %}
+          {% include lesson/module-section.html module=mod type=mod_type %}
+        {% endif %}
+      {% endif %}
     {% endif %}
   {% endfor %}
-  {% assign course_dir = dir_parts | join: "/" | append: "/" %}
-  {% assign week_mods = site.lessons | where_exp: "item", "item.path contains course_dir" | where: "section_type", "week" | sort: "order" %}
-  {% for w in week_mods %}
-    <div id="week-content-{{ w.order }}" data-order="{{ w.order }}">
-      {{ w.content | markdownify }}
-    </div>
-  {% endfor %}
+
+  {% if week_buffer.size > 0 %}
+    {% include lesson/render-schedule-table.html weeks=week_buffer %}
+  {% endif %}
+  {% if grading_buffer.size > 0 %}
+    {% include lesson/render-grading-group.html items=grading_buffer %}
+  {% endif %}
 </div>
+{% endif %}

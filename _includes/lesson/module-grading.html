@@ -1,0 +1,50 @@
+{% assign grd_mod = include.module | default: page %}
+{% assign grd_lang = grd_mod.lang | default: page.lang | default: site.default_lang %}
+{% assign grd_locale = site.data.locales[grd_lang] %}
+{% assign grd_slug = grd_mod.path | split: "/" | last | remove: ".md" %}
+{% assign pct_format = grd_locale.ui.grading_percent_format | default: "__VALUE__%" %}
+
+{% if grd_mod.percentage != nil and grd_mod.items == nil %}
+  <blockquote class="grading-card" id="{{ grd_slug }}" data-percentage="{{ grd_mod.percentage }}">
+    <h3 id="{{ grd_mod.title | slugify }}">{{ grd_mod.title }}</h3>
+    <h4 class="grading-percent">{{ pct_format | replace: "__VALUE__", grd_mod.percentage }}</h4>
+    {{ grd_mod.content | markdownify }}
+  </blockquote>
+{% else %}
+  <section class="lesson-module lesson-module-grading" id="{{ grd_slug }}">
+    {% if grd_mod.title and grd_mod.title != "" %}
+      <h2 id="{{ grd_mod.title | slugify }}">{{ grd_mod.title }}</h2>
+    {% endif %}
+
+    {% if grd_mod.items and grd_mod.items.size > 0 %}
+      {% assign total_percentage = 0 %}
+      {% for item in grd_mod.items %}
+        {% assign item_pct = item.percentage | default: 0 | plus: 0 %}
+        {% assign total_percentage = total_percentage | plus: item_pct %}
+      {% endfor %}
+
+      {% include lesson/grading-warning.html total=total_percentage %}
+
+      <div class="grading-grid" data-total-percentage="{{ total_percentage }}">
+        {% for item in grd_mod.items %}
+          <blockquote class="grading-card" data-percentage="{{ item.percentage }}">
+            <h3 id="{{ item.title | slugify }}">{{ item.title }}</h3>
+            {% if item.percentage %}
+              <h4 class="grading-percent">{{ pct_format | replace: "__VALUE__", item.percentage }}</h4>
+            {% endif %}
+            {% if item.description %}
+              {{ item.description | markdownify }}
+            {% endif %}
+          </blockquote>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% assign trimmed_content = grd_mod.content | strip %}
+    {% if trimmed_content != "" %}
+      <div class="lesson-module-body">
+        {{ grd_mod.content | markdownify }}
+      </div>
+    {% endif %}
+  </section>
+{% endif %}

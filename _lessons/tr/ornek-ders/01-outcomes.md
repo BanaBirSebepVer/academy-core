@@ -1,7 +1,8 @@
 ---
-title: "Ders Çıktıları"
+layout: lesson/outcomes
+title: Ders Çıktıları
 order: 1
-section_type: "outcomes"
+sitemap: false
 ---
 
 Bu dersi başarıyla tamamlayan öğrenciler şunları yapabilecektir:

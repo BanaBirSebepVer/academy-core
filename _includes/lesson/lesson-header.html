@@ -65,7 +65,7 @@
     <span>{% include icon.html name="calendar" %} {{ locale.ui.term | default: "Semester" }}: {{ page.term }}</span>
     {% endif %}
     {% if page.lecture_notes_url %}
-    <a href="{{ page.lecture_notes_url | relative_url }}" class="btn btn-sm btn-archive-primary lesson-timetable-cta">
+    <a href="{{ page.lecture_notes_url | relative_url }}" class="btn btn-sm btn-archive-primary lesson-index-cta">
       {% include icon.html name="book" %} {{ locale.ui.materials_and_notes | default: "Lecture Notes & Materials" }} &rarr;
     </a>
     {% endif %}

@@ -80,13 +80,13 @@
   .cv-separator,
   .lesson-breadcrumb,
   .single-breadcrumb,
-  .lesson-timetable-bar,
+  .lesson-index-bar,
   .lesson-sidebar,
   .lesson-footer,
   .social-icons,
   .nav-multilingual-tools,
   .lesson-hero-social,
-  .lesson-timetable-cta,
+  .lesson-index-cta,
   svg.icon,
   .icon,
   .modal,
@@ -445,6 +445,7 @@
         padding: 4pt 6pt !important;
         font-size: 10pt !important;
         text-align: left !important;
+        vertical-align: top !important;
       }
 
       th {
@@ -452,6 +453,28 @@
         background: #f0f0f0 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+    }
+
+    table.lesson-schedule-table {
+      page-break-inside: auto !important;
+      break-inside: auto !important;
+
+      thead {
+        display: table-header-group !important;
+      }
+
+      tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      td:first-child {
+        white-space: nowrap !important;
+      }
+
+      .lesson-week-details p:last-child {
+        margin-bottom: 0 !important;
       }
     }
 

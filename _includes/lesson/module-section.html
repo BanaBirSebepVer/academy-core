@@ -1,0 +1,11 @@
+{% assign sec_mod = include.module | default: page %}
+{% assign sec_type = include.type | default: "section" %}
+{% assign sec_slug = sec_mod.path | split: "/" | last | remove: ".md" %}
+<section class="lesson-module lesson-module-{{ sec_type }}" id="{{ sec_slug }}">
+  {% if sec_mod.title and sec_mod.title != "" %}
+    <h2 id="{{ sec_mod.title | slugify }}">{{ sec_mod.title }}</h2>
+  {% endif %}
+  <div class="lesson-module-body">
+    {{ sec_mod.content | markdownify }}
+  </div>
+</section>

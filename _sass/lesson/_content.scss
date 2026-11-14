@@ -147,6 +147,20 @@
   background: var(--primary-light);
 }
 
+.lesson-markdown table.lesson-schedule-table td {
+  vertical-align: top;
+}
+
+.lesson-markdown table.lesson-schedule-table td:first-child {
+  width: auto;
+  min-width: 95px;
+  white-space: nowrap;
+}
+
+.lesson-markdown table.lesson-schedule-table .lesson-week-details p:last-child {
+  margin-bottom: 0;
+}
+
 /* ===================================================
    LESSON CALLOUTS: WARNING & INFORMATION BOXES
    =================================================== */

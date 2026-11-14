@@ -1,0 +1,24 @@
+{% assign current_lang = page.lang | default: site.default_lang %}
+{% assign locale = site.data.locales[current_lang] %}
+{% assign sorted_weeks = include.weeks | sort: "order" %}
+{% if sorted_weeks.size > 0 %}
+{% assign schedule_title = locale.ui.weekly_schedule | default: "Weekly Schedule" %}
+<section class="lesson-module lesson-module-schedule" id="weekly-schedule">
+  <h2 id="{{ schedule_title | slugify }}">{{ schedule_title }}</h2>
+  <table class="lesson-schedule-table">
+    <thead>
+      <tr>
+        <th>{{ locale.ui.week_label | default: "Week / Label" }}</th>
+        <th>{{ locale.ui.topic | default: "Topic" }}</th>
+        <th>{{ locale.ui.reading_assignment | default: "Reading / Assignment" }}</th>
+        <th>{{ locale.ui.schedule_details | default: "Details" }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for w in sorted_weeks %}
+        {% include lesson/module-week.html module=w %}
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}

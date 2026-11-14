@@ -1,0 +1,21 @@
+{% assign current_lang = page.lang | default: site.default_lang %}
+{% assign locale = site.data.locales[current_lang] %}
+{% assign sorted_grading = include.items | sort: "order" %}
+{% if sorted_grading.size > 0 %}
+  {% assign group_title = locale.ui.grading_nav | default: locale.ui.grading | default: "Exams & Grading" %}
+  {% assign total_percentage = 0 %}
+  {% for item in sorted_grading %}
+    {% assign item_pct = item.percentage | default: 0 | plus: 0 %}
+    {% assign total_percentage = total_percentage | plus: item_pct %}
+  {% endfor %}
+
+  <section class="lesson-module lesson-module-grading" id="grading">
+    <h2 id="{{ group_title | slugify }}">{{ group_title }}</h2>
+    {% include lesson/grading-warning.html total=total_percentage %}
+    <div class="grading-grid" data-total-percentage="{{ total_percentage }}">
+      {% for item in sorted_grading %}
+        {% include lesson/module-grading.html module=item %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

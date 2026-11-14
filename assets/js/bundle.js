@@ -2109,7 +2109,7 @@
 (function () {
   /**
    * Lesson Module
-   * Handles syllabus timetable navigation, dynamic heading links, smooth scrolling,
+   * Handles syllabus index navigation, dynamic heading links, smooth scrolling,
    * interactive syllabus table with expandable weekly tabs, and grading card decoration.
    */
 
@@ -2142,7 +2142,7 @@
 
   function getHeadingIcon(title) {
     const norm = normalizeStr(title);
-    if (/haftal|program|schedule|timetable|takvim|plan/.test(norm)) return 'clock';
+    if (/haftal|program|schedule|index|takvim|plan/.test(norm)) return 'clock';
     if (/notlandirma|not|sinav|grade|grading|exam|puan|degerlendirme|proje/.test(norm)) return 'pie-chart';
     if (/tamamla|bitir|kosul|gereksinim|requirement|terms|criteria/.test(norm)) return 'check-square';
     if (/cikti|outcome|hedef|kazanim|goal/.test(norm)) return 'graduation-cap';
@@ -2220,15 +2220,18 @@
       if (calculatedTotal > 0 && calculatedTotal !== 100 && !markdownContainer.querySelector('.grading-warning')) {
         const warnBox = document.createElement('blockquote');
         warnBox.className = 'lesson-warning grading-warning';
-        const isTr = document.documentElement.lang === 'tr';
+        const ds = markdownContainer.dataset;
         if (calculatedTotal < 100) {
-          warnBox.innerHTML = isTr
-            ? `<p>⚠️ <strong>Uyarı: Notlandırma Dağılımı Eksik!</strong> Toplam ağırlık <strong>%${calculatedTotal}</strong> olarak hesaplandı (Eksik: %${100 - calculatedTotal}). Toplam %100 olmalıdır.</p>`
-            : `<p>⚠️ <strong>Warning: Incomplete Grading Weight!</strong> Total assessment weight is <strong>${calculatedTotal}%</strong> (short by ${100 - calculatedTotal}%). Total must equal 100%.</p>`;
+          const title = ds.incompleteTitle || 'Warning: Incomplete Grading Weight!';
+          const body = (ds.incompleteBody || 'The total assessment weight is <strong>__TOTAL__%</strong> (short by <strong>__MISSING__%</strong>). Total grading distribution must equal exactly <strong>100%</strong>.')
+            .replace('__TOTAL__', calculatedTotal)
+            .replace('__MISSING__', 100 - calculatedTotal);
+          warnBox.innerHTML = `<p>⚠️ <strong>${title}</strong> ${body}</p>`;
         } else {
-          warnBox.innerHTML = isTr
-            ? `<p>⚠️ <strong>Uyarı: Notlandırma %100'ü Aşıyor!</strong> Toplam ağırlık <strong>%${calculatedTotal}</strong> olarak hesaplandı. Toplam %100 olmalıdır.</p>`
-            : `<p>⚠️ <strong>Warning: Grading Weight Exceeds 100%!</strong> Total assessment weight is <strong>${calculatedTotal}%</strong>. Total must equal 100%.</p>`;
+          const title = ds.exceedsTitle || 'Warning: Grading Weight Exceeds 100%!';
+          const body = (ds.exceedsBody || 'The total assessment weight is <strong>__TOTAL__%</strong>. Total weight must equal exactly <strong>100%</strong>.')
+            .replace('__TOTAL__', calculatedTotal);
+          warnBox.innerHTML = `<p>⚠️ <strong>${title}</strong> ${body}</p>`;
         }
         if (currentGrid) {
           currentGrid.parentNode.insertBefore(warnBox, currentGrid);
@@ -2236,8 +2239,8 @@
       }
     }
 
-    // 2. Interactive Weekly Syllabus Table with Expandable Accordion Drawers
-    const syllabusTables = markdownContainer.querySelectorAll('table');
+    // 2. Interactive Weekly Syllabus Table with Expandable Accordion Drawers (legacy tables only)
+    const syllabusTables = markdownContainer.querySelectorAll('table:not(.lesson-schedule-table)');
     syllabusTables.forEach(function (table) {
       const rows = Array.from(table.querySelectorAll('tbody tr'));
       const weekRows = rows.filter(function (row) {
@@ -2320,15 +2323,14 @@
     });
 
     // 3. Dynamic Timetable / Syllabus Navigation Bar
-    const timetableBar = document.querySelector('.lesson-timetable-bar');
+    const timetableBar = document.querySelector('.lesson-index-bar');
     if (!timetableBar) return;
 
-    let linksContainer = timetableBar.querySelector('.lesson-timetable-links');
+    let linksContainer = timetableBar.querySelector('.lesson-index-links');
 
-    // Find direct top-level syllabus headings in lesson markdown
-    const directHeadings = Array.from(markdownContainer.children).filter(function (child) {
-      if (!/^H[1-4]$/i.test(child.tagName)) return false;
-      if (child.closest('.grading-card, blockquote, table, .modal, .lesson-week-detail-row')) return false;
+    // Find top-level syllabus headings in lesson markdown (including modular sections)
+    const directHeadings = Array.from(markdownContainer.querySelectorAll('h2, h3, h4')).filter(function (child) {
+      if (child.closest('.grading-card, blockquote, table, .modal, .lesson-week-detail-row, .lesson-module-body')) return false;
       const text = child.textContent.trim();
       if (!text || /^%?\d+(\.\d+)?%?$/.test(text)) return false;
       return true;
@@ -2338,8 +2340,8 @@
     if (!linksContainer || linksContainer.children.length === 0) {
       if (!linksContainer) {
         linksContainer = document.createElement('div');
-        linksContainer.className = 'lesson-timetable-links';
-        const cta = timetableBar.querySelector('.lesson-timetable-cta');
+        linksContainer.className = 'lesson-index-links';
+        const cta = timetableBar.querySelector('.lesson-index-cta');
         if (cta) {
           timetableBar.insertBefore(linksContainer, cta);
         } else {
@@ -2348,11 +2350,11 @@
       }
 
       if (directHeadings.length === 0) {
-        const cta = timetableBar.querySelector('.lesson-timetable-cta');
+        const cta = timetableBar.querySelector('.lesson-index-cta');
         if (!cta) {
           timetableBar.style.display = 'none';
         } else {
-          const titleSpan = timetableBar.querySelector('.lesson-timetable-title');
+          const titleSpan = timetableBar.querySelector('.lesson-index-title');
           if (titleSpan) titleSpan.style.display = 'none';
         }
       } else {
@@ -2371,7 +2373,7 @@
     }
 
     // 4. Bind smooth scrolling & ensure exact anchor target matching
-    const timetableLinks = timetableBar.querySelectorAll('.lesson-timetable-links a[href^="#"], a[href^="#"].btn');
+    const timetableLinks = timetableBar.querySelectorAll('.lesson-index-links a[href^="#"], a[href^="#"].btn');
 
     timetableLinks.forEach(function (link) {
       const tid = link.getAttribute('href').substring(1);
@@ -2401,7 +2403,7 @@
       });
     });
 
-    // 5. Scroll spy for active timetable link
+    // 5. Scroll spy for active index link
     if (directHeadings.length > 0 && timetableLinks.length > 0) {
       function onScrollSpy() {
         const scrollPos = window.pageYOffset || document.documentElement.scrollTop;

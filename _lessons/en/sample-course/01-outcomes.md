@@ -1,7 +1,8 @@
 ---
-title: "Learning Outcomes"
+layout: lesson/outcomes
+title: Learning Outcomes
 order: 1
-section_type: "outcomes"
+sitemap: false
 ---
 
 Students who successfully complete this course will be able to:

@@ -3,10 +3,10 @@
  * Consolidates all course and syllabus related stylesheets:
  * - content.css: Content typography, syllabus tables, callouts
  * - panel.css: Sidebar course info widget, instructor card, meta rows
- * - timetable.css: Timetable bar, scope & goals panel, material CTA card
+ * - lesson-index.scss: Lesson index bar, scope & goals panel, material CTA card
  */
 
 @import "content";
 @import "panel";
-@import "timetable";
+@import "lesson-index";
 @import "modules";

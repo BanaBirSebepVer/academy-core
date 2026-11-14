@@ -1,7 +1,8 @@
 ---
-title: "Ders Politikası ve Önemli Notlar"
+layout: lesson/policy
+title: Ders Politikası ve Önemli Notlar
 order: 2
-section_type: "policy"
+sitemap: false
 ---
 
 > ℹ️ **Teknik Yatırım ve Altyapı Politikası:** Haber portallarının kurulumu ve yönetimi için gerekli olan alan adı ve barındırma hizmetleri öğrencilerin sorumluluğundadır. Öğrenciler bireysel ve grup projeleri için alan adı ve barındırma altyapısını temin etmelidir.

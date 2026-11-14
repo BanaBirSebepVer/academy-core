@@ -1,16 +1,12 @@
 ---
-title: "Hafta 8"
-topic: "Dijital Haber Yazımı ve Başlık Stratejileri"
-duty: "SEO uyumlu bir haber yazımı ve tıklama tuzağı (clickbait) olmayan başlık testi (Bireysel Site)."
-practice: "Pratik 7"
+layout: lesson/week
 order: 8
-section_type: "week"
+label: Hafta 8
+topic: Dijital Haber Yazımı ve Başlık Stratejileri
+reading: Pratik 7
+sitemap: false
 ---
 
 Ters piramit kuralının web ortamına uyarlanması, arama motoru optimizasyonuna uygun etiketleme ve okuyucu güvenini koruyan başlık teknikleri uygulanır.
 
-#### Haftalık Hedefler ve Uygulama Detayları
-
-- **Konu Başlığı:** Dijital Haber Yazımı ve Başlık Stratejileri
-- **Uygulama Modülü:** Pratik 7
-- **Görev:** SEO uyumlu bir haber yazımı ve tıklama tuzağı (clickbait) olmayan başlık testi (Bireysel Site).
+**Görev:** SEO uyumlu bir haber yazımı ve tıklama tuzağı (clickbait) olmayan başlık testi (Bireysel Site).

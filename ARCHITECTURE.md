@@ -10,7 +10,7 @@ Use this specification before refactoring, renaming, or modifying any template, 
 
 1. **GitHub Pages Native (Zero Custom Ruby Gems)**:
    - Compiles strictly with GitHub Pages standard dependencies (`jekyll`, `jekyll-redirect-from`, `jekyll-feed`, `kramdown`).
-   - Advanced functionality (modular multi-file courseware assembly, dynamic bilingual routing, BiBTeX citation generation, responsive timetable generation, and language-isolated filtering) is executed entirely via native Liquid filters, pure SCSS, and vanilla ES6 client-side modules.
+   - Advanced functionality (modular multi-file courseware assembly, dynamic bilingual routing, BiBTeX citation generation, responsive index generation, and language-isolated filtering) is executed entirely via native Liquid filters, pure SCSS, and vanilla ES6 client-side modules.
 
 2. **Decoupled 4-Layer System Hierarchy**:
    - **Layer 1: Configuration & Structured Data**: Central config (`_config.yml`), centralized social & academic identity (`_data/socials.yml`), bilingual interface localization (`_data/locales/{tr,en}.yml`), and compact CV collections (`_educations/`, `_awards/`, etc.).
@@ -255,7 +255,7 @@ Native print styles ensure that browser printing (`Cmd + P` / `Ctrl + P`) or PDF
 - **Homepage -> US Academic Curriculum Vitae**:
   - Formats personal profile, affiliations, education, academic appointments, awards, and certifications into a clean, single/multi-page academic CV with standard serif typography (`Times New Roman`).
 - **Lesson Page -> Academic Course Syllabus**:
-  - Strips interactive timetable bars and drawer buttons.
+  - Strips interactive index bars and drawer buttons.
   - Automatically unfolds all `<details>` and `<summary>` accordion units so the full weekly schedule, grading policies, and competencies print in full.
   - Generates course syllabus headers with course title, semester, instructor info, and weekly breakdown tables.
 
@@ -291,7 +291,7 @@ All styles are compiled by Jekyll via `assets/css/master.scss`, pulling from mod
 | `_sass/_social.scss` | Academic & social SVG icon link styling. |
 | `_sass/_homepage.scss` | One-page academic CV layout, timeline components, compact cards. |
 | `_sass/_publication.scss`| Publication hero, DOI badges, instant BiBTeX box, citation styling. |
-| `_sass/_lesson.scss` | Course syllabus layout, weekly breakdown grids, timetable pills. |
+| `_sass/_lesson.scss` | Course syllabus layout, weekly breakdown grids, index pills. |
 | `_sass/_print.scss` | **Academic Print Engine** for US CVs and Course Syllabi. |
 
 ### 4.2 Modular Vanilla ES6 JavaScript (`assets/js/modules/`)
@@ -300,7 +300,7 @@ Interactive features run with zero third-party framework dependencies, bundled i
 - **`navigation.js`**: Mobile drawer toggle, off-canvas backdrop handling, and keyboard accessibility.
 - **`scroll.js`**: Smooth scrolling for intra-page anchor links with sticky header offset compensation.
 - **`archive.js`**: Instant client-side live search and multi-tag filtering across post, publication, and lesson archives.
-- **`lesson.js`**: Dynamic headings scanner (`h2`/`h3`) generating one-click syllabus navigation pills in `.lesson-timetable-bar`.
+- **`lesson.js`**: Dynamic headings scanner (`h2`/`h3`) generating one-click syllabus navigation pills in `.lesson-index-bar`.
 - **`publications.js`**: BiBTeX copy-to-clipboard actions and citation format toggling.
 - **`accordion.js`**: Accessible accordion expand/collapse mechanics for syllabus weeks and course units.
 

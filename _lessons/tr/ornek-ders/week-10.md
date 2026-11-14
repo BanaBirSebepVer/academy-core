@@ -1,16 +1,12 @@
 ---
-title: "Hafta 10"
-topic: "Görsel Medya, Telif Hakları ve Optimizasyon"
-duty: "Telifsiz görsel bulma, doğru boyutlandırma, WebP formatına dönüştürme ve alt etiketleri ekleme (Bireysel Site)."
-practice: "Pratik 8"
+layout: lesson/week
 order: 10
-section_type: "week"
+label: Hafta 10
+topic: Görsel Medya, Telif Hakları ve Optimizasyon
+reading: Pratik 8
+sitemap: false
 ---
 
 Görsel habercilikte Creative Commons lisansları, telifsiz fotoğraf bankaları, modern WebP görüntü formatı ve erişilebilirlik için ALT etiketleri işlenir.
 
-#### Haftalık Hedefler ve Uygulama Detayları
-
-- **Konu Başlığı:** Görsel Medya, Telif Hakları ve Optimizasyon
-- **Uygulama Modülü:** Pratik 8
-- **Görev:** Telifsiz görsel bulma, doğru boyutlandırma, WebP formatına dönüştürme ve alt etiketleri ekleme (Bireysel Site).
+**Görev:** Telifsiz görsel bulma, doğru boyutlandırma, WebP formatına dönüştürme ve alt etiketleri ekleme (Bireysel Site).

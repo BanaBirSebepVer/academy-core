@@ -16,7 +16,7 @@ department: "Department of New Media and Journalism"
 fields: "New Media and Communication"
 keywords: ["Computational Methods", "Digital Media", "Network Analysis"]
 country: "TRNC"
-avatar: "/assets/images/default-avatar.svg"
+avatar: "/assets/images/Can-Bekcan.jpg"
 
 # 2. Site URL & Hosting
 # - Custom domain or user site (e.g. username.github.io):  baseurl: ""          | url: "https://example.com"
@@ -27,7 +27,7 @@ repository: "BanaBirSebepVer/Academy"
 github_repo: "https://github.com/BanaBirSebepVer/Academy"
 google_analytics: ""
 encoding: utf-8
-favicon: "/assets/images/favicon.ico"
+favicon: "/assets/images/Can-Bekcan.jpg"
 
 # 3. Multilingual Settings
 default_lang: "tr"

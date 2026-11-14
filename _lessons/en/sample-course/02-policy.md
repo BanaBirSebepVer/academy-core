@@ -1,7 +1,8 @@
 ---
-title: "Course Policy & Important Notes"
+layout: lesson/policy
+title: Course Policy & Important Notes
 order: 2
-section_type: "policy"
+sitemap: false
 ---
 
 > ℹ️ **Technical Infrastructure Policy:** Students are responsible for procuring their own domain name and hosting plan required for setting up and administering news portals. Both individual testing sites and group production portals must be hosted on student-procured servers.

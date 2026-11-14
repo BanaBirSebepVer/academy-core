@@ -1,0 +1,20 @@
+{% assign total_pct = include.total | default: 0 | plus: 0 %}
+{% assign warn_lang = page.lang | default: site.default_lang %}
+{% assign warn_locale = site.data.locales[warn_lang] %}
+{% assign missing_pct = 100 | minus: total_pct %}
+
+{% if total_pct < 100 %}
+  {% assign title_str = warn_locale.ui.grading_incomplete_title | default: "Warning: Incomplete Grading Weight!" %}
+  {% assign body_tpl = warn_locale.ui.grading_incomplete_body | default: "The total assessment weight is <strong>__TOTAL__%</strong> (short by <strong>__MISSING__%</strong>). Total grading distribution must equal exactly <strong>100%</strong>." %}
+  {% assign body_str = body_tpl | replace: "__TOTAL__", total_pct | replace: "__MISSING__", missing_pct %}
+  <blockquote class="lesson-warning grading-warning">
+    <p>⚠️ <strong>{{ title_str }}</strong> {{ body_str }}</p>
+  </blockquote>
+{% elsif total_pct > 100 %}
+  {% assign title_str = warn_locale.ui.grading_exceeds_title | default: "Warning: Grading Weight Exceeds 100%!" %}
+  {% assign body_tpl = warn_locale.ui.grading_exceeds_body | default: "The total assessment weight is <strong>__TOTAL__%</strong>. Total weight must equal exactly <strong>100%</strong>." %}
+  {% assign body_str = body_tpl | replace: "__TOTAL__", total_pct %}
+  <blockquote class="lesson-warning grading-warning">
+    <p>⚠️ <strong>{{ title_str }}</strong> {{ body_str }}</p>
+  </blockquote>
+{% endif %}

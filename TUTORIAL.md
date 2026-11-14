@@ -317,7 +317,7 @@ This week we explore the foundations of computer science and algorithm design.
 
 ### Why Academics Love This:
 - Need to reschedule Week 4? Just edit `week-04.md`. You will never accidentally break other weeks or delete course policies!
-- Students can browse syllabus weeks using interactive accordion cards and dynamic timetable pills.
+- Students can browse syllabus weeks using interactive accordion cards and dynamic index pills.
 
 ---
 

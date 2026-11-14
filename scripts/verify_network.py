@@ -198,6 +198,7 @@ def validate_front_matter(repo_root=None):
                 continue
 
             parent_name = lesson_file.parent.name
+            layout = str(data.get("layout", "")).strip()
             is_main_course = (
                 (lesson_file.stem == parent_name)
                 or ("course_code" in data)
@@ -205,30 +206,56 @@ def validate_front_matter(repo_root=None):
             )
 
             if is_main_course:
-                # Main course files must contain title and layout: lesson/single
+                # Main course files must contain title, layout: lesson/single, and non-empty modules list
                 if not data.get("title") or not str(data["title"]).strip():
                     errors.append(f"{rel_path}: Main course file missing required field 'title'")
 
-                layout = data.get("layout")
-                if layout not in ("lesson/single", "lesson"):
+                if layout != "lesson/single":
                     errors.append(
                         f"{rel_path}: Main course file must specify 'layout: lesson/single' (found '{layout}')"
                     )
-            else:
-                # Sub-modules (e.g., week-*.md, *-policy.md)
+
+                modules = data.get("modules")
+                if not isinstance(modules, list) or len(modules) == 0:
+                    errors.append(f"{rel_path}: Main course file must define a non-empty 'modules' list")
+                else:
+                    for mod_name in modules:
+                        mod_path = lesson_file.parent / str(mod_name)
+                        if not mod_path.is_file():
+                            errors.append(
+                                f"{rel_path}: Referenced module '{mod_name}' does not exist in '{lesson_file.parent.relative_to(repo_root)}'"
+                            )
+            elif layout == "page":
+                # Standalone supplementary page inside course directory (e.g. lecture notes)
                 if not data.get("title") or not str(data["title"]).strip():
-                    errors.append(f"{rel_path}: Sub-module missing required field 'title'")
+                    errors.append(f"{rel_path}: Standalone lesson page missing required field 'title'")
+            else:
+                # Sub-modules must declare a valid layout: lesson/... key
+                valid_sublayouts = {
+                    "lesson/description",
+                    "lesson/outcomes",
+                    "lesson/policy",
+                    "lesson/grading",
+                    "lesson/notes",
+                    "lesson/week",
+                }
+                if layout not in valid_sublayouts:
+                    valid_str = ", ".join(sorted(valid_sublayouts))
+                    errors.append(
+                        f"{rel_path}: Sub-module must specify a valid 'layout' ({valid_str}); found '{layout}'"
+                    )
 
-                if "order" not in data or data["order"] is None or str(data["order"]).strip() == "":
-                    errors.append(f"{rel_path}: Sub-module missing required field 'order'")
-
-                # Weeks must contain topic
-                is_week = lesson_file.name.startswith("week-") or (
-                    str(data.get("section_type", "")).strip().lower() == "week"
-                )
-                if is_week:
+                if layout == "lesson/week":
+                    if "order" not in data or data["order"] is None or str(data["order"]).strip() == "":
+                        errors.append(f"{rel_path}: Week sub-module missing required field 'order'")
+                    label_val = data.get("label") or data.get("week")
+                    if not label_val or not str(label_val).strip():
+                        errors.append(f"{rel_path}: Week sub-module missing required field 'label' (or 'week')")
                     if not data.get("topic") or not str(data["topic"]).strip():
                         errors.append(f"{rel_path}: Week sub-module missing required field 'topic'")
+                elif layout in ("lesson/outcomes", "lesson/policy", "lesson/grading", "lesson/description", "lesson/notes"):
+                    if not data.get("title") or not str(data["title"]).strip():
+                        errors.append(f"{rel_path}: Sub-module missing required field 'title'")
 
     # 3. Posts (_posts/en/ and _posts/tr/)
     if (repo_root / "_posts").is_dir():
