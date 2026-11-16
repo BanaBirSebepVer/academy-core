@@ -22,7 +22,7 @@ social:
     url: "https://emu.academia.edu/CanBEKCAN"
     icon: "ai ai-academia"
   - title: "Google Scholar"
-    url: "https://scholar.google.com/citations?user=zyPFJ1EAAAAJ&hl=en&authuser=1"
+    url: "https://scholar.google.com/citations?user=zyPFJ1EAAAAJ"
     icon: "ai ai-google-scholar"
   - title: "ORCID"
     url: "https://orcid.org/0000-0003-4786-8870"

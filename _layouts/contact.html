@@ -274,17 +274,62 @@ layout: default
       <!-- Campus Map Section Card -->
       {% if page.map %}
       {% assign map = page.map %}
+      {% assign raw_embed = map.embed_url | default: "" | strip %}
+      {% assign raw_map_url = map.map_url | default: "" | strip %}
+      {% assign resolved_map_url = raw_map_url %}
+      {% if resolved_map_url == "" and raw_embed != "" %}
+        {% unless raw_embed contains "/maps/embed" or raw_embed contains "output=embed" %}
+          {% assign resolved_map_url = raw_embed %}
+        {% endunless %}
+      {% endif %}
+
+      {% assign resolved_embed_url = "" %}
+      {% if raw_embed != "" %}
+        {% if raw_embed contains "/maps/embed" or raw_embed contains "output=embed" %}
+          {% assign resolved_embed_url = raw_embed %}
+        {% elsif raw_embed contains "maps.app.goo.gl" or raw_embed contains "goo.gl/maps" %}
+          {% assign fallback_query = map.query | default: "" | strip %}
+          {% if fallback_query == "" and page.office %}
+            {% assign q_parts = "" | split: "" %}
+            {% if page.office.faculty %}{% assign q_parts = q_parts | push: page.office.faculty %}{% endif %}
+            {% if page.office.institution %}{% assign q_parts = q_parts | push: page.office.institution %}{% endif %}
+            {% if page.office.address_lines %}{% assign q_parts = q_parts | push: page.office.address_lines[0] %}{% endif %}
+            {% assign fallback_query = q_parts | join: ", " %}
+          {% endif %}
+          {% if fallback_query != "" %}
+            {% assign encoded_query = fallback_query | url_encode %}
+            {% assign resolved_embed_url = "https://maps.google.com/maps?q=" | append: encoded_query | append: "&t=&z=16&ie=UTF8&iwloc=&output=embed" %}
+          {% endif %}
+        {% elsif raw_embed contains "google.com/maps" or raw_embed contains "maps.google.com" %}
+          {% if raw_embed contains "?" %}
+            {% assign resolved_embed_url = raw_embed | append: "&output=embed" %}
+          {% else %}
+            {% assign resolved_embed_url = raw_embed | append: "?output=embed" %}
+          {% endif %}
+        {% else %}
+          {% assign resolved_embed_url = raw_embed %}
+        {% endif %}
+      {% elsif map.query and map.query != "" %}
+        {% assign encoded_query = map.query | url_encode %}
+        {% assign resolved_embed_url = "https://maps.google.com/maps?q=" | append: encoded_query | append: "&t=&z=16&ie=UTF8&iwloc=&output=embed" %}
+      {% endif %}
+
       <div class="row">
         <div class="col-xs-12">
           <div class="contact-map-card">
             <div class="contact-map-header">
-              <h3 class="contact-map-title">
-                {% assign _tmp_icon = map.icon | default: "map-marker" %}{% include icon.html name=_tmp_icon %}
-                <span>{{ map.title | default: locale.ui.campus_location | default: "Campus Location & Directions" }}</span>
-              </h3>
-              {% if map.map_url %}
+              <div>
+                <h3 class="contact-map-title">
+                  {% assign _tmp_icon = map.icon | default: "map-marker" %}{% include icon.html name=_tmp_icon %}
+                  <span>{{ map.title | default: locale.ui.campus_location | default: "Campus Location & Directions" }}</span>
+                </h3>
+                {% if map.description and map.description != "" %}
+                <p class="contact-card-text" style="margin: 6px 0 0 0;">{{ map.description }}</p>
+                {% endif %}
+              </div>
+              {% if resolved_map_url != "" %}
               <div class="contact-map-action">
-                <a href="{{ map.map_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs">
+                <a href="{{ resolved_map_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs">
                   <span>{{ map.button_text | default: locale.ui.view_online | default: "Open in Google Maps" }}</span>
                   {% include icon.html name="external-link" %}
                 </a>
@@ -292,14 +337,15 @@ layout: default
               {% endif %}
             </div>
 
-            {% if map.embed_url %}
+            {% if resolved_embed_url != "" %}
             <div class="contact-map-frame-wrapper">
               <iframe
                 title="{{ map.location_name | default: map.title | default: 'Campus Location Map' }}"
-                src="{{ map.embed_url }}"
+                src="{{ resolved_embed_url }}"
                 class="contact-map-iframe"
                 allowfullscreen=""
-                loading="lazy">
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
               </iframe>
             </div>
             {% endif %}

@@ -117,7 +117,7 @@ description: "Camera mechanics, visual narrative structures, lighting setups, an
 active_nav: lessons
 lecture_notes_url: ""
 discord: "https://discord.gg/your-channel"
-email: "academician@example.edu"
+email: "can.bekcan@emu.edu.tr"
 modules:
   - 01-outcomes.md
   - 02-policy.md
@@ -272,7 +272,7 @@ x: "https://x.com/your_username"
 bluesky: ""
 mastodon: ""
 youtube: ""
-email: "academician@example.edu"
+email: "can.bekcan@emu.edu.tr"
 ```
 
 ---

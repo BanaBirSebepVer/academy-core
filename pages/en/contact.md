@@ -18,28 +18,27 @@ header:
 office:
   icon: "fa fa-university"
   title: "Academic Office & Mailing Address"
-  institution: "Sample University"
-  faculty: "Faculty of Communication & Information Sciences"
-  department: "Department of Computer Science & Communication"
+  institution: "Eastern Mediterranean University"
+  faculty: "Faculty of Communication and Media Studies"
+  department: "Department of New Media and Journalism"
   address_lines:
-    - "University Campus, Building B, Office 304"
-    - "Cambridge, MA 02138, United States"
-  institution_phone: "+1 (617) 555-0100"
-  office_hours: "Office Hours: Wednesdays 14:00 - 16:00 (By Appointment)"
+    - "Gazimağusa, TRNC, (Merins 10) Türkiye"
+  institution_phone: "+90 (392) 630-2006"
+  office_hours: "Office Hours: Modays 14:00 - 16:00 (By Appointment)"
 
 messaging:
   icon: "fa fa-comments"
   title: "Direct Contact & Advising"
   description: "For student advising and quick inquiries during office hours:"
-  phone: "+1 (617) 555-0101"
-  whatsapp: ""
-  telegram: ""
+  phone: "+90 (538) 276-0003"
+  whatsapp: "+905382760003"
+  telegram: "+905382760003"
 
 email_section:
   icon: "fa fa-envelope"
   title: "Email & Academic Inquiries"
   description: "Feel free to reach out via email for course inquiries, research collaborations, graduate advising, or guest lecture invitations."
-  email: "academician@example.edu"
+  email: "can.bekcan@emu.edu.tr"
 
 networks:
   icon: "fa fa-share-alt"
@@ -49,6 +48,7 @@ networks:
 map:
   icon: "fa fa-map-marker"
   title: "Campus Location & Directions"
-  description: "Faculty building is located within 5 minutes walking distance from the main campus entrance."
-  embed_url: ""
+  description: "Faculty building is located within 1 minute walking distance from the second campus entrance."
+  map_url: "https://maps.app.goo.gl/zGT6Ba5ZwZ1r3M9p6"
+  embed_url: "https://maps.google.com/maps?q=35.1391342,33.9114667+(Do%C4%9Fu+Akdeniz+%C3%9Cniversitesi+%C4%B0leti%C5%9Fim+Fak%C3%BCltesi)&t=&z=17&ie=UTF8&iwloc=B&output=embed"
 ---
