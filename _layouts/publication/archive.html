@@ -172,7 +172,7 @@ layout: default
                   {% if pub.image %}
                   <div class="pub-thumb pub-thumb-container">
                     <a href="{{ pub.url | relative_url }}">
-                      <img src="{{ pub.image }}" alt="{{ pub.title }}" class="pub-thumb-image">
+                      <img src="{{ pub.image | relative_url }}" alt="{{ pub.title }}" class="pub-thumb-image">
                     </a>
                   </div>
                   {% endif %}

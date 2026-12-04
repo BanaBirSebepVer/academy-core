@@ -449,7 +449,7 @@ layout: default
                 <div class="pubmain {% if pub.image %}pub-has-thumbnail{% endif %}">
                   {% if pub.image %}
                   <div class="pub-thumb">
-                    <img src="{{ pub.image }}" alt="{{ pub.title }}" class="attachment-medium size-medium wp-post-image" />
+                    <img src="{{ pub.image | relative_url }}" alt="{{ pub.title }}" class="attachment-medium size-medium wp-post-image" />
                   </div>
                   {% endif %}
                   <div class="pub-contents">

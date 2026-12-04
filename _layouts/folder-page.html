@@ -78,7 +78,7 @@ layout: default
           <div class="col-md-4 col-sm-12 text-center folder-hero-media">
             <div class="folder-hero-images-wrap">
               {% for img in hero.images %}
-              <img src="{{ img.url }}" alt="{{ img.alt | default: 'Hero badge' }}" class="{{ img.class | default: 'folder-hero-img' }}">
+              <img src="{{ img.url | relative_url }}" alt="{{ img.alt | default: 'Hero badge' }}" class="{{ img.class | default: 'folder-hero-img' }}">
               {% endfor %}
             </div>
           </div>
@@ -140,7 +140,7 @@ layout: default
           <div class="archive-card folder-card">
             {% if item.image and item.image != "" %}
             <div class="archive-card-image">
-              <img src="{{ item.image }}" alt="{{ item.title }}">
+              <img src="{{ item.image | relative_url }}" alt="{{ item.title }}">
             </div>
             {% endif %}
 

@@ -91,7 +91,7 @@ layout: default
           <div class="archive-card">
             {% if proj.image and proj.image != "" %}
             <div class="archive-card-image">
-              <img src="{{ proj.image }}" alt="{{ proj.title }}">
+              <img src="{{ proj.image | relative_url }}" alt="{{ proj.title }}">
             </div>
             {% endif %}
             
