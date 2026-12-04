@@ -2,10 +2,11 @@
 layout: default
 ---
 
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign is_en = false %}
-{% if current_lang == 'en' or page.url contains '/en/' %}
+{% if current_lang != 'tr' %}
   {% assign is_en = true %}
 {% endif %}
 {% assign lang_slash = "/" | append: current_lang | append: "/" %}
@@ -98,13 +99,10 @@ layout: default
           <!-- Posts Archive Grid (Flex Masonry) -->
           <div class="row flex-masonry-grid" id="postsGrid">
             {% for post in all_posts %}
-              {% assign a_key = post.author | default: "akademisyen" | strip | downcase %}
-              {% assign p_author = site.person | where: "username", a_key | first %}
-              {% if p_author == nil %}{% assign p_author = site.person | where: "slug", a_key | first %}{% endif %}
-              {% if p_author == nil %}{% assign p_author = site.person | where: "name", post.author | first %}{% endif %}
-              {% if p_author == nil %}{% assign p_author = site.person | first %}{% endif %}
+              {% include post/resolve-author.html author=post.author lang=current_lang fallback_first=true %}
+              {% assign p_author = resolved_author %}
               {% assign author_display_name = post.author_name | default: p_author.name | default: post.author %}
-              {% assign author_display_avatar = post.author_avatar | default: p_author.avatar | default: site.avatar | default: "/assets/images/default-avatar.svg" %}
+              {% assign author_display_avatar = post.author_avatar | default: p_author.avatar | default: person_avatar | default: "/assets/images/default-avatar.svg" %}
 
               <div class="col-md-6 col-sm-12 archive-card-col post-card-item flex-masonry-item" data-title="{{ post.title | downcase | escape }}" data-author="{{ author_display_name | downcase | escape }}" data-categories="{% for c in post.categories %}{{ c | slugify }} {% endfor %}">
                 <div class="archive-card">

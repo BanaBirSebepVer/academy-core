@@ -1,13 +1,13 @@
 ---
 degree: "Doktora (Ph.D.)"
-year: "2024"
-field: "Bilgisayar Bilimleri & İletişim"
-institution: "Örnek Üniversitesi"
+year: "Devam"
+field: "İletişim ve Medya Çalışmaları"
+institution: "Doğu Akdeniz Üniversitesi"
 order: 1
 ---
 
-### Doktora (Ph.D.) (2024)
+### Doktora (Ph.D.) (Devam)
 
-- **Alan:** Bilgisayar Bilimleri & İletişim
-- **Kurum:** Örnek Üniversitesi
-- **Tez Başlığı:** Dijital Çağda Ağ Toplumu ve Hesaplamalı İletişim Dinamikleri
+- **Alan:** İletişim ve Medya Çalışmaları
+- **Kurum:** Doğu Akdeniz Üniversitesi
+- **Tez Başlığı:** ...

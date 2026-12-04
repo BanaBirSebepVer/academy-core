@@ -64,6 +64,10 @@
   padding: 0 !important;
   border-top: 1px dashed var(--border-main);
   border-bottom: 2px solid var(--primary);
+  width: 100% !important;
+  white-space: normal !important;
+  font-weight: 400 !important;
+  color: var(--text-body) !important;
 }
 
 .lesson-week-detail-drawer {
@@ -71,6 +75,10 @@
   background: var(--bg-subtle);
   border-left: 4px solid var(--primary);
   animation: fadeInWeekDetail 0.2s ease;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 @keyframes fadeInWeekDetail {

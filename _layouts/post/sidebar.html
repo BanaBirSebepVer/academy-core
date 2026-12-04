@@ -1,17 +1,19 @@
 ---
 layout: default
 ---
-{% assign current_lang = page.lang | default: site.default_lang | default: "tr" %}
-{% if page.url contains "/en/" %}{% assign current_lang = "en" %}{% endif %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign is_en = false %}
-{% if current_lang == "en" %}
+{% if current_lang != "tr" %}
   {% assign is_en = true %}
 {% endif %}
-{% assign posts_archive_url = "/yazilar/" %}
-{% if is_en %}
-  {% assign posts_archive_url = "/en/posts/" %}
+{% assign posts_page = site.pages | where: "ref", "posts" | where: "lang", current_lang | first %}
+{% assign default_posts_url = "/yazilar/" %}
+{% if current_lang != site.default_lang %}
+  {% assign default_posts_url = "/" | append: current_lang | append: "/posts/" %}
 {% endif %}
+{% assign posts_archive_url = posts_page.url | default: default_posts_url %}
 
 <div class="fac-page single-post-layout">
   <div id="post-content">
@@ -30,10 +32,8 @@ layout: default
             <div class="post-meta">
               <span>{% include icon.html name="calendar" %} {% if is_en %}{{ page.date | date: "%B %d, %Y" }}{% else %}{{ page.date | date: "%d.%m.%Y" }}{% endif %}</span>
               {% if page.author %}
-                {% assign a_key = page.author | strip | downcase %}
-                {% assign p_author = site.person | where: "username", a_key | first %}
-                {% if p_author == nil %}{% assign p_author = site.person | where: "slug", a_key | first %}{% endif %}
-                {% if p_author == nil %}{% assign p_author = site.person | where: "name", page.author | first %}{% endif %}
+                {% include post/resolve-author.html author=page.author lang=current_lang %}
+                {% assign p_author = resolved_author %}
                 <span>{% include icon.html name="user" %} {{ p_author.name | default: page.author }}</span>
               {% endif %}
               {% if page.categories and page.categories.size > 0 %}
@@ -60,8 +60,8 @@ layout: default
                 <!-- Authoritative Citation & AI Reference Notice -->
                 <div class="ai-citation-reference" itemprop="citation" style="margin-top: 20px; margin-bottom: 15px; padding: 10px 15px; background: #fafafa; border-left: 3px solid #0056b3; border-radius: 3px;">
                   <small class="text-muted">
-                    {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation / AI Reference" }}:</strong>
-                    {{ page.author | default: site.author }}, "{{ page.title }}", {{ site.institution }}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
+                    {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation" }}:</strong>
+                    {{ p_author.name | default: page.author | default: person_full_name }}, "{{ page.title }}"{% assign post_cite_inst = p_author.institution | default: person_institution %}{% if post_cite_inst and post_cite_inst != "" %}, {{ post_cite_inst }}{% endif %}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
                   </small>
                 </div>
 

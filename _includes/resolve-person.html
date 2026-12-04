@@ -1,0 +1,57 @@
+{%- comment -%}
+  Centralized Multilingual Academician Resolver (_includes/resolve-person.html)
+  Resolves identity, prefix, title, institution, avatar, favicon, bio, and socials
+  from `_data/person.yml` for ANY language in `site.languages` (with clean fallbacks).
+{%- endcomment -%}
+
+{%- assign default_lang_code = site.default_lang | default: "tr" -%}
+{%- assign resolved_lang = include.lang | default: page.lang -%}
+
+{%- if resolved_lang == nil or resolved_lang == "" -%}
+  {%- for l_code in site.languages -%}
+    {%- if l_code != default_lang_code -%}
+      {%- assign l_prefix = "/" | append: l_code | append: "/" -%}
+      {%- if page.url == l_prefix or page.url contains l_prefix -%}
+        {%- assign resolved_lang = l_code -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign resolved_lang = resolved_lang | default: default_lang_code -%}
+
+{%- if resolved_lang == default_lang_code -%}
+  {%- assign person_home_url = "/" -%}
+{%- else -%}
+  {%- assign person_home_url = "/" | append: resolved_lang | append: "/" -%}
+{%- endif -%}
+
+{%- assign person_root = site.data.person -%}
+{%- assign person_socials = person_root.socials | default: site.data.socials -%}
+{%- assign person_profile = person_root.profiles[resolved_lang] | default: person_root.profiles[default_lang_code] -%}
+{%- if person_profile == nil and person_root.profiles -%}
+  {%- for pair in person_root.profiles limit: 1 -%}
+    {%- assign person_profile = pair[1] -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- assign person_name = person_root.name | default: site.author | default: site.title -%}
+{%- assign person_prefix = person_profile.prefix | default: person_root.prefix | default: "" | strip -%}
+{%- if person_prefix != "" -%}
+  {%- assign person_full_name = person_prefix | append: " " | append: person_name -%}
+{%- else -%}
+  {%- assign person_full_name = person_name -%}
+{%- endif -%}
+
+{%- assign person_title = person_profile.title | default: person_root.title | default: "" -%}
+{%- assign person_institution = person_profile.institution | default: person_root.institution | default: site.institution -%}
+{%- assign person_faculty = person_profile.faculty | default: person_root.faculty | default: site.faculty -%}
+{%- assign person_department = person_profile.department | default: person_root.department | default: site.department -%}
+{%- assign person_fields = person_profile.fields | default: person_root.fields | default: site.fields -%}
+{%- assign person_keywords = person_profile.keywords | default: person_root.keywords | default: site.keywords -%}
+{%- assign person_bio = person_profile.bio | default: person_root.bio | default: site.description -%}
+{%- assign person_languages = person_profile.languages | default: person_root.languages -%}
+{%- assign person_avatar = person_root.avatar | default: site.avatar | default: "/assets/images/default-avatar.svg" -%}
+{%- assign person_favicon = person_root.favicon | default: site.favicon | default: "/assets/images/favicon.ico" -%}
+{%- assign person_email = person_root.email | default: person_socials.email | default: site.email -%}
+{%- assign person_country = person_root.country | default: site.country -%}
+{%- assign person_orcid = person_socials.orcid | default: person_root.orcid -%}

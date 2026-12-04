@@ -95,7 +95,7 @@
   gap: 8px;
 }
 
-.contact-institution-phone i {
+.contact-institution-phone .icon {
   color: var(--primary);
   font-size: 14px;
 }
@@ -123,7 +123,7 @@
   margin-top: auto;
 }
 
-.contact-office-hours i {
+.contact-office-hours .icon {
   color: var(--primary);
   font-size: 14px;
 }
@@ -154,7 +154,7 @@
   background: var(--primary-light);
 }
 
-.contact-btn-phone i {
+.contact-btn-phone .icon {
   color: var(--primary);
   margin-right: 8px;
 }
@@ -368,14 +368,20 @@
 .contact-social-pill.sns-website .icon { color: var(--primary); }
 .contact-social-pill.sns-website:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
 
-.contact-social-pill.sns-discord i { color: var(--sns-discord); }
+.contact-social-pill.sns-discord .icon { color: var(--sns-discord); }
 .contact-social-pill.sns-discord:hover { border-color: var(--sns-discord); color: var(--sns-discord); background: rgba(88, 101, 242, 0.08); }
 
-.contact-social-pill.sns-telegram i { color: var(--sns-telegram); }
+.contact-social-pill.sns-telegram .icon { color: var(--sns-telegram); }
 .contact-social-pill.sns-telegram:hover { border-color: var(--sns-telegram); color: var(--sns-telegram); background: rgba(34, 158, 217, 0.08); }
 
-.contact-social-pill.sns-whatsapp i { color: var(--sns-whatsapp); }
+.contact-social-pill.sns-whatsapp .icon { color: var(--sns-whatsapp); }
 .contact-social-pill.sns-whatsapp:hover { border-color: var(--sns-whatsapp); color: var(--sns-whatsapp); background: rgba(37, 211, 102, 0.08); }
 
-.contact-social-pill.sns-default i { color: var(--sns-default); }
+.contact-social-pill.sns-instagram .icon { color: #e1306c; }
+.contact-social-pill.sns-instagram:hover { border-color: #e1306c; color: #e1306c; background: rgba(225, 48, 108, 0.08); }
+
+.contact-social-pill.sns-facebook .icon { color: #1877f2; }
+.contact-social-pill.sns-facebook:hover { border-color: #1877f2; color: #1877f2; background: rgba(24, 119, 242, 0.08); }
+
+.contact-social-pill.sns-default .icon { color: var(--sns-default); }
 .contact-social-pill.sns-default:hover { border-color: var(--sns-default); color: var(--sns-default); background: var(--primary-light); }

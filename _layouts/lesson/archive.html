@@ -105,28 +105,10 @@ layout: default
       <!-- Dynamic Category Sections -->
       {% for cat in all_categories %}
         {% assign cat_slug = cat | slugify %}
-        {% assign cat_lower = cat | downcase %}
-        {% if cat_lower contains "veri" or cat_lower contains "data" %}
-          {% assign cat_icon = "fa-database" %}
-        {% elsif cat_lower contains "medya prod" or cat_lower contains "video" or cat_lower contains "production" %}
-          {% assign cat_icon = "fa-video-camera" %}
-        {% elsif cat_lower contains "sosyal" or cat_lower contains "social" or cat_lower contains "teori" or cat_lower contains "theory" %}
-          {% assign cat_icon = "fa-comments" %}
-        {% elsif cat_lower contains "tasarim" or cat_lower contains "design" %}
-          {% assign cat_icon = "fa-paint-brush" %}
-        {% elsif cat_lower contains "fotograf" or cat_lower contains "photo" %}
-          {% assign cat_icon = "fa-camera" %}
-        {% else %}
-          {% assign cat_icon = "fa-graduation-cap" %}
-        {% endif %}
-
         {% assign cat_lessons = all_lessons | where: "category", cat | sort: "course_code" %}
         {% if cat_lessons.size > 0 %}
         <div class="category-group-block" data-category="{{ cat_slug }}">
           <div class="category-title-header">
-            <div class="category-title-icon">
-              {% include icon.html name=cat_icon %}
-            </div>
             <h2 class="category-title-text">
               {{ cat }}
             </h2>

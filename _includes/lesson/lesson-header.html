@@ -1,9 +1,10 @@
 <!-- Lesson Header / Hero Section -->
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign lessons_page = site.pages | where: "ref", "lessons" | where: "lang", current_lang | first %}
 {% assign default_lessons_url = "/dersler/" %}
-{% if current_lang == "en" %}{% assign default_lessons_url = "/en/lessons/" %}{% endif %}
+{% if current_lang != site.default_lang %}{% assign default_lessons_url = "/" | append: current_lang | append: "/lessons/" %}{% endif %}
 {% assign lessons_archive_url = lessons_page.url | default: default_lessons_url | relative_url %}
 
 <!-- Print-Only University Course Syllabus Header -->
@@ -16,7 +17,7 @@
   {% endif %}
   <h1 class="course-title">{{ page.title }}</h1>
   <div class="course-meta">
-    <span>{{ locale.ui.instructor | default: "Instructor" }}: <strong>{{ page.instructor | default: site.author }}</strong></span>
+    <span>{{ locale.ui.instructor | default: "Instructor" }}: <strong>{{ page.instructor | default: person_full_name }}</strong></span>
     {% if page.term %}<span> &bull; {{ locale.ui.term | default: "Semester" }}: {{ page.term }}</span>{% endif %}
     {% if page.category %}<span> &bull; {{ locale.ui.field_category | default: "Area" }}: {{ page.category }}</span>{% endif %}
   </div>
@@ -24,7 +25,7 @@
 
 <div class="lesson-hero single-hero-header">
   <div class="lesson-breadcrumb single-breadcrumb">
-    <a href="{{ '/' | relative_url }}">{% include icon.html name="home" %}</a>
+    <a href="{{ person_home_url | relative_url }}">{% include icon.html name="home" %}</a>
     <span class="single-breadcrumb-separator">/</span>
     <a href="{{ lessons_archive_url }}">{{ locale.ui.lessons_title | default: "Lessons" }}</a>
     <span class="single-breadcrumb-separator">/</span>
@@ -57,7 +58,7 @@
   {% endif %}
 
   <div class="lesson-meta-bar single-hero-meta-bar">
-    <span>{% include icon.html name="user" %} {{ locale.ui.instructor | default: "Instructor" }}: <strong>{{ page.instructor | default: site.author | default: "Instructor" }}</strong></span>
+    <span>{% include icon.html name="user" %} {{ locale.ui.instructor | default: "Instructor" }}: <strong>{{ page.instructor | default: person_full_name | default: "Instructor" }}</strong></span>
     {% if page.category %}
     <span>{% include icon.html name="folder-open" %} {{ locale.ui.field_category | default: "Area" }}: {{ page.category }}</span>
     {% endif %}

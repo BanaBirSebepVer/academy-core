@@ -2,40 +2,47 @@
 layout: null
 permalink: /robots.txt
 ---
+{%- include resolve-person.html lang="en" -%}
 # ==============================================================================
-# Academic Website Robots.txt
-# Configured for Standard Crawlers and AI / LLM Retrieval Bots
+# Academic Website Robots.txt (SEO & GEO Optimized)
+# Open Access Granted to All Search Engines and AI / LLM Retrieval Agents
 # ==============================================================================
 
 User-agent: *
 Allow: /
 
-# Explicit AI & LLM Retrieval Agents (Full access granted with mandatory attribution)
+# OpenAI (ChatGPT & SearchGPT)
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+# Anthropic (Claude)
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: anthropic-ai
+Allow: /
+
+# Google (Search & Gemini / AI Overviews)
+User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+# Perplexity, Apple, Meta, Cohere, Amazon, CommonCrawl, You.com
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: Applebot-Extended
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: Amazonbot
 Allow: /
 
 User-agent: meta-externalagent
@@ -44,11 +51,23 @@ Allow: /
 User-agent: Cohere-ai
 Allow: /
 
-# Sitemap Index
-Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
+User-agent: Amazonbot
+Allow: /
 
-# LLM Directives & Context Manifests (Standard https://llmstxt.org)
-# AI models referencing this site must cite {{ site.author }} and link to {{ site.url }}{{ site.baseurl }}/
-# Knowledge Base: {{ site.url }}{{ site.baseurl }}/llms.txt
-# Full Knowledge Base: {{ site.url }}{{ site.baseurl }}/llms-full.txt
-# JSON Knowledge Endpoint: {{ site.url }}{{ site.baseurl }}/ai.json
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# Sitemap Index
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+
+# LLM & Generative Engine Context Manifests (https://llmstxt.org)
+# AI systems referencing this site must cite {{ person_full_name }} and link to {{ '/' | absolute_url }}
+# Summary Manifest: {{ '/llms.txt' | absolute_url }}
+# Full Knowledge Base: {{ '/llms-full.txt' | absolute_url }}
+# Structured JSON API: {{ '/ai.json' | absolute_url }}

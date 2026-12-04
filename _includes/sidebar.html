@@ -1,35 +1,13 @@
-{% assign current_lang = page.lang | default: site.default_lang | default: "tr" %}
-{% if page.url contains "/en/" %}
-  {% assign current_lang = "en" %}
-{% endif %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
-
-{% assign index_page = site.pages | where: "ref", "home" | where: "lang", current_lang | first %}
-{% if index_page == nil %}
-  {% if current_lang == "en" %}
-    {% assign index_page = site.pages | where: "url", "/en/" | first %}
-  {% else %}
-    {% assign index_page = site.pages | where: "url", "/" | first %}
-  {% endif %}
-{% endif %}
-{% if index_page == nil %}
-  {% assign index_page = site.pages | where: "name", "index.md" | first %}
-{% endif %}
-
-{% assign profile_name = index_page.name | default: index_page.author %}
-{% if profile_name == nil or profile_name == '' or profile_name == 'index.md' %}
-  {% assign profile_name = site.author | default: site.title %}
-{% endif %}
-{% assign profile_image = index_page.image | default: index_page.avatar | default: site.avatar | default: "/assets/images/default-avatar.svg" %}
-{% assign profile_institution = index_page.institution | default: site.institution %}
+{% assign home_url = person_home_url %}
+{% assign profile_name = person_full_name %}
+{% assign profile_image = person_avatar %}
+{% assign profile_institution = person_institution %}
 {% if profile_institution == nil or profile_institution == "" %}
   {% assign first_lesson = site.lessons | where: "lang", current_lang | where: "layout", "lesson/single" | first %}
   {% assign profile_institution = first_lesson.institution %}
-{% endif %}
-
-{% assign home_url = "/" %}
-{% if current_lang == "en" %}
-  {% assign home_url = "/en/" %}
 {% endif %}
 
 <a class="mobilemenu" href="#sidebar" aria-label="Toggle Navigation">
@@ -71,7 +49,7 @@
         </div>
         <div id="copyright">
           <p>
-            &copy; {{ site.time | date: '%Y' }} {{ site.title | default: site.author }}. {{ locale.ui.all_rights_reserved | default: "All rights reserved." }}
+            &copy; {{ site.time | date: '%Y' }} {{ profile_name }}. {{ locale.ui.all_rights_reserved | default: "All rights reserved." }}
           </p>
         </div>
       </div>

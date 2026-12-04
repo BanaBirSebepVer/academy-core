@@ -9,14 +9,8 @@
   <!-- Schema.org Structured Data (JSON-LD) -->
   {% include seo/schema.html %}
 
-  {% assign index_page = site.pages | where: "path", "index.md" | first %}
-  {% if index_page == nil %}
-    {% assign index_page = site.pages | where: "name", "index.md" | first %}
-  {% endif %}
-  {% if index_page == nil %}
-    {% assign index_page = site.pages | where: "url", "/" | first %}
-  {% endif %}
-  {% assign site_favicon = page.favicon | default: index_page.favicon %}
+  {% include resolve-person.html %}
+  {% assign site_favicon = page.favicon | default: person_favicon %}
   {% if site_favicon %}
     {% assign favicon_ext = site_favicon | split: '?' | first | split: '.' | last | downcase %}
     {% case favicon_ext %}
@@ -41,10 +35,10 @@
   <link rel="apple-touch-icon" href="{{ site_favicon | relative_url }}">
   {% endif %}
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (Lato) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
 
   <!-- Master Stylesheet -->
   <link rel="stylesheet" href="{{ '/assets/css/master.css' | relative_url }}?v={{ site.time | date: '%s' }}">

@@ -28,13 +28,10 @@ appointments:
 - instructor_title: Araştırma Görevlisi
   course_date: 2015 - 2022
   instructor_title_duration: 2015 - 2022
+description: Web sitesi mimarisi, WordPress içerik yönetim sistemi (CMS) kurulumu, SEO uyumlu dijital içerik üretimi, yapay zeka destekli editoryal denetim ve web analitiği uygulamaları.
 duties:
-- İçerik yönetim sistemleri (CMS), web barındırma ve duyarlı tasarımın temelleri dahil
-  olmak üzere dijital gazeteciliğin teknik ve operasyonel altyapısını öğrettim.
-- Öğrencilerin profesyonel ve işlevsel çevrimiçi haber portallarını sıfırdan oluşturdukları,
-  yayına aldıkları ve yönettikleri uygulamalı laboratuvar derslerini yönettim.
-description: Web sitesi mimarisi, WordPress CMS yönetimi, dijital haber portalı tasarımı
-  ve online yayıncılık pratikleri.
+  - İçerik yönetim sistemleri (CMS), sunucu ve alan adı yönetimi, duyarlı (responsive) arayüz tasarımı, SEO optimizasyonu ve web analitiği araçları dahil olmak üzere dijital yayıncılık platformlarının teknik ve operasyonel altyapısını öğrettim.
+  - Öğrencilerin bireysel deneme siteleri ve ortak ekip portalları üzerinde WordPress tabanlı dijital yayın platformlarını sıfırdan kurdukları, yapay zeka destekli editoryal denetimle içerik ürettikleri ve trafik verilerini analiz ettikleri uygulamalı laboratuvar derslerini yönettim.
 active_nav: dersler
 lecture_notes_url: /dersler/haber-portali-yaratma-ders-notlari/
 discord: http://discord.gg/ar8aq7u6zN
@@ -46,8 +43,8 @@ zoom: ''
 email: can.bekcan@emu.edu.tr
 modules:
 - description.md
-- 01-outcomes.md
-- 02-policy.md
+- outcomes.md
+- policy.md
 - notes.md
 - week-01.md
 - week-02.md

@@ -147,19 +147,57 @@
   background: var(--primary-light);
 }
 
-.lesson-markdown table.lesson-schedule-table td {
-  vertical-align: top;
+.lesson-markdown table.lesson-schedule-table {
+  table-layout: fixed;
+  width: 100%;
 }
 
-.lesson-markdown table.lesson-schedule-table td:first-child {
-  width: auto;
-  min-width: 95px;
+.lesson-markdown table.lesson-schedule-table th:nth-child(1) {
+  width: 115px;
+}
+
+.lesson-markdown table.lesson-schedule-table th:nth-child(3) {
+  width: 28%;
+}
+
+.lesson-markdown table.lesson-schedule-table tr.lesson-week-row td:first-child {
+  width: 115px;
   white-space: nowrap;
+}
+
+.lesson-markdown table.lesson-schedule-table tr.lesson-week-row td {
+  vertical-align: top;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.lesson-markdown table.lesson-schedule-table tr.lesson-week-detail-row td.lesson-week-detail-cell {
+  width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  font-weight: 400 !important;
+  color: var(--text-body) !important;
+  text-align: left !important;
 }
 
 .lesson-markdown table.lesson-schedule-table .lesson-week-details p:last-child {
   margin-bottom: 0;
 }
+
+td.lesson-week-details p {
+  padding: 0;
+  margin: 0;
+  text-align: justify;
+}
+
+
+@media (max-width: 768px) {
+  .lesson-schedule-table th:last-child,
+  .lesson-schedule-table td:last-child {
+    display: none;
+  }
+}
+
 
 /* ===================================================
    LESSON CALLOUTS: WARNING & INFORMATION BOXES
@@ -190,7 +228,7 @@
 }
 
 .lesson-markdown blockquote.lesson-warning p {
-  margin-bottom: 0;
+  margin: 0;
   line-height: 1.7;
 }
 
@@ -210,7 +248,7 @@
 }
 
 .lesson-markdown blockquote.lesson-info p:last-child {
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .lesson-markdown blockquote.lesson-info ul {

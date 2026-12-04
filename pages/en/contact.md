@@ -22,9 +22,9 @@ office:
   faculty: "Faculty of Communication and Media Studies"
   department: "Department of New Media and Journalism"
   address_lines:
-    - "Gazimağusa, TRNC, (Merins 10) Türkiye"
+    - "Gazimağusa, TRNC, (Mersin 10) Türkiye"
   institution_phone: "+90 (392) 630-2006"
-  office_hours: "Office Hours: Modays 14:00 - 16:00 (By Appointment)"
+  office_hours: "Office Hours: Mondays 14:00 - 16:00 (By Appointment)"
 
 messaging:
   icon: "fa fa-comments"

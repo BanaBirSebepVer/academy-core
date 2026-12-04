@@ -2,13 +2,14 @@
 layout: default
 ---
 
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign home_page = site.pages | where: "ref", "home" | where: "lang", current_lang | first %}
-{% assign home_url = home_page.url | default: "/" | relative_url %}
+{% assign home_url = home_page.url | default: person_home_url | relative_url %}
 {% assign pub_page = site.pages | where: "ref", "publications" | where: "lang", current_lang | first %}
 {% assign default_pub_url = "/yayinlar/" %}
-{% if current_lang == "en" %}{% assign default_pub_url = "/en/publications/" %}{% endif %}
+{% if current_lang != site.default_lang %}{% assign default_pub_url = "/" | append: current_lang | append: "/publications/" %}{% endif %}
 {% assign pub_archive_url = pub_page.url | default: default_pub_url | relative_url %}
 
 <div class="fac-page single-publication-page">
@@ -318,8 +319,8 @@ layout: default
             <!-- Authoritative Citation & AI Reference Notice -->
             <div class="ai-citation-reference" itemprop="citation" style="margin-top: 20px; margin-bottom: 15px; padding: 10px 15px; background: #fafafa; border-left: 3px solid #0056b3; border-radius: 3px;">
               <small class="text-muted">
-                {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation / AI Reference" }}:</strong>
-                {{ page.author | default: site.author }}, "{{ page.title }}", {{ page.year }}{% if page.journal %}, <em>{{ page.journal }}</em>{% endif %}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
+                {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation" }}:</strong>
+                {{ page.author | default: person_full_name }}, "{{ page.title }}", {{ page.year }}{% if page.journal %}, <em>{{ page.journal }}</em>{% endif %}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
               </small>
             </div>
 
@@ -450,20 +451,21 @@ layout: default
                 <span>{% include icon.html name="graduation-cap" %} {{ locale.ui.academic_profiles | default: "Akademik Profiller" }}</span>
               </h3>
               <div class="sidebar-meta-list">
-                {% if site.data.socials.google_scholar and site.data.socials.google_scholar != "" %}
-                <a href="{{ site.data.socials.google_scholar }}" target="_blank" rel="noopener noreferrer" class="sidebar-link-anchor">
+                {% include resolve-person.html lang=current_lang %}
+                {% if person_socials.google_scholar and person_socials.google_scholar != "" %}
+                <a href="{{ person_socials.google_scholar }}" target="_blank" rel="noopener noreferrer" class="sidebar-link-anchor">
                   {% include icon.html name="google-scholar" %} Google Scholar
                 </a>
                 {% endif %}
-                {% if site.data.socials.orcid and site.data.socials.orcid != "" %}
-                {% assign pub_orcid_url = site.data.socials.orcid %}
+                {% if person_socials.orcid and person_socials.orcid != "" %}
+                {% assign pub_orcid_url = person_socials.orcid %}
                 {% unless pub_orcid_url contains "http" %}{% assign pub_orcid_url = "https://orcid.org/" | append: pub_orcid_url %}{% endunless %}
                 <a href="{{ pub_orcid_url }}" target="_blank" rel="noopener noreferrer" class="sidebar-link-anchor">
                   {% include icon.html name="orcid" %} ORCID
                 </a>
                 {% endif %}
-                {% if site.data.socials.researchgate and site.data.socials.researchgate != "" %}
-                <a href="{{ site.data.socials.researchgate }}" target="_blank" rel="noopener noreferrer" class="sidebar-link-anchor">
+                {% if person_socials.researchgate and person_socials.researchgate != "" %}
+                <a href="{{ person_socials.researchgate }}" target="_blank" rel="noopener noreferrer" class="sidebar-link-anchor">
                   {% include icon.html name="researchgate" %} ResearchGate
                 </a>
                 {% endif %}

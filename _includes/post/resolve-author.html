@@ -1,0 +1,42 @@
+{% assign target_lang = include.lang | default: page.lang | default: site.default_lang %}
+{% assign target_lang_slash = "/" | append: target_lang | append: "/" %}
+{% assign raw_author = include.author | default: site.data.person.username | default: "akademisyen" %}
+{% assign a_key = raw_author | strip | downcase %}
+
+{% assign owner_user = site.data.person.username | default: "" | strip | downcase %}
+{% assign owner_name = site.data.person.name | default: "" | strip | downcase %}
+
+{% assign resolved_author = nil %}
+{% if site.data.person and (a_key == "" or a_key == owner_user or a_key == owner_name or a_key == "akademisyen") %}
+  {% include resolve-person.html lang=target_lang %}
+  {% assign resolved_author = site.data.person %}
+{% else %}
+  {% assign lang_persons = "" | split: "" %}
+  {% for p in site.person %}
+    {% if p.lang == target_lang or p.path contains target_lang_slash %}
+      {% assign lang_persons = lang_persons | push: p %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign resolved_author = lang_persons | where: "username", a_key | first %}
+  {% if resolved_author == nil %}
+    {% assign resolved_author = lang_persons | where: "slug", a_key | first %}
+  {% endif %}
+  {% if resolved_author == nil %}
+    {% assign resolved_author = lang_persons | where: "name", raw_author | first %}
+  {% endif %}
+
+  {% if resolved_author == nil %}
+    {% assign resolved_author = site.person | where: "username", a_key | first %}
+  {% endif %}
+  {% if resolved_author == nil %}
+    {% assign resolved_author = site.person | where: "slug", a_key | first %}
+  {% endif %}
+  {% if resolved_author == nil %}
+    {% assign resolved_author = site.person | where: "name", raw_author | first %}
+  {% endif %}
+
+  {% if resolved_author == nil and include.fallback_first %}
+    {% assign resolved_author = site.data.person | default: lang_persons.first | default: site.person.first %}
+  {% endif %}
+{% endif %}

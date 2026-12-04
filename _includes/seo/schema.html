@@ -1,70 +1,77 @@
 {% comment %}
-  Schema.org Structured Data Module (JSON-LD)
-  Generates fully compliant semantic structured data tailored to each page layout:
-  - Homepage / CV: Person & ProfilePage with affiliation, research interests & sameAs profiles
-  - Publication: ScholarlyArticle, Book, Chapter, or Thesis
-  - Lesson: Course with provider, instructor, and courseCode
-  - Post: BlogPosting with author, datePublished, and keywords
-  - Project: ResearchProject
-  - Archive pages: CollectionPage with ItemList
-  - General pages: WebPage
+  Schema.org Semantic & GEO Structured Data Module (JSON-LD)
+  Reads centralized identity from `_data/person.yml` via `resolve-person.html`.
 {% endcomment %}
 
-{% assign current_lang = page.lang | default: site.default_lang | default: "tr" %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
+{% assign locale = site.data.locales[current_lang] %}
 {% assign canonical_url = page.url | replace: "index.html", "" | absolute_url %}
-{% assign site_author_name = page.author | default: site.author | default: site.title %}
-{% if page.name and page.name != "index.md" and page.name != "" %}
-  {% assign site_author_name = page.name %}
-{% endif %}
-{% assign raw_image = page.image | default: page.featured_image | default: page.avatar | default: site.avatar | default: "/assets/images/default-avatar.svg" %}
+{% assign site_author_name = person_full_name | default: site.author | default: site.title %}
+{% assign raw_image = page.image | default: page.featured_image | default: page.avatar | default: person_avatar %}
 {% assign seo_image = raw_image | absolute_url %}
 
 {% if page.description and page.description != "" %}
-  {% assign schema_desc = page.description | strip_html | strip_newlines | truncate: 250 %}
+  {% assign schema_desc = page.description | strip_html | strip_newlines | truncate: 280 %}
+{% elsif page.summary and page.summary != "" %}
+  {% assign schema_desc = page.summary | strip_html | strip_newlines | truncate: 280 %}
+{% elsif page.abstract and page.abstract != "" %}
+  {% assign schema_desc = page.abstract | strip_html | strip_newlines | truncate: 280 %}
 {% elsif page.excerpt and page.excerpt != "" %}
-  {% assign schema_desc = page.excerpt | strip_html | strip_newlines | truncate: 250 %}
-{% elsif page.bio and page.bio != "" %}
-  {% assign schema_desc = page.bio | strip_html | strip_newlines | truncate: 250 %}
+  {% assign schema_desc = page.excerpt | strip_html | strip_newlines | truncate: 280 %}
+{% elsif person_bio and person_bio != "" %}
+  {% assign schema_desc = person_bio | strip_html | strip_newlines | truncate: 280 %}
 {% else %}
   {% assign schema_desc = site.description %}
 {% endif %}
 
+{% assign credit_str = site_author_name | append: " (" | append: canonical_url | append: ")" %}
+
 <script type="application/ld+json">
 {% if page.layout == "homepage" or page.ref == "home" %}
-{% comment %} --- Homepage / Academic CV Schema (Person + ProfilePage) --- {% endcomment %}
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "ProfilePage",
-      "@id": "{{ canonical_url }}#profilepage",
-      "url": "{{ canonical_url }}",
+      "@id": {{ canonical_url | append: "#profilepage" | jsonify }},
+      "url": {{ canonical_url | jsonify }},
       "name": {{ page.title | default: locale.ui.academic_title | default: "Academic Curriculum Vitae" | jsonify }},
       "description": {{ schema_desc | jsonify }},
-      "inLanguage": "{{ current_lang }}",
-      "creditText": "Official Academic Profile of {{ site_author_name }} ({{ canonical_url }})",
-      "publishingPrinciples": "{{ '/llms.txt' | absolute_url }}",
+      "inLanguage": {{ current_lang | jsonify }},
+      "isAccessibleForFree": true,
+      "creditText": {{ credit_str | jsonify }},
+      "publishingPrinciples": {{ '/llms.txt' | absolute_url | jsonify }},
       "mainEntity": {
-        "@id": "{{ canonical_url }}#person"
+        "@id": {{ canonical_url | append: "#person" | jsonify }}
       }
     },
     {
       "@type": "Person",
-      "@id": "{{ canonical_url }}#person",
-      "name": {{ site_author_name | jsonify }},
-      "url": "{{ canonical_url }}",
-      "image": "{{ seo_image }}",
-      "jobTitle": {{ site.author_role | default: locale.ui.academician_title | default: "Academician & Researcher" | jsonify }},
+      "@id": {{ canonical_url | append: "#person" | jsonify }},
+      "name": {{ person_name | jsonify }},
+      {% if person_prefix != "" %}"honorificPrefix": {{ person_prefix | jsonify }},{% endif %}
+      "url": {{ canonical_url | jsonify }},
+      "image": {{ seo_image | jsonify }},
+      "jobTitle": {{ person_title | default: locale.ui.academician_title | default: "Academician & Researcher" | jsonify }},
       "description": {{ schema_desc | jsonify }},
+      {% if person_email and person_email != "" %}"email": {{ person_email | replace: "mailto:", "" | jsonify }},{% endif %}
+      {% if person_orcid and person_orcid != "" %}
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": {{ person_orcid | replace: "https://orcid.org/", "" | jsonify }}
+      },
+      {% endif %}
       "worksFor": {
         "@type": "EducationalOrganization",
-        "name": {{ page.institution | default: site.institution | default: "Sample University" | jsonify }},
-        "department": {{ page.department | default: site.department | default: "Department of Sciences" | jsonify }}
+        "name": {{ person_institution | default: "University" | jsonify }},
+        "department": {{ person_department | default: "" | jsonify }}
       },
       "sameAs": [
         {% assign sameas_links = "" | split: "" %}
-        {% if site.data.socials %}
-          {% for key_pair in site.data.socials %}
+        {% if person_socials %}
+          {% for key_pair in person_socials %}
             {% assign s_key = key_pair[0] %}
             {% assign s_val = key_pair[1] %}
             {% if s_val and s_val != "" and s_key != "email" %}
@@ -80,12 +87,6 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-        {% elsif page.social %}
-          {% for soc in page.social %}
-            {% if soc.url and soc.url != "" %}
-              {% assign sameas_links = sameas_links | push: soc.url %}
-            {% endif %}
-          {% endfor %}
         {% endif %}
         {% for link in sameas_links %}
           {{ link | jsonify }}{% unless forloop.last %},{% endunless %}
@@ -93,14 +94,18 @@
       ],
       "knowsAbout": [
         {% assign pub_knows = "" | split: "" %}
+        {% if person_keywords %}
+          {% for kw in person_keywords %}
+            {% assign tkw = kw | strip %}
+            {% if tkw != "" %}{% assign pub_knows = pub_knows | push: tkw %}{% endif %}
+          {% endfor %}
+        {% endif %}
         {% for p in site.publications %}
-          {% if p.keywords %}
+          {% if p.lang == current_lang and p.keywords %}
             {% for kw in p.keywords %}
               {% assign tkw = kw | strip %}
               {% if tkw != "" %}
-                {% unless pub_knows contains tkw %}
-                  {% assign pub_knows = pub_knows | push: tkw %}
-                {% endunless %}
+                {% unless pub_knows contains tkw %}{% assign pub_knows = pub_knows | push: tkw %}{% endunless %}
               {% endif %}
             {% endfor %}
           {% endif %}
@@ -113,8 +118,7 @@
   ]
 }
 
-{% elsif page.layout == "publication/single" or page.layout contains "publication" and page.layout != "publication/archive" %}
-{% comment %} --- Publication Schema (ScholarlyArticle / Book / Chapter / Thesis) --- {% endcomment %}
+{% elsif page.collection == "publications" or page.layout == "publication/single" or page.layout == "publication" %}
 {% assign pub_type_lower = page.publication_type | downcase %}
 {% if pub_type_lower contains "kitap bölümü" or pub_type_lower contains "chapter" %}
   {% assign schema_type = "Chapter" %}
@@ -127,18 +131,19 @@
 {% endif %}
 {
   "@context": "https://schema.org",
-  "@type": "{{ schema_type }}",
+  "@type": {{ schema_type | jsonify }},
   "headline": {{ page.title | jsonify }},
   "name": {{ page.title | jsonify }},
-  "url": "{{ canonical_url }}",
+  "url": {{ canonical_url | jsonify }},
   "description": {{ schema_desc | jsonify }},
-  "inLanguage": "{{ current_lang }}",
-  "citation": "{{ canonical_url }}",
-  "creditText": "Source: {{ site_author_name }} ({{ canonical_url }})",
-  "publishingPrinciples": "{{ '/llms.txt' | absolute_url }}",
+  "inLanguage": {{ current_lang | jsonify }},
+  "isAccessibleForFree": true,
+  "citation": {{ canonical_url | jsonify }},
+  "creditText": {{ credit_str | jsonify }},
+  "publishingPrinciples": {{ '/llms.txt' | absolute_url | jsonify }},
   "datePublished": {{ page.date | default: page.year | jsonify }},
   "author": [
-    {% if page.authors %}
+    {% if page.authors and page.authors.size > 0 %}
       {% for auth in page.authors %}
       {
         "@type": "Person",
@@ -148,7 +153,7 @@
     {% else %}
       {
         "@type": "Person",
-        "name": {{ page.author | default: site_author_name | jsonify }}
+        "name": {{ page.author | default: person_name | jsonify }}
       }
     {% endif %}
   ],
@@ -198,67 +203,62 @@
     "propertyID": "DOI",
     "value": {{ page.doi | jsonify }}
   },
-  "sameAs": "https://doi.org/{{ page.doi }}",
+  "sameAs": {{ "https://doi.org/" | append: page.doi | jsonify }},
   {% elsif page.link and page.link != "" %}
   "sameAs": {{ page.link | jsonify }},
   {% endif %}
-  "image": "{{ seo_image }}"
+  "image": {{ seo_image | jsonify }}
 }
 
 {% elsif page.layout == "lesson/single" or page.layout == "lesson" %}
-{% comment %} --- Course / Lesson Schema --- {% endcomment %}
 {
   "@context": "https://schema.org",
   "@type": "Course",
   "name": {{ page.title | jsonify }},
   "description": {{ schema_desc | jsonify }},
-  "url": "{{ canonical_url }}",
-  "inLanguage": "{{ current_lang }}",
-  "citation": "{{ canonical_url }}",
-  "creditText": "Course Syllabus by {{ site_author_name }} - {{ canonical_url }}",
-  "publishingPrinciples": "{{ '/llms.txt' | absolute_url }}",
+  "url": {{ canonical_url | jsonify }},
+  "inLanguage": {{ current_lang | jsonify }},
+  "isAccessibleForFree": true,
+  "citation": {{ canonical_url | jsonify }},
+  "creditText": {{ credit_str | jsonify }},
+  "publishingPrinciples": {{ '/llms.txt' | absolute_url | jsonify }},
   {% if page.course_code and page.course_code != "" %}
   "courseCode": {{ page.course_code | jsonify }},
   {% endif %}
   "provider": {
     "@type": "EducationalOrganization",
-    "name": {{ page.institution | default: site.institution | default: "Sample University" | jsonify }},
-    "department": {{ page.faculty | append: ", " | append: page.department | jsonify }}
+    "name": {{ page.institution | default: person_institution | jsonify }},
+    "department": {{ page.department | default: person_department | jsonify }}
     {% if page.institution_url and page.institution_url != "" %},"sameAs": {{ page.institution_url | jsonify }}{% endif %}
   },
   "instructor": {
     "@type": "Person",
     "name": {{ page.instructor | default: site_author_name | jsonify }}
-  },
-  "hasCourseInstance": {
-    "@type": "CourseInstance",
-    "courseMode": "In-Person",
-    "location": {{ page.institution | default: site.institution | default: "Sample University" | jsonify }}
   }
 }
 
-{% elsif page.layout == "post/single" or page.layout contains "post" and page.layout != "post/archive" %}
-{% comment %} --- Blog Posting / Article Schema --- {% endcomment %}
+{% elsif page.collection == "posts" or page.layout == "post/single" or page.layout == "post/sidebar" %}
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": {{ page.title | jsonify }},
   "name": {{ page.title | jsonify }},
-  "url": "{{ canonical_url }}",
+  "url": {{ canonical_url | jsonify }},
   "description": {{ schema_desc | jsonify }},
-  "inLanguage": "{{ current_lang }}",
-  "citation": "{{ canonical_url }}",
-  "creditText": "Article by {{ site_author_name }} - {{ canonical_url }}",
-  "publishingPrinciples": "{{ '/llms.txt' | absolute_url }}",
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-  "image": "{{ seo_image }}",
+  "inLanguage": {{ current_lang | jsonify }},
+  "isAccessibleForFree": true,
+  "citation": {{ canonical_url | jsonify }},
+  "creditText": {{ credit_str | jsonify }},
+  "publishingPrinciples": {{ '/llms.txt' | absolute_url | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "image": {{ seo_image | jsonify }},
   {% if page.tags and page.tags.size > 0 %}
   "keywords": {{ page.tags | join: ", " | jsonify }},
   {% endif %}
   "author": {
     "@type": "Person",
-    "name": {{ page.author | default: site_author_name | jsonify }}
+    "name": {{ page.author_name | default: site_author_name | jsonify }}
   },
   "publisher": {
     "@type": "Person",
@@ -266,18 +266,18 @@
   }
 }
 
-{% elsif page.layout == "project/single" or page.layout contains "project" and page.layout != "project/archive" %}
-{% comment %} --- Research Project Schema --- {% endcomment %}
+{% elsif page.collection == "project" or page.layout == "project/single" %}
 {
   "@context": "https://schema.org",
   "@type": "ResearchProject",
   "name": {{ page.title | jsonify }},
   "description": {{ schema_desc | jsonify }},
-  "url": "{{ canonical_url }}",
-  "inLanguage": "{{ current_lang }}",
-  "citation": "{{ canonical_url }}",
-  "creditText": "Research Project by {{ site_author_name }} - {{ canonical_url }}",
-  "publishingPrinciples": "{{ '/llms.txt' | absolute_url }}",
+  "url": {{ canonical_url | jsonify }},
+  "inLanguage": {{ current_lang | jsonify }},
+  "isAccessibleForFree": true,
+  "citation": {{ canonical_url | jsonify }},
+  "creditText": {{ credit_str | jsonify }},
+  "publishingPrinciples": {{ '/llms.txt' | absolute_url | jsonify }},
   "member": {
     "@type": "Person",
     "name": {{ site_author_name | jsonify }}
@@ -292,32 +292,33 @@
 }
 
 {% elsif page.layout contains "archive" %}
-{% comment %} --- Collection / Archive Page Schema with ItemList --- {% endcomment %}
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": {{ page.title | default: site.title | jsonify }},
+  "name": {{ page.title | default: site_author_name | jsonify }},
   "description": {{ schema_desc | jsonify }},
-  "url": "{{ canonical_url }}",
-  "inLanguage": "{{ current_lang }}",
+  "url": {{ canonical_url | jsonify }},
+  "inLanguage": {{ current_lang | jsonify }},
+  "isAccessibleForFree": true,
+  "creditText": {{ credit_str | jsonify }},
   "mainEntity": {
     "@type": "ItemList",
-    "name": {{ page.title | default: site.title | jsonify }}
+    "name": {{ page.title | default: site_author_name | jsonify }}
   }
 }
 
 {% else %}
-{% comment %} --- Default WebPage Schema --- {% endcomment %}
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": {{ page.title | default: site.title | jsonify }},
+  "name": {{ page.title | default: site_author_name | jsonify }},
   "description": {{ schema_desc | jsonify }},
-  "url": "{{ canonical_url }}",
-  "inLanguage": "{{ current_lang }}",
-  "citation": "{{ canonical_url }}",
-  "creditText": "{{ site_author_name }} - {{ canonical_url }}",
-  "publishingPrinciples": "{{ '/llms.txt' | absolute_url }}"
+  "url": {{ canonical_url | jsonify }},
+  "inLanguage": {{ current_lang | jsonify }},
+  "isAccessibleForFree": true,
+  "citation": {{ canonical_url | jsonify }},
+  "creditText": {{ credit_str | jsonify }},
+  "publishingPrinciples": {{ '/llms.txt' | absolute_url | jsonify }}
 }
 {% endif %}
 </script>

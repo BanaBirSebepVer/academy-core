@@ -1,0 +1,75 @@
+# ==============================================================================
+# CENTRAL ACADEMICIAN PROFILE & SOCIAL NETWORKS (_data/person.yml)
+# ==============================================================================
+# Single Source of Truth for your academic identity, favicon, avatar, scholarly
+# identifiers (ORCID, Scholar, etc.), and multilingual biography/titles.
+# Add any new language block under `profiles:` matching `languages:` in _config.yml.
+# ==============================================================================
+
+name: "Can Bekcan"
+username: "canbekcan"
+email: "can.bekcan@emu.edu.tr"
+country: "TRNC"
+avatar: "/assets/images/Can-Bekcan.jpg"
+favicon: "/assets/images/favicon.ico"
+
+# Centralized Academic, Developer & Social Accounts
+# Note: Adding an `orcid` here enables automated ORCID publication scraping;
+# clearing `orcid: ""` removes previously scraped ORCID publications on next sync.
+socials:
+  orcid: "0000-0003-4786-8870"
+  google_scholar: "https://scholar.google.com/citations?user=zyPFJ1EAAAAJ"
+  researchgate: "https://www.researchgate.net"
+  academia: "https://emu.academia.edu/CanBEKCAN"
+  scopus: ""
+  web_of_science: ""
+  github: "https://github.com/canbekcan"
+  gitlab: ""
+  linkedin: "https://linkedin.com/in/canbekcan"
+  x: "https://x.com/canbekcan"
+  youtube: "https://youtube.com/@CanBekcan"
+  bluesky: ""
+  mastodon: ""
+  instagram: ""
+  facebook: ""
+  telegram: ""
+  whatsapp: ""
+  discord: ""
+  email: "can.bekcan@emu.edu.tr"
+  website: "https://canbekcan.com"
+
+# Multilingual Academic Identity & Biography
+profiles:
+  tr:
+    prefix: ""
+    title: "Öğretim Görevlisi"
+    institution: "Doğu Akdeniz Üniversitesi"
+    faculty: "İletişim Fakültesi"
+    department: "Yeni Medya ve Gazetecilik Bölümü"
+    fields: "Yeni Medya ve İletişim"
+    keywords:
+      - "Hesaplamalı Yöntemler"
+      - "Dijital Medya"
+      - "Ağ Analizi"
+    bio: "Medya sosyolojisi, hesaplamalı iletişim ve dijital teknolojinin kesişim noktasında çalışan bir akademisyen, dijital medya stratejisti ve BEKCAN Enstitüsü’nün kurucusuyum. Doğu Akdeniz Üniversitesi’nde Veri Gazeteciliği ve Sosyal Medya Veri Madenciliği gibi ileri düzey dersler vermiş olmanın getirdiği engin deneyimimle, misyonum öğrencilerin ve kuruluşların günümüzün ağ toplumunda yolunu bulabilmelerini sağlamaktır. Temel iletişim teorilerini derinlemesine kavramaktan modern video, fotoğraf ve veri çıkarma süreçlerini hayata geçirmeye kadar, etkili ve etik temellere dayanan dijital anlatılar oluşturmaya odaklanıyorum. Eğitim ve endüstri alanlarında devam eden yapay zeka devrimini aktif olarak analiz ederek, karmaşık dijital yapıları uygulamaya yönelik, gerçek hayatta kullanılabilir yetkinliklere dönüştürüyorum."
+    languages:
+      - name: "Türkçe (Anadil)"
+      - name: "İngilizce (İleri Düzey) [C1/C2]"
+      - name: "Fransızca (Başlangıç) [A1]"
+
+  en:
+    prefix: ""
+    title: "Lecturer"
+    institution: "Eastern Mediterranean University"
+    faculty: "Faculty of Communication and Media Studies"
+    department: "Department of New Media and Journalism"
+    fields: "New Media and Communication"
+    keywords:
+      - "Computational Methods"
+      - "Digital Media"
+      - "Network Analysis"
+    bio: "I am an academic instructor, digital media strategist, and the Founder of BEKCAN Institute, working at the intersection of media sociology, computational communication, and digital technology. With extensive experience teaching advanced courses like Data Journalism and Social Media Data Mining at Eastern Mediterranean University, my mission is to empower students and organizations to navigate today’s network society. From mastering underlying communication theories to deploying modern video, photo, and data extraction pipelines, I focus on building impactful, ethically grounded digital narratives. I actively analyze the ongoing AI revolution in education and industry, turning complex digital structures into actionable, real-world competencies."
+    languages:
+      - name: "Turkish (Native)"
+      - name: "English (Advanced) [C1/C2]"
+      - name: "French (Beginner) [A1]"

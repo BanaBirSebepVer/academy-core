@@ -26,24 +26,33 @@
   {% endif %}
 {% endfor %}
 
-{% assign author_key = page.author | default: "akademisyen" | strip | downcase %}
-{% assign post_author = site.person | where: "username", author_key | first %}
-{% if post_author == nil %}
-  {% assign post_author = site.person | where: "slug", author_key | first %}
-{% endif %}
-{% if post_author == nil %}
-  {% assign post_author = site.person | where: "name", page.author | first %}
-{% endif %}
-{% if post_author == nil %}
-  {% assign post_author = site.person | first %}
+{% include resolve-person.html lang=current_lang %}
+{% include post/resolve-author.html author=page.author lang=current_lang fallback_first=false %}
+{% assign post_author = resolved_author %}
+
+{% assign req_author_lc = page.author | default: "" | strip | downcase %}
+{% assign owner_user_lc = site.data.person.username | default: "" | strip | downcase %}
+{% assign owner_name_lc = person_name | default: "" | strip | downcase %}
+{% assign is_site_owner = false %}
+{% if req_author_lc == "" or req_author_lc == owner_user_lc or req_author_lc == owner_name_lc or req_author_lc == "akademisyen" %}
+  {% assign is_site_owner = true %}
 {% endif %}
 
-{% assign author_name = page.author_name | default: post_author.name | default: page.author | default: site.author %}
-{% assign author_avatar = page.author_avatar | default: post_author.avatar | default: site.avatar | default: "/assets/images/default-avatar.svg" %}
-{% assign author_role = page.author_role | default: post_author.role %}
-{% assign author_institution = page.author_institution | default: post_author.institution | default: site.institution %}
-{% assign author_bio = page.author_bio | default: post_author.bio %}
-{% assign author_social = page.author_social | default: post_author.social %}
+{% if is_site_owner %}
+  {% assign author_name = page.author_name | default: person_full_name %}
+  {% assign author_avatar = page.author_avatar | default: person_avatar %}
+  {% assign author_role = page.author_role | default: person_title %}
+  {% assign author_institution = page.author_institution | default: person_institution %}
+  {% assign author_bio = page.author_bio | default: person_bio %}
+  {% assign author_social = page.author_social %}
+{% else %}
+  {% assign author_name = page.author_name | default: post_author.name | default: page.author | default: person_full_name %}
+  {% assign author_avatar = page.author_avatar | default: post_author.avatar | default: person_avatar %}
+  {% assign author_role = page.author_role | default: post_author.role %}
+  {% assign author_institution = page.author_institution | default: post_author.institution %}
+  {% assign author_bio = page.author_bio | default: post_author.bio %}
+  {% assign author_social = page.author_social | default: post_author.social %}
+{% endif %}
 
 <!-- Post Sidebar Widget (Dynamic from Post & Person) -->
 <aside class="post-sidebar sidebar-sticky-wrap">
@@ -69,12 +78,18 @@
     </p>
     {% endif %}
 
-    {% if author_social and author_social.size > 0 %}
+    {% if is_site_owner and author_social == nil %}
+    <div class="sidebar-profile-social">
+      {% include social-links.html style="icons-only" %}
+    </div>
+    {% elsif author_social and author_social.size > 0 %}
     <div class="sidebar-profile-social">
       {% for item in author_social %}
+      {% if item.url and item.url != "" %}
       <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-default" title="{{ item.title }}">
         {% include icon.html name=item.icon %}
       </a>
+      {% endif %}
       {% endfor %}
     </div>
     {% endif %}

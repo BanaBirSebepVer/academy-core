@@ -124,9 +124,10 @@ def validate_front_matter(repo_root=None):
     errors = []
     scanned_counts = {"publications": 0, "lessons": 0, "posts": 0}
 
-    # 1. Publications (_publications/en/ and _publications/tr/)
+    # 1. Publications (_publications/<lang>/ across all language subdirectories)
     pub_dois = {}  # norm_doi -> list of {"path": str, "lang": str, "ref": str}
-    pub_dirs = [repo_root / "_publications" / "en", repo_root / "_publications" / "tr"]
+    pubs_root = repo_root / "_publications"
+    pub_dirs = [d for d in sorted(pubs_root.iterdir()) if d.is_dir() and not d.name.startswith(".")] if pubs_root.is_dir() else []
 
     for p_dir in pub_dirs:
         if not p_dir.is_dir():

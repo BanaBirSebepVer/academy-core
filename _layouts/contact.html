@@ -1,13 +1,14 @@
 ---
 layout: default
 ---
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 
-{% comment %} Determine valid social profiles from _data/socials.yml or fallback sources {% endcomment %}
+{% comment %} Determine valid social profiles from _data/person.yml or fallback sources {% endcomment %}
 {% assign has_socials = false %}
-{% if site.data.socials %}
-  {% for item in site.data.socials %}
+{% if person_socials %}
+  {% for item in person_socials %}
     {% if item[1] and item[1] != "" %}
       {% assign has_socials = true %}
     {% endif %}
@@ -71,7 +72,7 @@ layout: default
         {% assign office = page.office %}
         <div class="{{ card_col_class }} contact-card-col">
           <div class="contact-info-card" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person">
-            <meta itemprop="name" content="{{ site.author | default: site.title }}">
+            <meta itemprop="name" content="{{ person_full_name }}">
             <div class="contact-icon-wrapper">
               {% assign _tmp_icon = office.icon | default: "university" %}{% include icon.html name=_tmp_icon %}
             </div>
@@ -176,7 +177,7 @@ layout: default
             {% endif %}
 
             <div class="contact-email-action">
-              {% assign target_email = email_sec.email | default: site.email %}
+              {% assign target_email = email_sec.email | default: person_email %}
               <a href="mailto:{{ target_email }}" class="btn btn-sm contact-btn-email">
                 {% include icon.html name="paper-plane" %} {{ target_email }}
               </a>
@@ -200,7 +201,7 @@ layout: default
             {% assign net_desc = page.networks.description | default: "Scientific publications, code repositories, and academic profiles:" %}
             <p class="contact-card-text">{{ net_desc }}</p>
 
-            {% if site.data.socials %}
+            {% if person_socials %}
               {% include social-links.html style="badges" %}
             {% else %}
               <div class="contact-social-pills">

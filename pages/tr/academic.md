@@ -84,7 +84,7 @@ active_nav: academic
                 <span class="status-badge status-active">Aktif Dönem</span>
               </div>
               <h3 class="archive-card-title">
-                <a href="{{ '/lessons/' | relative_url }}">Dersler & Akademik Müfredat</a>
+                <a href="{{ '/dersler/' | relative_url }}">Dersler & Akademik Müfredat</a>
               </h3>
               <div class="archive-card-subtitle">
                 {% include icon.html name="graduation-cap" style="color: #03cc85;" %} Lisans ve Lisansüstü Ders Programları
@@ -98,7 +98,7 @@ active_nav: academic
                 <span class="archive-card-tag">Notlandırma Kriterleri</span>
               </div>
               <div class="archive-card-footer">
-                <a href="{{ '/lessons/' | relative_url }}" class="btn btn-sm btn-success" style="background-color: #03cc85; border-color: #03cc85; font-weight: 600;">
+                <a href="{{ '/dersler/' | relative_url }}" class="btn btn-sm btn-success" style="background-color: #03cc85; border-color: #03cc85; font-weight: 600;">
                   Tüm Dersleri İncele &rarr;
                 </a>
               </div>
@@ -115,7 +115,7 @@ active_nav: academic
                 <span class="status-badge status-active">Bilimsel Yayınlar</span>
               </div>
               <h3 class="archive-card-title">
-                <a href="{{ '/publications/' | relative_url }}">Bilimsel Yayınlar & Tezler</a>
+                <a href="{{ '/yayinlar/' | relative_url }}">Bilimsel Yayınlar & Tezler</a>
               </h3>
               <div class="archive-card-subtitle">
                 {% include icon.html name="book" style="color: #3182ce;" %} Kitap Bölümleri, Tezler ve Makaleler
@@ -130,7 +130,7 @@ active_nav: academic
                 <span class="archive-card-tag">BibTeX & APA</span>
               </div>
               <div class="archive-card-footer">
-                <a href="{{ '/publications/' | relative_url }}" class="btn btn-sm btn-primary" style="font-weight: 600;">
+                <a href="{{ '/yayinlar/' | relative_url }}" class="btn btn-sm btn-primary" style="font-weight: 600;">
                   Yayınlar Arşivine Git &rarr;
                 </a>
               </div>
@@ -164,10 +164,10 @@ active_nav: academic
                 <span class="archive-card-tag">Katalonya</span>
               </div>
               <div class="archive-card-footer">
-                <a href="https://crcp.emu.edu.tr/en/conferences/crcp-2018" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-default" style="font-weight: 600;">
+                <a href="https://crcp.emu.edu.tr/en/previous-conferences/crcp-2018" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-default" style="font-weight: 600;">
                   Konferans Detayları {% include icon.html name="external-link" %}
                 </a>
-                <a href="{{ '/publications/2019-civil-disobedience-in-spain/' | relative_url }}" class="btn btn-xs btn-success" style="background-color: #03cc85; border-color: #03cc85; font-weight: 600;">
+                <a href="{{ '/yayinlar/2019-civil-disobedience-in-spain/' | relative_url }}" class="btn btn-xs btn-success" style="background-color: #03cc85; border-color: #03cc85; font-weight: 600;">
                   Bildiriyi Oku &rarr;
                 </a>
               </div>
@@ -184,7 +184,7 @@ active_nav: academic
                 <span class="status-badge status-active">{% include icon.html name="spinner" class="fa-spin" style="font-size: 10px;" %} Devam Ediyor</span>
               </div>
               <h3 class="archive-card-title">
-                <a href="{{ '/post/2022/01/02/kuzey-kibris-basinindaki-sahiplik-yapisinin-sorunsal-durumu/' | relative_url }}">
+                <a href="{{ '/yazilar/2022/01/02/kuzey-kibris-basinindaki-sahiplik-yapisinin-sorunsal-durumu/' | relative_url }}">
                   Kuzey Kıbrıs Basınındaki Sahiplik Yapısının Sorunsal Durumu
                 </a>
               </h3>
@@ -201,7 +201,7 @@ active_nav: academic
                 <span class="archive-card-tag">Sahiplik Yapısı</span>
               </div>
               <div class="archive-card-footer">
-                <a href="{{ '/post/2022/01/02/kuzey-kibris-basinindaki-sahiplik-yapisinin-sorunsal-durumu/' | relative_url }}" class="btn btn-xs btn-default" style="font-weight: 600;">
+                <a href="{{ '/yazilar/2022/01/02/kuzey-kibris-basinindaki-sahiplik-yapisinin-sorunsal-durumu/' | relative_url }}" class="btn btn-xs btn-default" style="font-weight: 600;">
                   Araştırma Raporunu İncele &rarr;
                 </a>
               </div>
@@ -218,7 +218,7 @@ active_nav: academic
                 <span class="status-badge status-completed">2017 &bull; EMU Press</span>
               </div>
               <h3 class="archive-card-title">
-                <a href="{{ '/publications/2017-ethical-issues-in-political-news-coverage/' | relative_url }}">
+                <a href="{{ '/yayinlar/2017-ethical-issues-in-political-news-coverage/' | relative_url }}">
                   Ethical Issues in Political News Coverage: A Case Study of 2015 General Elections in Turkey
                 </a>
               </h3>
@@ -235,7 +235,7 @@ active_nav: academic
                 <span class="archive-card-tag">EMU Press</span>
               </div>
               <div class="archive-card-footer">
-                <a href="{{ '/publications/2017-ethical-issues-in-political-news-coverage/' | relative_url }}" class="btn btn-xs btn-success" style="background-color: #03cc85; border-color: #03cc85; font-weight: 600;">
+                <a href="{{ '/yayinlar/2017-ethical-issues-in-political-news-coverage/' | relative_url }}" class="btn btn-xs btn-success" style="background-color: #03cc85; border-color: #03cc85; font-weight: 600;">
                   Tez Sayfasını Görüntüle &rarr;
                 </a>
               </div>

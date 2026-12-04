@@ -2,11 +2,8 @@
 layout: lesson/week
 order: 14
 label: Hafta 14
-topic: Final Proje Teslimleri ve Değerlendirme
-reading: Final Değerlendirmesi
+topic: Final Proje Teslimleri
+reading: Sistemlerin Kilitlenmesi
 sitemap: false
 ---
-
-Grup portallarının canlı yayında jüri ve sınıf önünde sunumu, bireysel katkı raporlarının teslimi ve dönem sonu notlandırması.
-
-**Görev:** Son değerlendirme, sunumlar ve portal yayını.
+Finallerin ilk günü grup projeleri için açılmış bütün sunucu ve siteler notlandırma bitene ve veriler kayıt altına alınana kadar kilitlenir. Notlandırma sonunda sistem tekrar aktifleştirilir.

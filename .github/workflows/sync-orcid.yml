@@ -1,6 +1,11 @@
-name: Sync ORCID Publications
+name: Sync External Academic Data (ORCID & Modules)
 
 on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "_data/person.yml"
+      - "_config.yml"
   schedule:
     # Run monthly on the 1st of every month at 03:00 UTC
     - cron: '0 3 1 * *'
@@ -10,8 +15,8 @@ permissions:
   contents: write
 
 jobs:
-  sync-orcid:
-    name: Sync Publications from ORCID
+  sync-data:
+    name: Run Modular Academic Scrapers
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -22,17 +27,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run ORCID Publication Sync Script
-        run: python scripts/sync_orcid.py
+      - name: Install Dependencies
+        run: pip install pyyaml certifi
 
-      - name: Commit and Push New Publications
+      - name: Run Modular Data Sync (ORCID & Registered Modules)
+        run: python scripts/sync_data.py
+
+      - name: Commit and Push Synchronized Data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _publications/
+          git add -A _publications/
           if git diff --staged --quiet; then
-            echo "No new publications found. Working directory clean."
+            echo "No changes to synchronized publications. Working directory clean."
           else
-            git commit -m "chore: sync publications from ORCID [skip ci]"
+            git commit -m "chore: sync multilingual publications via modular scraper [skip ci]"
             git push
           fi

@@ -22,8 +22,6 @@ BUNDLE_OUTPUT = REPO_ROOT / "assets" / "js" / "bundle.js"
 MODULE_ORDER = [
     "navigation.js",
     "scroll.js",
-    "accordion.js",
-    "timeline.js",
     "citation/apa.js",
     "citation/ieee.js",
     "citation/oxford.js",

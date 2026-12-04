@@ -1,24 +1,13 @@
 # ==============================================================================
 # SITE CONFIGURATION TEMPLATE (_config-EXAMPLE.yml)
 # ==============================================================================
-# 📝 ACADEMICIANS: Copy this file to _config.yml and edit the personal information
-# in this top section to setup your website. Once edited, simply push to deploy!
+# 📝 ACADEMICIANS:
+# - Copy `_data/person-EXAMPLE.yml` to `_data/person.yml` to configure your
+#   personal, institutional, social, favicon, and multilingual profile.
+# - Copy this file to `_config.yml` to configure hosting URL and site options.
 # ==============================================================================
 
-# 1. Personal & Academic Profile
-title: "Can Bekcan"
-author: "Can Bekcan"
-email: "can.bekcan@emu.edu.tr"
-description: "Academic CV & Research Portfolio - Sample University"
-institution: "Sample University"
-faculty: "Faculty of Communication and Media Studies"
-department: "Department of Communication & Information Sciences"
-fields: "New Media and Information Sciences"
-keywords: ["Computational Methods", "Digital Media", "Network Analysis"]
-country: "Turkey"
-avatar: "/assets/images/default-avatar.svg"
-
-# 2. Site URL & Hosting
+# 1. Site URL & Hosting
 # - Custom domain or user site (e.g. username.github.io):  baseurl: ""          | url: "https://example.com"
 # - Project site (e.g. username.github.io/repo):           baseurl: "/Academy"  | url: "https://BanaBirSebepVer.github.io"
 baseurl: "/Academy"
@@ -27,19 +16,18 @@ repository: "BanaBirSebepVer/Academy"
 github_repo: "https://github.com/BanaBirSebepVer/Academy"
 google_analytics: ""
 encoding: utf-8
-favicon: "/assets/images/favicon.ico"
 
-# 3. Multilingual Settings
+# 2. Multilingual Settings (Add any language code, e.g. ["tr", "en", "de"])
 default_lang: "tr"
 languages: ["tr", "en"]
 
-# 4. AI & Machine Readability
+# 3. AI & Machine Readability
 # Automated LLM context manifest is served at /llms.txt and /llms-full.txt
 # Structured AI knowledge endpoint is served at /ai.json
 # Standard robots.txt with mandatory citation requirements is served at /robots.txt
 ai_citation_required: true
 
-# 5. Community Open Analytics
+# 4. Community Open Analytics
 # Anonymously shares page visit counts to the public dashboard at academy.banabirsebepver.com.
 # Set enabled: false to disable all tracking.
 analytics:
@@ -52,6 +40,8 @@ analytics:
 # ==============================================================================
 # FRAMEWORK & ARCHITECTURE SETTINGS (No need to edit below this line)
 # ==============================================================================
+
+theme: null
 
 sass:
   sass_dir: _sass
@@ -158,6 +148,18 @@ defaults:
       lang: "en"
       permalink: "/en/projects/:name/"
 
+  # --- Persons ---
+  - scope:
+      path: "_person/tr"
+      type: "person"
+    values:
+      lang: "tr"
+  - scope:
+      path: "_person/en"
+      type: "person"
+    values:
+      lang: "en"
+
   # --- Pages ---
   - scope:
       path: "pages/tr"
@@ -187,8 +189,12 @@ exclude:
   - AI.md
   - ARCHITECTURE.md
   - CONTRIBUTING.md
+  - SUPPORT.md
+  - SECURITY.md
+  - TUTORIAL.md
   - LICENSE
   - TASK.md
+  - public_html
   - migrate.sh
   - tree.txt
   - serve.sh

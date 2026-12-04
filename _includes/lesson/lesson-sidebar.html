@@ -1,10 +1,11 @@
 <!-- Lesson Sidebar Widget -->
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign lang_slash = "/" | append: current_lang | append: "/" %}
 {% assign lessons_page = site.pages | where: "ref", "lessons" | where: "lang", current_lang | first %}
 {% assign default_lessons_url = "/dersler/" %}
-{% if current_lang == "en" %}{% assign default_lessons_url = "/en/lessons/" %}{% endif %}
+{% if current_lang != site.default_lang %}{% assign default_lessons_url = "/" | append: current_lang | append: "/lessons/" %}{% endif %}
 {% assign lessons_archive_url = lessons_page.url | default: default_lessons_url | relative_url %}
 
 <aside class="lesson-sidebar sidebar-sticky-wrap">
@@ -32,7 +33,7 @@
 
         <li class="sidebar-meta-row">
           <span class="sidebar-meta-label">{{ locale.ui.instructor | default: "Instructor" }}:</span>
-          <strong class="sidebar-meta-value">{% include icon.html name="user" %}{{ page.instructor | default: site.author | default: "Instructor" }}</strong>
+          <strong class="sidebar-meta-value">{% include icon.html name="user" %}{{ page.instructor | default: person_full_name | default: "Instructor" }}</strong>
         </li>
 
         {% assign inst_parts = "" | split: "" %}
@@ -136,48 +137,71 @@
 
   <!-- Related Lessons in Same Category -->
   {% if page.category %}
-  <div class="panel panel-default sidebar-widget-card">
-    <div class="sidebar-widget-header">
-      <span>{% include icon.html name="graduation-cap" %} {{ locale.ui.related_lessons | default: "Related Courses" }}</span>
-    </div>
-    <div class="sidebar-widget-body">
-      <ul class="sidebar-link-list">
-        {% assign related_count = 0 %}
-        {% for other in site.lessons %}
-          {% assign other_match = false %}
-          {% if other.lang == current_lang or other.path contains lang_slash %}
-            {% assign other_match = true %}
-          {% elsif current_lang == site.default_lang %}
-            {% unless other.path contains "/en/" or other.lang == "en" %}
-              {% assign other_match = true %}
-            {% endunless %}
-          {% endif %}
-          {% assign is_other_main = false %}
-          {% if other.layout == "lesson" or other.layout == "lesson/single" %}
-            {% if other.section_type == nil or other.course_code != nil %}
-              {% assign is_other_main = true %}
+    {% assign target_cat = page.category | strip | downcase %}
+    {% assign related_lessons = "" | split: "" %}
+
+    {% for other in site.lessons %}
+      {%- comment -%} Alt modül dosyalarını hariç tut (sadece ana ders sayfalarını al) {%- endcomment -%}
+      {% assign is_other_main = false %}
+      {% if other.course_code != nil and other.course_code != "" %}
+        {% assign is_other_main = true %}
+      {% elsif other.layout == "lesson" or other.layout == "lesson/single" %}
+        {% unless other.section_type %}
+          {% assign is_other_main = true %}
+        {% endunless %}
+      {% endif %}
+
+      {%- comment -%} Dil eşleşmesi {%- endcomment -%}
+      {% assign other_match = false %}
+      {% if other.lang == current_lang or other.path contains lang_slash %}
+        {% assign other_match = true %}
+      {% elsif current_lang == site.default_lang %}
+        {% if other.lang == nil or other.lang == "" %}
+          {% assign has_other_lang = false %}
+          {% for l_chk in site.languages %}
+            {% if l_chk != site.default_lang %}
+              {% assign l_chk_slash = "/" | append: l_chk | append: "/" %}
+              {% if other.path contains l_chk_slash %}{% assign has_other_lang = true %}{% endif %}
             {% endif %}
-          {% endif %}
-          {% if other_match and other.category == page.category and other.url != page.url and is_other_main %}
-            {% assign related_count = related_count | plus: 1 %}
-            {% if related_count <= 4 %}
-            <li class="sidebar-link-item">
-              <a href="{{ other.url | relative_url }}" class="sidebar-link-anchor">
-                <span class="label label-default archive-badge-soft">{{ other.course_code }}</span>
-                <span>{{ other.title }}</span>
-              </a>
-            </li>
-            {% endif %}
-          {% endif %}
-        {% endfor %}
-      </ul>
-      <div class="sidebar-footer-link-wrap">
-        <a href="{{ lessons_archive_url }}">
-          {{ locale.ui.view_all_lessons | default: "View All Courses" }} &rarr;
-        </a>
+          {% endfor %}
+          {% unless has_other_lang %}{% assign other_match = true %}{% endunless %}
+        {% endif %}
+      {% endif %}
+
+      {%- comment -%} Kategori eşleşmesi (boşluk ve büyük/küçük harf duyarsız) {%- endcomment -%}
+      {% assign other_cat = other.category | default: "" | strip | downcase %}
+
+      {% if is_other_main and other_match and other_cat == target_cat and other.url != page.url %}
+        {% assign related_lessons = related_lessons | push: other %}
+      {% endif %}
+    {% endfor %}
+
+    {% if related_lessons.size > 0 %}
+    <div class="panel panel-default sidebar-widget-card">
+      <div class="sidebar-widget-header">
+        <span>{% include icon.html name="graduation-cap" %} {{ locale.ui.related_lessons | default: "Related Courses" }}</span>
+      </div>
+      <div class="sidebar-widget-body">
+        <ul class="sidebar-link-list">
+          {% for other in related_lessons limit:4 %}
+          <li class="sidebar-link-item">
+            <a href="{{ other.url | relative_url }}" class="sidebar-link-anchor">
+              {% if other.course_code %}
+              <span class="label label-default archive-badge-soft">{{ other.course_code }}</span>
+              {% endif %}
+              <span>{{ other.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="sidebar-footer-link-wrap">
+          <a href="{{ lessons_archive_url }}">
+            {{ locale.ui.view_all_lessons | default: "View All Courses" }} →
+          </a>
+        </div>
       </div>
     </div>
-  </div>
+    {% endif %}
   {% endif %}
 
 </aside>

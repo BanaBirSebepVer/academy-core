@@ -4,25 +4,27 @@
  */
 
 function initSmoothScroll() {
-  const $ = window.jQuery || window.$;
-  if (!$) return;
-
-  $('a[href*="#"]:not([href="#"]):not([href="#sidebar"])').on('click', function () {
-    if (
-      location.pathname.replace(/^\//, '') === this.pathname.replace(/^\//, '') &&
-      location.hostname === this.hostname
-    ) {
-      const target = $(this.hash).length ? $(this.hash) : $('[name=' + this.hash.slice(1) + ']');
-      if (target.length) {
-        $('html, body').animate(
-          {
-            scrollTop: target.offset().top - 30
-          },
-          600
-        );
-        return false;
+  const anchors = document.querySelectorAll('a[href*="#"]:not([href="#"]):not([href="#sidebar"])');
+  anchors.forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      if (
+        location.pathname.replace(/^\//, '') === anchor.pathname.replace(/^\//, '') &&
+        location.hostname === anchor.hostname &&
+        anchor.hash
+      ) {
+        const id = decodeURIComponent(anchor.hash.slice(1));
+        const target = document.getElementById(id) || document.querySelector(`[name="${CSS.escape(id)}"]`);
+        if (target) {
+          e.preventDefault();
+          const rect = target.getBoundingClientRect();
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+          window.scrollTo({
+            top: Math.max(0, rect.top + scrollTop - 30),
+            behavior: 'smooth'
+          });
+        }
       }
-    }
+    });
   });
 }
 

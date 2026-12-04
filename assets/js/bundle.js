@@ -14,51 +14,59 @@
    */
 
   function initNavigation() {
-    const $ = window.jQuery || window.$;
-    if (!$) return;
+    const sidebar = document.getElementById('sidebar');
+    const main = document.getElementById('main');
+    const overlay = document.getElementById('overlay');
+    const mobileToggles = document.querySelectorAll('a.mobilemenu');
 
-    const $sidebar = $('#sidebar');
-    const $main = $('#main');
-    const $overlay = $('#overlay');
-    const $mobileToggle = $('a.mobilemenu');
+    function closeDrawer() {
+      if (sidebar) sidebar.classList.remove('sidebar-open');
+      if (main) main.classList.remove('sideIn');
+      if (overlay) overlay.classList.remove('active');
+    }
 
-    // Mobile menu drawer toggle
-    $mobileToggle.on('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      $sidebar.toggleClass('sidebar-open');
-      $main.toggleClass('sideIn');
-      $overlay.toggleClass('active');
+    mobileToggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (sidebar) sidebar.classList.toggle('sidebar-open');
+        if (main) main.classList.toggle('sideIn');
+        if (overlay) overlay.classList.toggle('active');
+      });
     });
 
-    // Dismiss drawer when clicking on the dark backdrop
-    $overlay.on('click', function () {
-      $sidebar.removeClass('sidebar-open');
-      $main.removeClass('sideIn');
-      $overlay.removeClass('active');
-    });
+    if (overlay) {
+      overlay.addEventListener('click', closeDrawer);
+    }
 
     // Submenu toggle for expandable menu items
-    $('#navigation li.menu-item-has-children > span.submenu-trigger').on('click', function (e) {
-      e.preventDefault();
-      const $parent = $(this).parent();
-      $parent.toggleClass('open');
-      $parent.find('> ul.sub-menu').slideToggle(200);
+    const triggers = document.querySelectorAll('#navigation li.menu-item-has-children > span.submenu-trigger');
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        const parent = trigger.parentElement;
+        if (!parent) return;
+        const isOpen = parent.classList.toggle('open');
+        const subMenu = parent.querySelector(':scope > ul.sub-menu');
+        if (subMenu) {
+          subMenu.style.display = isOpen ? 'block' : 'none';
+        }
+      });
     });
 
     // Ensure active submenu remains expanded on load
-    $('#navigation li.menu-item-has-children.open > ul.sub-menu').show();
+    document.querySelectorAll('#navigation li.menu-item-has-children.open > ul.sub-menu').forEach(function (subMenu) {
+      subMenu.style.display = 'block';
+    });
 
     // Close mobile drawer when clicking a link on mobile screens
-    if ($(window).width() <= 991) {
-      $('#navigation a').on('click', function () {
-        if (!$(this).parent().hasClass('menu-item-has-children')) {
-          $sidebar.removeClass('sidebar-open');
-          $main.removeClass('sideIn');
-          $overlay.removeClass('active');
+    document.querySelectorAll('#navigation a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth <= 991 && link.parentElement && !link.parentElement.classList.contains('menu-item-has-children')) {
+          closeDrawer();
         }
       });
-    }
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -78,25 +86,27 @@
    */
 
   function initSmoothScroll() {
-    const $ = window.jQuery || window.$;
-    if (!$) return;
-
-    $('a[href*="#"]:not([href="#"]):not([href="#sidebar"])').on('click', function () {
-      if (
-        location.pathname.replace(/^\//, '') === this.pathname.replace(/^\//, '') &&
-        location.hostname === this.hostname
-      ) {
-        const target = $(this.hash).length ? $(this.hash) : $('[name=' + this.hash.slice(1) + ']');
-        if (target.length) {
-          $('html, body').animate(
-            {
-              scrollTop: target.offset().top - 30
-            },
-            600
-          );
-          return false;
+    const anchors = document.querySelectorAll('a[href*="#"]:not([href="#"]):not([href="#sidebar"])');
+    anchors.forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        if (
+          location.pathname.replace(/^\//, '') === anchor.pathname.replace(/^\//, '') &&
+          location.hostname === anchor.hostname &&
+          anchor.hash
+        ) {
+          const id = decodeURIComponent(anchor.hash.slice(1));
+          const target = document.getElementById(id) || document.querySelector(`[name="${CSS.escape(id)}"]`);
+          if (target) {
+            e.preventDefault();
+            const rect = target.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            window.scrollTo({
+              top: Math.max(0, rect.top + scrollTop - 30),
+              behavior: 'smooth'
+            });
+          }
         }
-      }
+      });
     });
   }
 
@@ -104,89 +114,6 @@
     document.addEventListener('DOMContentLoaded', initSmoothScroll);
   } else {
     initSmoothScroll();
-  }
-})();
-
-// =============================================================================
-// Module: accordion.js
-// =============================================================================
-(function () {
-  /**
-   * Accordion Module
-   * Handles conference presentations accordion toggle animation
-   */
-
-  function initAccordion() {
-    const accordionHeadings = document.querySelectorAll('.cv-accordion .panel-heading');
-    if (!accordionHeadings.length) return;
-
-    accordionHeadings.forEach(function (heading) {
-      heading.addEventListener('click', function () {
-        const icon = this.querySelector('i.fa');
-        const useEl = this.querySelector('svg.icon use');
-        const collapse = this.nextElementSibling;
-        if (!collapse) return;
-
-        setTimeout(function () {
-          const isOpen = collapse.classList.contains('in');
-          if (useEl) {
-            useEl.setAttribute('href', isOpen ? '#icon-chevron-up' : '#icon-chevron-down');
-          }
-          if (icon) {
-            if (isOpen) {
-              icon.classList.remove('fa-chevron-down');
-              icon.classList.add('fa-chevron-up');
-            } else {
-              icon.classList.remove('fa-chevron-up');
-              icon.classList.add('fa-chevron-down');
-            }
-          }
-        }, 150);
-      });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAccordion);
-  } else {
-    initAccordion();
-  }
-})();
-
-// =============================================================================
-// Module: timeline.js
-// =============================================================================
-(function () {
-  /**
-   * Timeline Module
-   * Handles expand/collapse toggling for academic timeline entries
-   */
-
-  function initTimeline() {
-    const $ = window.jQuery || window.$;
-    if (!$) return;
-
-    const $timeline = $('ul.timeline');
-    if (!$timeline.length) return;
-
-    // Open first item by default if none is open
-    if (!$timeline.find('li.open').length) {
-      $timeline.children().first().addClass('open').find('.text').slideDown(200);
-    }
-
-    // Toggle on subject click
-    $timeline.on('click', 'li .data .subject', function (e) {
-      e.preventDefault();
-      const $item = $(this).closest('li');
-      $item.toggleClass('open');
-      $item.find('.text').slideToggle(250);
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTimeline);
-  } else {
-    initTimeline();
   }
 })();
 
@@ -2239,7 +2166,47 @@
       }
     }
 
-    // 2. Interactive Weekly Syllabus Table with Expandable Accordion Drawers (legacy tables only)
+    // 2. Interactive Weekly Syllabus Table with Expandable Accordion Drawers
+    const scheduleTables = markdownContainer.querySelectorAll('table.lesson-schedule-table');
+    scheduleTables.forEach(function (table) {
+      const weekRows = Array.from(table.querySelectorAll('tbody tr.lesson-week-row'));
+      weekRows.forEach(function (row) {
+        const detailRow = row.nextElementSibling;
+        if (!detailRow || !detailRow.classList.contains('lesson-week-detail-row')) return;
+
+        function toggleRow() {
+          const isCurrentlyActive = row.classList.contains('active');
+
+          table.querySelectorAll('tr.lesson-week-row.active').forEach(function (otherRow) {
+            otherRow.classList.remove('active');
+            otherRow.setAttribute('aria-expanded', 'false');
+          });
+          table.querySelectorAll('tr.lesson-week-detail-row').forEach(function (otherDetail) {
+            otherDetail.style.display = 'none';
+          });
+
+          if (!isCurrentlyActive) {
+            row.classList.add('active');
+            row.setAttribute('aria-expanded', 'true');
+            detailRow.style.display = 'table-row';
+          }
+        }
+
+        row.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          toggleRow();
+        });
+
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleRow();
+          }
+        });
+      });
+    });
+
+    // Legacy Markdown pipe-table accordion support
     const syllabusTables = markdownContainer.querySelectorAll('table:not(.lesson-schedule-table)');
     syllabusTables.forEach(function (table) {
       const rows = Array.from(table.querySelectorAll('tbody tr'));
@@ -2283,16 +2250,14 @@
           const drawer = document.createElement('div');
           drawer.className = 'lesson-week-detail-drawer markdown-body';
 
-          // Retrieve pre-rendered content from store
-          const storedContent = document.getElementById('week-content-' + weekNum);
-          if (storedContent && storedContent.innerHTML.trim() !== '') {
-            drawer.innerHTML = storedContent.innerHTML;
-          } else {
-            // Fallback to topic + duty summary
-            const topicCell = row.cells[1] ? row.cells[1].textContent.trim() : '';
-            const dutyText = lastCell ? lastCell.textContent.replace('▾', '').replace('▿', '').trim() : '';
-            drawer.innerHTML = `<h4>${topicCell}</h4><p>${dutyText}</p>`;
-          }
+          const topicCell = row.cells[1] ? row.cells[1].textContent.trim() : '';
+          const dutyText = lastCell ? lastCell.textContent.replace('▾', '').replace('▿', '').trim() : '';
+          const h4 = document.createElement('h4');
+          h4.textContent = topicCell;
+          const p = document.createElement('p');
+          p.textContent = dutyText;
+          drawer.appendChild(h4);
+          drawer.appendChild(p);
 
           detailCell.appendChild(drawer);
           detailRow.appendChild(detailCell);

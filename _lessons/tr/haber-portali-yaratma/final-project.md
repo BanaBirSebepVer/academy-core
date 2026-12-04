@@ -6,20 +6,19 @@ order: 2
 sitemap: false
 ---
 
-Bu bir grup projesi olacak ama herkes bireysel olarak not alacak. Her üye **10 içerik** yazmalı ve bunları sisteme yüklemelidir.
+Bu çalışma bir grup projesi olarak yürütülecek ancak değerlendirme her öğrencinin kendi katkısı üzerinden bireysel olarak yapılacaktır. Her grup üyesi özgün olarak **10 içerik** üretmeli ve bunları grup sistemine yüklemelidir.
 
 **Değerlendirme Kriterleri:**
-
-- Grup Domaininin Alınması
-- Sistemin Kurulması ve Kullanıcıların Atanması
-- Temanın Düzenlenmesi
-- Analitik Kurulumu
-- Sayfaların Hazırlanması
-- Menülerin Hazırlanması
-- Rapor (Grup çalışmasında yaşanan durumları anlattığınız yazılı metin)
-- Haberler (Gönderiler):
-  - Gönderi kalitesi
-  - Etik kurallara uygunluk
-  - Orijinallik ve özgünlük
-  - Anahtar Kelimeler ve SEO
-  - Metin uzunluğu ve derinlik
+- Grup Alan Adının (Domain) ve Barındırma Altyapısının Temini
+- WordPress Sisteminin Kurulması ve Editörel Kullanıcı Rollerinin Atanması
+- Temanın ve Kullanıcı Arayüzünün Düzenlenmesi
+- Analitik ve SEO Eklentilerinin Kurulumu (Google Site Kit, Yoast SEO, LiteSpeed Cache)
+- Kurumsal Sayfaların (Hakkında, Künye, İletişim) Hazırlanması
+- Kategori Yapısı ve Gezinme Menülerinin Hazırlanması
+- Grup Çalışma Raporu (Proje sürecindeki görev dağılımını ve yaşanan süreçleri aktaran yazılı metin)
+- İçerikler (Gönderiler):
+  - Metin kurgusu ve okunabilirlik kalitesi
+  - Yayın ve telif etiği kurallarına uygunluk
+  - Orijinallik, özgünlük ve yapay zeka doğruluk denetimi
+  - Anahtar kelimeler ve SEO optimizasyonu
+  - Metin uzunluğu ve içerik derinliği

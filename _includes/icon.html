@@ -1,26 +1,40 @@
 {%- assign raw_name = include.name | default: include.icon | default: include.default | default: "external-link" -%}
-{%- assign clean_name = raw_name | remove: "fa-brands " | remove: "fab " | remove: "fas " | remove: "far " | remove: "fa " | remove: "ai " | remove: "fa-" | remove: "ai-" | strip -%}
+{%- assign clean_name = raw_name | remove: "fa-brands " | remove: "fa-solid " | remove: "fa-regular " | remove: "fab " | remove: "fas " | remove: "far " | remove: "fa " | remove: "ai " | remove: "fa-" | remove: "ai-" | strip -%}
 {%- case clean_name -%}
   {%- when "envelope-o", "envelope" -%}{%- assign icon_id = "envelope" -%}
   {%- when "calendar-o", "calendar" -%}{%- assign icon_id = "calendar" -%}
   {%- when "calendar-check-o", "calendar-check" -%}{%- assign icon_id = "calendar-check" -%}
   {%- when "folder-open-o", "folder-open" -%}{%- assign icon_id = "folder-open" -%}
   {%- when "folder-o", "folder" -%}{%- assign icon_id = "folder" -%}
-  {%- when "check-circle-o", "check-circle" -%}{%- assign icon_id = "check-circle" -%}
-  {%- when "check-square-o", "check-square" -%}{%- assign icon_id = "check-square" -%}
+  {%- when "check-circle-o", "circle-check", "check-circle" -%}{%- assign icon_id = "check-circle" -%}
+  {%- when "check-square-o", "square-check", "check-square" -%}{%- assign icon_id = "check-square" -%}
   {%- when "bookmark-o", "bookmark" -%}{%- assign icon_id = "bookmark" -%}
-  {%- when "file-o", "file-text-o", "file-text", "file-pdf-o", "newspaper-o" -%}{%- assign icon_id = "file-text" -%}
-  {%- when "twitter", "x-twitter" -%}{%- assign icon_id = "x-twitter" -%}
-  {%- when "building", "university" -%}{%- assign icon_id = "university" -%}
+  {%- when "file-o", "file-text-o", "file-lines", "file-text", "file-pdf-o", "newspaper-o" -%}{%- assign icon_id = "file-text" -%}
+  {%- when "twitter", "x", "x-twitter" -%}{%- assign icon_id = "x-twitter" -%}
+  {%- when "building", "building-columns", "university" -%}{%- assign icon_id = "university" -%}
   {%- when "code-fork", "code-branch" -%}{%- assign icon_id = "code-branch" -%}
   {%- when "phone-square", "phone" -%}{%- assign icon_id = "phone" -%}
   {%- when "clone", "copy" -%}{%- assign icon_id = "copy" -%}
   {%- when "refresh", "spinner" -%}{%- assign icon_id = "spinner" -%}
   {%- when "clock-o", "clock" -%}{%- assign icon_id = "clock" -%}
-  {%- when "zoom", "video-camera" -%}{%- assign icon_id = "video-camera" -%}
+  {%- when "zoom", "video", "video-camera" -%}{%- assign icon_id = "video-camera" -%}
   {%- when "teams", "microsoft" -%}{%- assign icon_id = "microsoft" -%}
   {%- when "tag", "tags" -%}{%- assign icon_id = "tags" -%}
   {%- when "sitemap", "network-wired" -%}{%- assign icon_id = "network-wired" -%}
+  {%- when "house", "home" -%}{%- assign icon_id = "home" -%}
+  {%- when "paintbrush", "paint-brush" -%}{%- assign icon_id = "paint-brush" -%}
+  {%- when "heart-pulse", "heartbeat" -%}{%- assign icon_id = "heartbeat" -%}
+  {%- when "location-dot", "map-marker-alt", "map-marker" -%}{%- assign icon_id = "map-marker" -%}
+  {%- when "magnifying-glass", "search" -%}{%- assign icon_id = "search" -%}
+  {%- when "xmark", "close", "times" -%}{%- assign icon_id = "times" -%}
+  {%- when "up-right-from-square", "external-link-alt", "external-link" -%}{%- assign icon_id = "external-link" -%}
+  {%- when "share-nodes", "share-alt" -%}{%- assign icon_id = "share-alt" -%}
+  {%- when "circle-info", "info-circle" -%}{%- assign icon_id = "info-circle" -%}
+  {%- when "circle-exclamation", "exclamation-circle" -%}{%- assign icon_id = "exclamation-circle" -%}
+  {%- when "triangle-exclamation", "exclamation-triangle" -%}{%- assign icon_id = "exclamation-triangle" -%}
+  {%- when "chart-pie", "pie-chart" -%}{%- assign icon_id = "pie-chart" -%}
+  {%- when "chart-line", "line-chart" -%}{%- assign icon_id = "line-chart" -%}
+  {%- when "list-check", "tasks" -%}{%- assign icon_id = "tasks" -%}
   {%- else -%}{%- assign icon_id = clean_name -%}
 {%- endcase -%}
 <svg class="icon{% if include.class %} {{ include.class }}{% endif %}"{% if include.style %} style="{{ include.style }}"{% endif %} aria-hidden="true"><use href="#icon-{{ icon_id }}"></use></svg>

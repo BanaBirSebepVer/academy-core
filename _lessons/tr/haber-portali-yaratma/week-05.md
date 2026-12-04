@@ -7,6 +7,7 @@ reading: Pratik 4
 sitemap: false
 ---
 
-Haber portalı hiyerarşisi oluşturulur: Kategori ağacı, künye ve iletişim sayfaları, ana ve alt gezinme menülerinin tasarımı tamamlanır.
+Dijital yayın platformlarının içerik organizasyonu ve bilgi mimarisi yapılandırılacaktır. Yayın politikası doğrultusunda içeriklerin sınıflandırılmasını sağlayan ana ve alt kategori hiyerarşisi ile etiketleme (taksonomi) ilkeleri incelenecektir.
+Uygulama kapsamında kurumsal şeffaflık ve yayın kimliği gereği platformda bulunması gereken temel statik sayfalar (Hakkında, Künye, İletişim vb.) oluşturulacaktır. Kullanıcı deneyimi ve site içi erişilebilirlik standartları çerçevesinde ana gezinme menüsü ve alt bilgi menüleri tasarlanarak oluşturulan sayfa ve kategorilerle ilişkilendirilecektir.
 
-**Görev:** Standart sayfalar (Hakkında, İletişim) oluşturma, kategoriler belirleme ve menüler oluşturma (Bireysel Site).
+**Görev:** Sayfa Ekleme, Kategori Belirleme ve Menü Oluşturma: Temel site bilgilerini içeren kurumsal sayfaların oluşturulması, yayın kategorilerinin belirlenmesi ve site içi gezinme menülerinin yapılandırılması.

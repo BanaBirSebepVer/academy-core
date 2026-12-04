@@ -1,15 +1,15 @@
 ---
-title: "Büyük Veri Çağında Dijital Ağlar ve Bilgi Yayılımı Modelleri"
-conference: "Uluslararası Hesaplamalı İletişim Konferansı"
-conference_url: "https://example.edu/conference"
-year: "2025"
+title: "Civil Disobedience in Spain: Comparison of BBC’s and TRT’s Representation of Catalan Autonomy"
+conference: "5th International Conference in Communication and Media Studies (Think, Talk, Cultivate Peace)"
+conference_url: "https://crcp.emu.edu.tr"
+year: "2019"
 author: "Can Bekcan"
 order: 1
 ---
 
-### Büyük Veri Çağında Dijital Ağlar ve Bilgi Yayılımı Modelleri (2025)
+### Civil Disobedience in Spain: Comparison of BBC’s and TRT’s Representation of Catalan Autonomy (2019)
 
-- **Konferans:** Uluslararası Hesaplamalı İletişim Konferansı (*International Conference on Computational Communication*)
-- **Yıl:** 2025
-- **Bağlantı:** [Konferans Web Sayfası](https://example.edu/conference)
+- **Konferans:** 5th International Conference in Communication and Media Studies (Think, Talk, Cultivate Peace)
+- **Yıl:** 2019
+- **Bağlantı:** [Konferans Web Sayfası](https://crcp.emu.edu.tr)
 - **Yazar:** Can Bekcan

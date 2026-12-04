@@ -1,9 +1,21 @@
 {% assign w_mod = include.module | default: page %}
 {% assign week_label = w_mod.label | default: w_mod.week | default: w_mod.title %}
 {% assign week_reading = w_mod.reading | default: w_mod.assignment | default: w_mod.practice | default: "—" %}
-<tr class="lesson-week-row" data-order="{{ w_mod.order }}">
+{% assign week_details = w_mod.content | strip %}
+<tr class="lesson-week-row" data-order="{{ w_mod.order }}"{% if week_details != "" %} tabindex="0" role="button" aria-expanded="false"{% endif %}>
   <td class="lesson-week-label">{{ week_label }}</td>
   <td class="lesson-week-topic">{{ w_mod.topic }}</td>
-  <td class="lesson-week-reading">{{ week_reading }}</td>
-  <td class="lesson-week-details">{{ w_mod.content | markdownify }}</td>
+  <td class="lesson-week-reading">
+    <span>{{ week_reading }}</span>
+    {% if week_details != "" %}<span class="week-toggle-arrow" aria-hidden="true">&#9662;</span>{% endif %}
+  </td>
 </tr>
+{% if week_details != "" %}
+<tr class="lesson-week-detail-row" style="display: none;">
+  <td colspan="3" class="lesson-week-detail-cell">
+    <div class="lesson-week-detail-drawer markdown-body">
+      {{ w_mod.content | markdownify }}
+    </div>
+  </td>
+</tr>
+{% endif %}

@@ -130,7 +130,47 @@ function initSingleLesson() {
     }
   }
 
-  // 2. Interactive Weekly Syllabus Table with Expandable Accordion Drawers (legacy tables only)
+  // 2. Interactive Weekly Syllabus Table with Expandable Accordion Drawers
+  const scheduleTables = markdownContainer.querySelectorAll('table.lesson-schedule-table');
+  scheduleTables.forEach(function (table) {
+    const weekRows = Array.from(table.querySelectorAll('tbody tr.lesson-week-row'));
+    weekRows.forEach(function (row) {
+      const detailRow = row.nextElementSibling;
+      if (!detailRow || !detailRow.classList.contains('lesson-week-detail-row')) return;
+
+      function toggleRow() {
+        const isCurrentlyActive = row.classList.contains('active');
+
+        table.querySelectorAll('tr.lesson-week-row.active').forEach(function (otherRow) {
+          otherRow.classList.remove('active');
+          otherRow.setAttribute('aria-expanded', 'false');
+        });
+        table.querySelectorAll('tr.lesson-week-detail-row').forEach(function (otherDetail) {
+          otherDetail.style.display = 'none';
+        });
+
+        if (!isCurrentlyActive) {
+          row.classList.add('active');
+          row.setAttribute('aria-expanded', 'true');
+          detailRow.style.display = 'table-row';
+        }
+      }
+
+      row.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        toggleRow();
+      });
+
+      row.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleRow();
+        }
+      });
+    });
+  });
+
+  // Legacy Markdown pipe-table accordion support
   const syllabusTables = markdownContainer.querySelectorAll('table:not(.lesson-schedule-table)');
   syllabusTables.forEach(function (table) {
     const rows = Array.from(table.querySelectorAll('tbody tr'));
@@ -174,16 +214,14 @@ function initSingleLesson() {
         const drawer = document.createElement('div');
         drawer.className = 'lesson-week-detail-drawer markdown-body';
 
-        // Retrieve pre-rendered content from store
-        const storedContent = document.getElementById('week-content-' + weekNum);
-        if (storedContent && storedContent.innerHTML.trim() !== '') {
-          drawer.innerHTML = storedContent.innerHTML;
-        } else {
-          // Fallback to topic + duty summary
-          const topicCell = row.cells[1] ? row.cells[1].textContent.trim() : '';
-          const dutyText = lastCell ? lastCell.textContent.replace('▾', '').replace('▿', '').trim() : '';
-          drawer.innerHTML = `<h4>${topicCell}</h4><p>${dutyText}</p>`;
-        }
+        const topicCell = row.cells[1] ? row.cells[1].textContent.trim() : '';
+        const dutyText = lastCell ? lastCell.textContent.replace('▾', '').replace('▿', '').trim() : '';
+        const h4 = document.createElement('h4');
+        h4.textContent = topicCell;
+        const p = document.createElement('p');
+        p.textContent = dutyText;
+        drawer.appendChild(h4);
+        drawer.appendChild(p);
 
         detailCell.appendChild(drawer);
         detailRow.appendChild(detailCell);

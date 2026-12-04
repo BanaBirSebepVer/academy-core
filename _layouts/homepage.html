@@ -1,14 +1,17 @@
 ---
 layout: default
 ---
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign lang_slash = "/" | append: current_lang | append: "/" %}
 
-{% assign display_name = page.name %}
-{% if display_name == 'index.md' or display_name == nil or display_name == '' %}
-  {% assign display_name = page.author | default: site.author | default: site.title %}
-{% endif %}
+{% assign display_name = person_full_name %}
+{% assign hero_avatar = page.image | default: page.avatar | default: person_avatar %}
+{% assign hero_bio = page.bio | default: person_bio %}
+{% assign hero_dept = page.department | default: person_department %}
+{% assign hero_inst = page.institution | default: person_institution %}
+{% assign spoken_languages = page.languages | default: person_languages %}
 
 <div id="inside" class="cv-homepage homepage-container">
   <!-- Print-Only US Academic CV Header -->
@@ -16,14 +19,14 @@ layout: default
     <h1>{{ display_name }}</h1>
     <div class="cv-contact-info">
       {% assign inst_line = "" | split: "" %}
-      {% if page.department and page.department != "" %}{% assign inst_line = inst_line | push: page.department %}{% endif %}
-      {% if page.institution and page.institution != "" %}{% assign inst_line = inst_line | push: page.institution %}{% endif %}
+      {% if person_title != "" %}{% assign inst_line = inst_line | push: person_title %}{% endif %}
+      {% if hero_dept and hero_dept != "" %}{% assign inst_line = inst_line | push: hero_dept %}{% endif %}
+      {% if hero_inst and hero_inst != "" %}{% assign inst_line = inst_line | push: hero_inst %}{% endif %}
       {% if inst_line.size > 0 %}<p class="cv-affiliation">{{ inst_line | join: ", " }}</p>{% endif %}
       <p class="cv-contact-details">
-        {% assign cv_email = site.data.socials.email | default: site.email %}
-        {% if cv_email and cv_email != "" %}<span>Email: {{ cv_email | replace: "mailto:", "" }}</span>{% endif %}
+        {% if person_email and person_email != "" %}<span>Email: {{ person_email | replace: "mailto:", "" }}</span>{% endif %}
         {% if site.url and site.url != "" %}<span> &bull; Web: {{ site.url }}</span>{% endif %}
-        {% if site.data.socials.orcid and site.data.socials.orcid != "" %}<span> &bull; ORCID: {{ site.data.socials.orcid | replace: "https://orcid.org/", "" }}</span>{% endif %}
+        {% if person_orcid and person_orcid != "" %}<span> &bull; ORCID: {{ person_orcid | replace: "https://orcid.org/", "" }}</span>{% endif %}
       </p>
     </div>
   </header>
@@ -34,14 +37,14 @@ layout: default
       <div class="row">
         <div class="col-sm-3 col-md-3 text-center">
           <div class="cv-hero-avatar">
-            <img src="{{ page.image | default: page.avatar | default: site.avatar | default: '/assets/images/default-avatar.svg' | relative_url }}" alt="{{ display_name }}" class="img-responsive cv-avatar-img" />
+            <img src="{{ hero_avatar | relative_url }}" alt="{{ display_name }}" class="img-responsive cv-avatar-img" />
           </div>
         </div>
         <div class="col-sm-9 col-md-9">
           <h1 class="cv-hero-name">{{ display_name }}</h1>
-          {% if page.bio %}
+          {% if hero_bio and hero_bio != "" %}
           <div class="cv-hero-bio">
-            <p>{{ page.bio }}</p>
+            <p>{{ hero_bio }}</p>
           </div>
           {% endif %}
 
@@ -504,33 +507,47 @@ layout: default
           <h2 class="cv-section-title">{{ locale.cv.conferences }}</h2>
         </div>
         <div class="col-sm-6 col-md-6">
-          <div class="panel-group cv-accordion" id="accordion-conf">
-            {% assign conf_years = confs | map: "year" | uniq | sort | reverse %}
+          {% assign conf_years = "" | split: "" %}
+          {% for item in confs %}
+            {% assign yr_str = item.year | append: "" | strip %}
+            {% if yr_str != "" %}
+              {% unless conf_years contains yr_str %}
+                {% assign conf_years = conf_years | push: yr_str %}
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+          {% assign conf_years = conf_years | sort | reverse %}
+          {% assign sorted_confs = confs | sort: "order" %}
+
+          <ul class="ul-dates">
             {% for yr in conf_years %}
-            {% assign yr_conferences = confs | where: "year", yr | sort: "order" %}
-            <div class="panel panel-default">
-              <div class="panel-heading">
-                <h4 class="panel-title">
-                  <a data-toggle="collapse" data-parent="#accordion-conf" href="#collapse-conf-{{ yr }}">
-                    {{ yr }} {% include icon.html name="chevron-down" class="pull-right" %}
-                  </a>
-                </h4>
+            <li>
+              <div class="dates">
+                <span>{{ yr }}</span>
               </div>
-              <div id="collapse-conf-{{ yr }}" class="panel-collapse collapse {% if forloop.first %}in{% endif %}">
-                <div class="panel-body">
-                  {% for conf in yr_conferences %}
-                  <p>
-                    {{ conf.title }} – 
-                    <a href="{{ conf.conference_url | default: conf.link }}" target="_blank" rel="noopener noreferrer">
-                      {{ conf.conference }}
-                    </a>
-                  </p>
-                  {% endfor %}
-                </div>
+              <div class="content">
+                {% for conf in sorted_confs %}
+                  {% assign c_yr = conf.year | append: "" | strip %}
+                  {% if c_yr == yr %}
+                  <div class="cv-conference-item" style="margin-bottom: 10px;">
+                    <h4>{{ conf.title }}</h4>
+                    {% if conf.conference and conf.conference != "" %}
+                    <p style="line-height: 1.4;">
+                      {% assign c_url = conf.conference_url | default: conf.link | default: "" | strip %}
+                      {% if c_url != "" %}
+                        <a href="{{ c_url }}" target="_blank" rel="noopener noreferrer">{{ conf.conference }}</a>
+                      {% else %}
+                        {{ conf.conference }}
+                      {% endif %}
+                    </p>
+                    {% endif %}
+                  </div>
+                  {% endif %}
+                {% endfor %}
               </div>
-            </div>
+            </li>
             {% endfor %}
-          </div>
+          </ul>
         </div>
         <div class="col-sm-3 col-md-3"></div>
       </div>
@@ -802,7 +819,7 @@ layout: default
   {% endif %}
 
   <!-- 11. Languages -->
-  {% if page.languages and page.languages.size > 0 %}
+  {% if spoken_languages and spoken_languages.size > 0 %}
   <section class="cv-section">
     <div class="container-fluid">
       <div class="row">
@@ -811,10 +828,10 @@ layout: default
         </div>
         <div class="col-sm-6 col-md-6">
           <ul class="list-unstyled cv-languages-list">
-            {% for lang in page.languages %}
+            {% for lang in spoken_languages %}
             <li>
               <strong>{% include icon.html name="scroll" %}&nbsp;&nbsp;</strong>
-              <span>{{ lang.name }}</span>
+              <span>{{ lang.name | default: lang }}</span>
             </li>
             {% endfor %}
           </ul>

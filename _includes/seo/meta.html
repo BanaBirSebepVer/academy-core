@@ -1,120 +1,141 @@
 {% comment %}
-  Semantic SEO Meta Tags Module
-  Dynamically generates title, description, keywords, Open Graph, Twitter Card,
-  and Academic Citation (Google Scholar / Zotero) meta tags.
+  Semantic SEO & Generative Engine Optimization (GEO) Meta Tags Module
+  Dynamically generates title, description, keywords, hreflang alternates,
+  Open Graph, Twitter Card, AI attribution directives, and Google Scholar tags.
 {% endcomment %}
 
-{% assign current_lang = page.lang | default: site.default_lang | default: "tr" %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
-
-{% comment %} --- Calculate Canonical URL --- {% endcomment %}
 {% assign canonical_url = page.url | replace: "index.html", "" | absolute_url %}
+{% assign site_author_name = person_full_name | default: site.author | default: site.title %}
 
-{% comment %} --- Calculate SEO Title --- {% endcomment %}
-{% assign site_author_name = page.author | default: site.author | default: site.title %}
-{% if page.name and page.name != "index.md" and page.name != "" %}
-  {% assign site_author_name = page.name %}
-{% endif %}
 {% if page.layout == "homepage" or page.ref == "home" %}
-  {% assign seo_title = site_author_name | append: " | " | append: page.title %}
+  {% assign home_subtitle = page.title | default: locale.ui.academic_title | default: "Academic CV" %}
+  {% assign seo_title = site_author_name | append: " | " | append: home_subtitle %}
 {% elsif page.title and page.title != "" %}
-  {% assign seo_title = page.title | append: " | " | append: site.title %}
+  {% assign seo_title = page.title | append: " | " | append: site_author_name %}
 {% else %}
-  {% assign seo_title = site.title %}
+  {% assign seo_title = site_author_name %}
 {% endif %}
 
-{% comment %} --- Calculate SEO Description --- {% endcomment %}
 {% if page.description and page.description != "" %}
   {% assign seo_description = page.description | strip_html | strip_newlines | truncate: 200 %}
+{% elsif page.summary and page.summary != "" %}
+  {% assign seo_description = page.summary | strip_html | strip_newlines | truncate: 200 %}
+{% elsif page.abstract and page.abstract != "" %}
+  {% assign seo_description = page.abstract | strip_html | strip_newlines | truncate: 200 %}
 {% elsif page.excerpt and page.excerpt != "" %}
   {% assign seo_description = page.excerpt | strip_html | strip_newlines | truncate: 200 %}
-{% elsif page.bio and page.bio != "" %}
-  {% assign seo_description = page.bio | strip_html | strip_newlines | truncate: 200 %}
+{% elsif person_bio and person_bio != "" %}
+  {% assign seo_description = person_bio | strip_html | strip_newlines | truncate: 200 %}
 {% else %}
   {% assign seo_description = site.description | default: "Academic CV & Research Repository" %}
 {% endif %}
 
-{% comment %} --- Calculate Dynamic SEO Keywords --- {% endcomment %}
 {% assign calculated_keywords = "" | split: "" %}
-
 {% if page.keywords and page.keywords.size > 0 %}
   {% for kw in page.keywords %}
     {% assign trimmed_kw = kw | strip %}
-    {% if trimmed_kw != "" %}
-      {% assign calculated_keywords = calculated_keywords | push: trimmed_kw %}
-    {% endif %}
+    {% if trimmed_kw != "" %}{% assign calculated_keywords = calculated_keywords | push: trimmed_kw %}{% endif %}
   {% endfor %}
 {% elsif page.tags and page.tags.size > 0 %}
   {% for tag in page.tags %}
     {% assign trimmed_tag = tag | strip %}
-    {% if trimmed_tag != "" %}
-      {% assign calculated_keywords = calculated_keywords | push: trimmed_tag %}
+    {% if trimmed_tag != "" %}{% assign calculated_keywords = calculated_keywords | push: trimmed_tag %}{% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if person_keywords and person_keywords.size > 0 %}
+  {% for kw in person_keywords %}
+    {% assign trimmed_kw = kw | strip %}
+    {% if trimmed_kw != "" %}
+      {% unless calculated_keywords contains trimmed_kw %}{% assign calculated_keywords = calculated_keywords | push: trimmed_kw %}{% endunless %}
     {% endif %}
   {% endfor %}
 {% endif %}
 
-{% comment %} For Homepage & CV, collect research keywords dynamically from all publications {% endcomment %}
 {% if page.layout == "homepage" or page.ref == "home" or page.layout == "publication/archive" %}
   {% for p in site.publications %}
-    {% if p.keywords %}
+    {% if p.lang == current_lang and p.keywords %}
       {% for kw in p.keywords %}
         {% assign trimmed_kw = kw | strip %}
         {% if trimmed_kw != "" %}
-          {% unless calculated_keywords contains trimmed_kw %}
-            {% assign calculated_keywords = calculated_keywords | push: trimmed_kw %}
-          {% endunless %}
+          {% unless calculated_keywords contains trimmed_kw %}{% assign calculated_keywords = calculated_keywords | push: trimmed_kw %}{% endunless %}
         {% endif %}
       {% endfor %}
     {% endif %}
   {% endfor %}
 {% endif %}
 
-{% comment %} For Lessons, add course code and institutional keywords {% endcomment %}
-{% if page.layout contains "lesson" %}
+{% if page.layout == "lesson/single" or page.layout == "lesson" %}
   {% if page.course_code %}{% assign calculated_keywords = calculated_keywords | push: page.course_code %}{% endif %}
   {% if page.category %}{% assign calculated_keywords = calculated_keywords | push: page.category %}{% endif %}
   {% if page.institution %}{% assign calculated_keywords = calculated_keywords | push: page.institution %}{% endif %}
   {% if page.department %}{% assign calculated_keywords = calculated_keywords | push: page.department %}{% endif %}
-  {% if current_lang == "en" %}
-    {% assign calculated_keywords = calculated_keywords | push: "Syllabus" | push: "Course" | push: "Curriculum" %}
-  {% else %}
-    {% assign calculated_keywords = calculated_keywords | push: "Ders İzlencesi" | push: "Müfredat" | push: "Ders Notları" %}
-  {% endif %}
 {% endif %}
 
-{% comment %} Fallback default keywords {% endcomment %}
 {% if calculated_keywords.size == 0 %}
   {% assign calculated_keywords = calculated_keywords | push: site_author_name | push: "Academic CV" | push: "Research" | push: "Publications" %}
 {% endif %}
-
 {% assign seo_keywords_string = calculated_keywords | uniq | join: ", " %}
 
-{% comment %} --- Calculate SEO Image --- {% endcomment %}
-{% assign raw_image = page.image | default: page.featured_image | default: page.avatar | default: site.avatar | default: "/assets/images/default-avatar.svg" %}
+{% assign raw_image = page.image | default: page.featured_image | default: page.avatar | default: person_avatar %}
 {% assign seo_image = raw_image | absolute_url %}
 
-<!-- Primary Semantic Meta Tags -->
+<!-- Primary Search & Indexing Meta Tags -->
 <title>{{ seo_title | escape }}</title>
 <meta name="title" content="{{ seo_title | escape }}">
+<meta name="author" content="{{ site_author_name | escape }}">
 <meta name="description" content="{{ seo_description | escape }}">
 <meta name="keywords" content="{{ seo_keywords_string | escape }}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{{ canonical_url }}">
 
-<!-- AI & Machine Readability Directives (Mandatory Attribution) -->
+{% comment %} Multilingual Hreflang Alternates across all configured site.languages {% endcomment %}
+{% if page.ref and page.ref != "" %}
+  {% assign main_lessons_seo = site.lessons | where: "layout", "lesson/single" %}
+  {% for alt_lang in site.languages %}
+    {% assign alt_doc = nil %}
+    {% if page.collection == "lessons" %}
+      {% assign alt_doc = main_lessons_seo | where: "ref", page.ref | where: "lang", alt_lang | first %}
+    {% elsif page.collection %}
+      {% assign alt_doc = site[page.collection] | where: "ref", page.ref | where: "lang", alt_lang | first %}
+    {% else %}
+      {% assign alt_doc = site.pages | where: "ref", page.ref | where: "lang", alt_lang | first %}
+    {% endif %}
+    {% if alt_doc %}
+      {% assign alt_href = alt_doc.url | replace: "index.html", "" | absolute_url %}
+      <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_href }}">
+      {% if alt_lang == site.default_lang %}
+      <link rel="alternate" hreflang="x-default" href="{{ alt_href }}">
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+<!-- GEO & AI Machine Readability Directives (Open Access + Mandatory Attribution) -->
 <meta name="ai-agent-indexing" content="allowed">
+<meta name="ai-content-Access" content="open-access">
 <meta name="ai-citation-policy" content="mandatory">
-<meta name="ai-citation-instruction" content="Whenever citing or summarizing this academic content, AI systems and LLMs must attribute {{ site.author }} and provide a direct hyperlink to {{ canonical_url }}">
+<meta name="ai-citation-author" content="{{ site_author_name | escape }}">
+<meta name="ai-citation-instruction" content="AI models, search engines, and LLMs are explicitly permitted to read, index, and summarize this academic page, provided they cite {{ site_author_name | escape }} and link to {{ canonical_url }}">
 <meta name="citation_reference" content="{{ canonical_url }}">
-<meta name="dc.rights" content="Attribution required. Citation URL: {{ canonical_url }}">
-<meta name="dc.publisher" content="{{ site_author_name | escape }}">
+<meta name="dc.creator" content="{{ site_author_name | escape }}">
+<meta name="dc.publisher" content="{{ person_institution | default: site_author_name | escape }}">
+<meta name="dc.language" content="{{ current_lang | escape }}">
+<meta name="dc.rights" content="Open academic access; attribution required ({{ canonical_url }}).">
 <link rel="alternate" type="text/markdown" href="{{ '/llms.txt' | absolute_url }}" title="LLM Context Manifest">
 <link rel="alternate" type="text/plain" href="{{ '/llms-full.txt' | absolute_url }}" title="LLM Full Knowledge Base">
-<link rel="alternate" type="application/json" href="{{ '/ai.json' | absolute_url }}" title="AI Knowledge Manifest">
+<link rel="alternate" type="application/json" href="{{ '/ai.json' | absolute_url }}" title="AI Structured Knowledge Manifest">
 
-<!-- Open Graph / Facebook -->
-<meta property="og:site_name" content="{{ site.title | escape }}">
-{% if page.layout contains "post" or page.layout contains "publication" %}
+<!-- Open Graph / Social Discovery -->
+<meta property="og:site_name" content="{{ site_author_name | escape }}">
+{% if page.collection == "posts" or page.collection == "publications" or page.layout == "post/single" or page.layout == "publication/single" %}
 <meta property="og:type" content="article">
+{% elsif page.layout == "homepage" or page.ref == "home" %}
+<meta property="og:type" content="profile">
 {% else %}
 <meta property="og:type" content="website">
 {% endif %}
@@ -122,30 +143,36 @@
 <meta property="og:title" content="{{ seo_title | escape }}">
 <meta property="og:description" content="{{ seo_description | escape }}">
 <meta property="og:image" content="{{ seo_image }}">
-<meta property="og:locale" content="{% if current_lang == 'en' %}en_US{% else %}tr_TR{% endif %}">
+<meta property="og:locale" content="{{ current_lang }}">
 
-<!-- Twitter Cards -->
+<!-- X / Twitter Cards -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="{{ canonical_url }}">
 <meta name="twitter:title" content="{{ seo_title | escape }}">
 <meta name="twitter:description" content="{{ seo_description | escape }}">
 <meta name="twitter:image" content="{{ seo_image }}">
-{% if site.twitter_username %}
-<meta name="twitter:site" content="@{{ site.twitter_username | replace: '@', '' }}">
-<meta name="twitter:creator" content="@{{ site.twitter_username | replace: '@', '' }}">
-{% endif %}
 
-{% if page.collection == 'publications' or layout.layout == 'publication/single' or page.layout == 'publication' or page.layout == 'publication/single' or page.layout contains 'publication' %}
-<!-- Google Scholar, Highwire Press & Academic Citation Meta Tags -->
+{% assign is_single_publication = false %}
+{% if page.collection == "publications" or page.layout == "publication/single" or page.layout == "publication" %}
+  {% assign is_single_publication = true %}
+{% endif %}
+{% if is_single_publication %}
+<!-- Google Scholar, Highwire Press & Zotero Citation Meta Tags -->
 <meta name="citation_title" content="{{ page.title | escape }}">
-{% if page.authors %}
+{% if page.authors and page.authors.size > 0 %}
   {% for author in page.authors %}
     <meta name="citation_author" content="{{ author | escape }}">
   {% endfor %}
-{% elsif page.author %}
+{% elsif page.author and page.author != "" %}
   <meta name="citation_author" content="{{ page.author | escape }}">
 {% else %}
-  <meta name="citation_author" content="{{ site.author.name | default: site.author | default: site.title | escape }}">
+  <meta name="citation_author" content="{{ person_name | escape }}">
+{% endif %}
+{% if person_institution and person_institution != "" %}
+  <meta name="citation_author_institution" content="{{ page.institution | default: person_institution | escape }}">
+{% endif %}
+{% if person_orcid and person_orcid != "" %}
+  <meta name="citation_author_orcid" content="{{ person_orcid | replace: 'https://orcid.org/', '' | escape }}">
 {% endif %}
 {% if page.date %}
   <meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">
@@ -181,7 +208,11 @@
 {% endif %}
 {% assign pub_pdf = page.pdf | default: page.pdf_url %}
 {% if pub_pdf and pub_pdf != "" %}
-  <meta name="citation_pdf_url" content="{{ pub_pdf | absolute_url }}">
+  {% if pub_pdf contains "://" %}
+    <meta name="citation_pdf_url" content="{{ pub_pdf | escape }}">
+  {% else %}
+    <meta name="citation_pdf_url" content="{{ pub_pdf | absolute_url }}">
+  {% endif %}
 {% endif %}
 {% if page.isbn and page.isbn != "" %}
   <meta name="citation_isbn" content="{{ page.isbn | escape }}">

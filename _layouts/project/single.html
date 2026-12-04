@@ -1,13 +1,14 @@
 ---
 layout: default
 ---
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign home_page = site.pages | where: "ref", "home" | where: "lang", current_lang | first %}
-{% assign home_url = home_page.url | default: "/" | relative_url %}
+{% assign home_url = home_page.url | default: person_home_url | relative_url %}
 {% assign projects_page = site.pages | where: "ref", "projects" | where: "lang", current_lang | first %}
 {% assign default_projects_url = "/projeler/" %}
-{% if current_lang == "en" %}{% assign default_projects_url = "/en/projects/" %}{% endif %}
+{% if current_lang != site.default_lang %}{% assign default_projects_url = "/" | append: current_lang | append: "/projects/" %}{% endif %}
 {% assign projects_url = projects_page.url | default: default_projects_url | relative_url %}
 {% assign projects_title = projects_page.title | default: locale.ui.projects_title | default: "Projects" %}
 
@@ -89,8 +90,8 @@ layout: default
             <!-- Authoritative Citation & AI Reference Notice -->
             <div class="ai-citation-reference" itemprop="citation" style="margin-top: 20px; margin-bottom: 15px; padding: 10px 15px; background: #fafafa; border-left: 3px solid #0056b3; border-radius: 3px;">
               <small class="text-muted">
-                {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation / AI Reference" }}:</strong>
-                {{ site.author }}, "{{ page.title }}", {{ site.institution }}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
+                {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation" }}:</strong>
+                {{ person_full_name }}, "{{ page.title }}"{% if person_institution and person_institution != "" %}, {{ person_institution }}{% endif %}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
               </small>
             </div>
 

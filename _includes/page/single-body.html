@@ -1,7 +1,8 @@
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign home_page = site.pages | where: "ref", "home" | where: "lang", current_lang | first %}
-{% assign home_url = home_page.url | default: "/" | relative_url %}
+{% assign home_url = home_page.url | default: person_home_url | relative_url %}
 
 {% comment %} Dynamically detect parent directory and parent index page {% endcomment %}
 {% assign path_parts = page.path | split: "/" %}
@@ -121,8 +122,8 @@
             <!-- Authoritative Citation & AI Reference Notice -->
             <div class="ai-citation-reference" itemprop="citation" style="margin-top: 20px; margin-bottom: 15px; padding: 10px 15px; background: #fafafa; border-left: 3px solid #0056b3; border-radius: 3px;">
               <small class="text-muted">
-                {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation / AI Reference" }}:</strong>
-                {{ site.author }}, "{{ page.title }}", {{ site.institution }}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
+                {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation" }}:</strong>
+                {{ person_full_name }}, "{{ page.title }}"{% if person_institution and person_institution != "" %}, {{ person_institution }}{% endif %}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
               </small>
             </div>
 

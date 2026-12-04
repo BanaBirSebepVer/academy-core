@@ -2,11 +2,9 @@
 layout: lesson/week
 order: 8
 label: Hafta 8
-topic: Dijital Haber Yazımı ve Başlık Stratejileri
-reading: Pratik 7
+topic: Vize Sınavları
+reading: Sınavımız Bulunmamaktadır
 sitemap: false
 ---
 
-Ters piramit kuralının web ortamına uyarlanması, arama motoru optimizasyonuna uygun etiketleme ve okuyucu güvenini koruyan başlık teknikleri uygulanır.
-
-**Görev:** SEO uyumlu bir haber yazımı ve tıklama tuzağı (clickbait) olmayan başlık testi (Bireysel Site).
+**Görev:** Dönem İçi Kontrol ve Proje Planlaması: Bireysel sitedeki önceki haftalara ait eksik uygulamaların giderilmesi ve grup projesi için yayın planı ile teknik altyapı hazırlıklarının gözden geçirilmesi.

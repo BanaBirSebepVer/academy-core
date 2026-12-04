@@ -1,15 +1,15 @@
 ---
-title: "Digital Networks and Information Diffusion Models in the Big Data Era"
-conference: "International Conference on Computational Communication"
-conference_url: "https://example.edu/conference"
-year: "2025"
+title: "Civil Disobedience in Spain: Comparison of BBC’s and TRT’s Representation of Catalan Autonomy"
+conference: "5th International Conference in Communication and Media Studies (Think, Talk, Cultivate Peace)"
+conference_url: "https://crcp.emu.edu.tr"
+year: "2019"
 author: "Can Bekcan"
 order: 1
 ---
 
-### Digital Networks and Information Diffusion Models in the Big Data Era (2025)
+### Civil Disobedience in Spain: Comparison of BBC’s and TRT’s Representation of Catalan Autonomy (2019)
 
-- **Conference:** International Conference on Computational Communication
-- **Year:** 2025
-- **Link:** [Conference Website](https://example.edu/conference)
+- **Conference:** 5th International Conference in Communication and Media Studies (Think, Talk, Cultivate Peace)
+- **Year:** 2019
+- **Link:** [Conference Website](https://crcp.emu.edu.tr)
 - **Author:** Can Bekcan

@@ -4,51 +4,59 @@
  */
 
 function initNavigation() {
-  const $ = window.jQuery || window.$;
-  if (!$) return;
+  const sidebar = document.getElementById('sidebar');
+  const main = document.getElementById('main');
+  const overlay = document.getElementById('overlay');
+  const mobileToggles = document.querySelectorAll('a.mobilemenu');
 
-  const $sidebar = $('#sidebar');
-  const $main = $('#main');
-  const $overlay = $('#overlay');
-  const $mobileToggle = $('a.mobilemenu');
+  function closeDrawer() {
+    if (sidebar) sidebar.classList.remove('sidebar-open');
+    if (main) main.classList.remove('sideIn');
+    if (overlay) overlay.classList.remove('active');
+  }
 
-  // Mobile menu drawer toggle
-  $mobileToggle.on('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    $sidebar.toggleClass('sidebar-open');
-    $main.toggleClass('sideIn');
-    $overlay.toggleClass('active');
+  mobileToggles.forEach(function (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (sidebar) sidebar.classList.toggle('sidebar-open');
+      if (main) main.classList.toggle('sideIn');
+      if (overlay) overlay.classList.toggle('active');
+    });
   });
 
-  // Dismiss drawer when clicking on the dark backdrop
-  $overlay.on('click', function () {
-    $sidebar.removeClass('sidebar-open');
-    $main.removeClass('sideIn');
-    $overlay.removeClass('active');
-  });
+  if (overlay) {
+    overlay.addEventListener('click', closeDrawer);
+  }
 
   // Submenu toggle for expandable menu items
-  $('#navigation li.menu-item-has-children > span.submenu-trigger').on('click', function (e) {
-    e.preventDefault();
-    const $parent = $(this).parent();
-    $parent.toggleClass('open');
-    $parent.find('> ul.sub-menu').slideToggle(200);
+  const triggers = document.querySelectorAll('#navigation li.menu-item-has-children > span.submenu-trigger');
+  triggers.forEach(function (trigger) {
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      const parent = trigger.parentElement;
+      if (!parent) return;
+      const isOpen = parent.classList.toggle('open');
+      const subMenu = parent.querySelector(':scope > ul.sub-menu');
+      if (subMenu) {
+        subMenu.style.display = isOpen ? 'block' : 'none';
+      }
+    });
   });
 
   // Ensure active submenu remains expanded on load
-  $('#navigation li.menu-item-has-children.open > ul.sub-menu').show();
+  document.querySelectorAll('#navigation li.menu-item-has-children.open > ul.sub-menu').forEach(function (subMenu) {
+    subMenu.style.display = 'block';
+  });
 
   // Close mobile drawer when clicking a link on mobile screens
-  if ($(window).width() <= 991) {
-    $('#navigation a').on('click', function () {
-      if (!$(this).parent().hasClass('menu-item-has-children')) {
-        $sidebar.removeClass('sidebar-open');
-        $main.removeClass('sideIn');
-        $overlay.removeClass('active');
+  document.querySelectorAll('#navigation a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (window.innerWidth <= 991 && link.parentElement && !link.parentElement.classList.contains('menu-item-has-children')) {
+        closeDrawer();
       }
     });
-  }
+  });
 }
 
 if (document.readyState === 'loading') {

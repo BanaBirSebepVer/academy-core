@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 /**
  * Navigation & Menu Styles
  * Handles sidebar menus, submenus, dropdown toggles, active indicators, and mobile button
@@ -165,7 +167,7 @@ ul#navigation .menu-item-has-children {
 
 #navigation .menu-item-has-children.active > .submenu-trigger:after,
 #navigation .menu-item-has-children.open > .submenu-trigger:after {
-  content: "–" !important;
+  content: "\2013" !important;
 }
 
 ul#navigation li.open > .sub-menu {

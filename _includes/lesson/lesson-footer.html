@@ -1,15 +1,16 @@
 <!-- Lesson Footer Navigation -->
-{% assign current_lang = page.lang | default: site.default_lang %}
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
 {% assign locale = site.data.locales[current_lang] %}
 {% assign lessons_page = site.pages | where: "ref", "lessons" | where: "lang", current_lang | first %}
 {% assign default_lessons_url = "/dersler/" %}
-{% if current_lang == "en" %}{% assign default_lessons_url = "/en/lessons/" %}{% endif %}
+{% if current_lang != site.default_lang %}{% assign default_lessons_url = "/" | append: current_lang | append: "/lessons/" %}{% endif %}
 {% assign lessons_archive_url = lessons_page.url | default: default_lessons_url | relative_url %}
 
 <div class="ai-citation-reference" itemprop="citation" style="margin-top: 15px; margin-bottom: 15px; padding: 10px 15px; background: #fafafa; border-left: 3px solid #0056b3; border-radius: 3px;">
   <small class="text-muted">
-    {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation / AI Reference" }}:</strong>
-    {{ page.instructor | default: site.author }}, "{{ page.title }}{% if page.course_code %} ({{ page.course_code }}){% endif %}", {{ page.institution | default: site.institution }}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
+    {% include icon.html name="quote-left" %} <strong>{{ locale.ui.citation_notice | default: "Citation" }}:</strong>
+    {{ page.instructor | default: person_full_name }}, "{{ page.title }}{% if page.course_code %} ({{ page.course_code }}){% endif %}"{% assign cite_inst = page.institution | default: person_institution %}{% if cite_inst and cite_inst != "" %}, {{ cite_inst }}{% endif %}. URL: <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
   </small>
 </div>
 

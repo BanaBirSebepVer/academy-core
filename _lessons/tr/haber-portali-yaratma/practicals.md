@@ -10,4 +10,5 @@ Ders kapsamlarına bağlı olarak her hafta **uygulama** yapılacaktır ve bunla
 
 **Değerlendirme Kriterleri:**
 
-Notlar, problem çözme becerisinin sonuçlarına göre verilecektir.
+- Notlar, problem çözme becerisinin sonuçlarına göre verilecektir.
+- Her pratik içerisinde birkaç beceri olabilir. Bu beceriler, ders içerisinde aktarıldığı şekilde yapılmalıdır.
