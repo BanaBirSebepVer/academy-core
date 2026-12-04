@@ -110,7 +110,7 @@ layout: default
                   {% if post.featured_image and post.featured_image != "" %}
                   <div class="archive-card-image">
                     <a href="{{ post.url | relative_url }}">
-                      <img src="{{ post.featured_image }}" alt="{{ post.title }}">
+                      <img src="{{ post.featured_image | relative_url }}" alt="{{ post.title }}">
                     </a>
                   </div>
                   {% endif %}
