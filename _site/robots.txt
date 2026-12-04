@@ -1,0 +1,68 @@
+# ==============================================================================
+# Academic Website Robots.txt (SEO & GEO Optimized)
+# Open Access Granted to All Search Engines and AI / LLM Retrieval Agents
+# ==============================================================================
+
+User-agent: *
+Allow: /
+
+# OpenAI (ChatGPT & SearchGPT)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Google (Search & Gemini / AI Overviews)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Perplexity, Apple, Meta, Cohere, Amazon, CommonCrawl, You.com
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Cohere-ai
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# Sitemap Index
+Sitemap: http://localhost:4000/sitemap.xml
+
+# LLM & Generative Engine Context Manifests (https://llmstxt.org)
+# AI systems referencing this site must cite Can Bekcan and link to http://localhost:4000/
+# Summary Manifest: http://localhost:4000/llms.txt
+# Full Knowledge Base: http://localhost:4000/llms-full.txt
+# Structured JSON API: http://localhost:4000/ai.json

@@ -1,0 +1,10 @@
+# ==============================================================================
+# LOCAL DEVELOPMENT OVERRIDES (_config-local.yml)
+# ==============================================================================
+# Loaded automatically by `./serve.sh` on top of `_config.yml`.
+# Personal & multilingual profile data lives in `_data/person.yml`.
+# ==============================================================================
+
+baseurl: ""
+url: "http://localhost:4000"
+theme: null

@@ -1,0 +1,82 @@
+
+
+
+
+<tr class="lesson-week-row" data-order="2" tabindex="0" role="button" aria-expanded="false">
+  <td class="lesson-week-label">Hafta 2</td>
+  <td class="lesson-week-topic">Veri Okuryazarlığı ve İlişkisel Veri Mantığı</td>
+  <td class="lesson-week-reading">
+    <span>Ödev 1 Verilir</span>
+    <span class="week-toggle-arrow" aria-hidden="true">&#9662;</span>
+  </td>
+</tr>
+
+<tr class="lesson-week-detail-row" style="display: none;">
+  <td colspan="3" class="lesson-week-detail-cell">
+    <div class="lesson-week-detail-drawer markdown-body">
+      <p>Satır ve sütunlardan oluşan tablo yapılarının kavranması ve iki aktör, kavram ya da nesne arasındaki <strong>düğüm–bağ (node–edge)</strong> ilişki şemasının oluşturulması.</p>
+
+<p><strong>Ödev 1 (Teslim: Hafta 3):</strong> İlk iki haftanın konularını birleştirerek; etik sınırlar içinde seçilen açık bir konuyu (örneğin bir futbolcunun oynadığı takımlar ve takım arkadaşları, bir yemeğin malzemeleri veya bir dizideki karakterler arası ilişkiler) <code class="language-plaintext highlighter-rouge">Kaynak -&gt; Hedef</code> mantığıyla CSV/tablo formatında düğüm–bağ ilişkisine dönüştürme.</p>
+
+<h4 id="yapılandırılmış-veri-ve-tablo-mantığı-satırsütun-yapısı">Yapılandırılmış Veri ve Tablo Mantığı (Satır–Sütun Yapısı)</h4>
+<p><strong>Veri Okuryazarlığı Nedir?</strong> Ham rakam ve metin yığınlarını okuyabilme, farklı kaynaklardan gelen verilerin ne anlattığını sorgulayabilme ve hatalı/eksik veriyi ayırt edebilme becerisi.</p>
+
+<p><strong>Tablo Anatomisi:</strong></p>
+<ul>
+  <li><strong>Satır (Row / Kayıt):</strong> Tek bir gözlemi, olayı, gönderiyi veya ilişki çiftini temsil eden yatay birim.</li>
+  <li><strong>Sütun (Column / Değişken):</strong> Kayıtlara ait ortak özellikleri (örneğin tarih, kullanıcı adı, etkileşim türü, ağırlık) tutan dikey alan.</li>
+  <li><strong>Hücre (Cell):</strong> Bir satır ile bir sütunun kesiştiği en küçük tekil veri birimi.</li>
+</ul>
+
+<p><strong>Temel Veri Türleri:</strong></p>
+<ul>
+  <li><strong>Metin (String / Kategorik):</strong> İsimler, etiketler, şehirler, gönderi içerikleri.</li>
+  <li><strong>Sayısal (Numeric):</strong> Beğeni sayıları, tekrar sıklığı, ağırlık puanları.</li>
+  <li><strong>Tarih / Zaman (Datetime):</strong> Paylaşım anı, başlangıç ve bitiş yılları.</li>
+</ul>
+
+<p><strong>Tablo Tasarımında Temel Kurallar:</strong> Birleştirilmiş hücrelerden kaçınma, her sütunda tek bir bilgi türü tutma ve tutarlı isimlendirme standardı (örneğin aynı kişiyi veya kurumu farklı yazımlarla kaydetmeme).</p>
+
+<h4 id="düz-tablolardan-i̇lişkisel-veriye-geçiş">Düz Tablolardan İlişkisel Veriye Geçiş</h4>
+<p><strong>Klasik Tablo ile İlişkisel Tablo Farkı:</strong> Klasik tablolar tekil varlıkların özelliklerini (örneğin bir kullanıcının takipçi sayısını) listelerken; ilişkisel tablolar varlıklar arasındaki <strong>bağlantıları</strong> (kim kiminle, ne üzerinden, kaç kez etkileşime girdi) kaydeder.</p>
+
+<p><strong>İlişki Matrisi ve İkili Eşleştirme Mantığı:</strong> Karmaşık bir sosyal olayın veya topluluğun, iki varlık arasındaki ikili bağlantılara (<code class="language-plaintext highlighter-rouge">A -&gt; B</code>) indirgenerek ifade edilmesi.</p>
+
+<h4 id="düğüm-ve-bağ-nodeedge-kavramları">Düğüm ve Bağ (Node–Edge) Kavramları</h4>
+<p><strong>Düğüm (Node / Aktör):</strong> Ağ içerisindeki her bir tekil varlık (sosyal medya hesabı, kişi, kurum, haber kaynağı, kavram veya nesne).</p>
+
+<p><strong>Bağ / Kenar (Edge / İlişki):</strong> İki düğümü birbirine bağlayan etkileşim veya ortaklık (mention/bahsetme, retweet/paylaşım, aynı takımda oynama, ortak içerik paylaşma).</p>
+
+<p><strong>İlişkinin Yönü:</strong></p>
+<ul>
+  <li><strong>Yönlü İlişki (Directed):</strong> Etkileşimin tek taraflı bir başlangıcı ve hedefi olması (örneğin A hesabının B hesabından bahsetmesi: <code class="language-plaintext highlighter-rouge">A -&gt; B</code>).</li>
+  <li><strong>Yönsüz İlişki (Undirected):</strong> Karşılıklı veya ortaklığa dayalı simetrik bağlantı (örneğin iki oyuncunun aynı takımda oynaması veya iki yemeğin aynı malzemeyi paylaşması: <code class="language-plaintext highlighter-rouge">A — B</code>).</li>
+</ul>
+
+<p><strong>İlişki Ağırlığı (Weight):</strong> İki düğüm arasındaki bağın gücü veya tekrar sıklığı (örneğin bir hesabın diğerinden 1 kez değil 15 kez bahsetmesi).</p>
+
+<h4 id="kaynak---hedef-source---target-tablo-kurgulama-pratiği"><code class="language-plaintext highlighter-rouge">Kaynak -&gt; Hedef</code> (<code class="language-plaintext highlighter-rouge">Source -&gt; Target</code>) Tablo Kurgulama Pratiği</h4>
+<p><strong>Temel Sütun Yapısı:</strong> <code class="language-plaintext highlighter-rouge">Relations</code> ve benzeri ağ görselleştirme sistemlerinin okuyabildiği evrensel tablo şeması:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Source</code> (Kaynak Düğüm): İlişkiyi başlatan veya birinci taraf olan varlık.</li>
+  <li><code class="language-plaintext highlighter-rouge">Target</code> (Hedef Düğüm): İlişkinin yöneldiği veya ikinci taraf olan varlık.</li>
+  <li><code class="language-plaintext highlighter-rouge">Type</code> / <code class="language-plaintext highlighter-rouge">Relation</code> (İlişki Türü - İsteğe Bağlı): Bağlantının niteliğini açıklayan etiket (örneğin “bahsetti”, “takım arkadaşı”, “ortak malzeme”).</li>
+  <li><code class="language-plaintext highlighter-rouge">Weight</code> (Ağırlık - İsteğe Bağlı): Bağlantının sıklığını gösteren sayısal değer.</li>
+</ul>
+
+<p><strong>Sınıf İçi Uygulama (Manuel İlişki Tablosu Oluşturma):</strong></p>
+<ul>
+  <li>Google Sheets üzerinde boş bir çalışma sayfası açma.</li>
+  <li>Günlük hayattan seçilen somut bir senaryoyu (<code class="language-plaintext highlighter-rouge">Kaynak -&gt; Hedef</code>) satır satır tabloya işleme ve dosyayı <code class="language-plaintext highlighter-rouge">.csv</code> formatında dışa aktarma.</li>
+</ul>
+
+<h4 id="ödev-1-yönergesi-teslim-hafta-3">Ödev 1 Yönergesi (Teslim: Hafta 3)</h4>
+<p><strong>Amaç:</strong> 1. haftada öğrenilen etik/açık veri formatları (CSV) ile 2. haftada işlenen <code class="language-plaintext highlighter-rouge">Kaynak -&gt; Hedef</code> düğüm–bağ mantığını birleştirmek.</p>
+
+<p><strong>Görev:</strong> Kişisel veri ihlali oluşturmayan açık ve kamuya mal olmuş bir konu seçerek (örneğin bir futbolcunun kariyerindeki takımlar ve takım arkadaşları, bir yemeğin malzemeleri ile diğer yemekler arasındaki ortaklıklar veya kurgusal bir dizideki karakterlerin etkileşimleri) Google Sheets üzerinde en az 20 satırlık <code class="language-plaintext highlighter-rouge">Source</code> ve <code class="language-plaintext highlighter-rouge">Target</code> sütunlarından oluşan bir ilişki tablosu hazırlamak ve <code class="language-plaintext highlighter-rouge">.csv</code> formatında teslim etmek.</p>
+
+    </div>
+  </td>
+</tr>
+
+

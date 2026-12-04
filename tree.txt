@@ -1,0 +1,780 @@
+.
+├── ARCHITECTURE.md
+├── CONTRIBUTING.md
+├── Gemfile
+├── Gemfile.lock
+├── LICENSE
+├── README.md
+├── _academic_positions
+│   ├── 01-mentorluk.md
+│   ├── 02-dergi-sekreteri.md
+│   └── 03-baris-icin-arastirma-ve-iletisim-merkezi.md
+├── _awards
+│   └── yuksek-lisans-arastirma-bursu.md
+├── _certificates
+│   └── 01-idc-staff-instructor.md
+├── _conferences
+│   └── 2018-civil-disobedience-in-spain.md
+├── _config.yml
+├── _data
+│   ├── academic_network.yml
+│   └── locales
+│       ├── en.yml
+│       └── tr.yml
+├── _educations
+│   └── tr
+│       ├── doktor-adayi.md
+│       ├── lisans.md
+│       └── yuksek-lisans.md
+├── _experiences
+│   ├── 01-iletisim-uzmani.md
+│   ├── 02-genel-yayin-yonetmeni-cyprus-dive-magazine.md
+│   ├── 03-genel-yayin-yonetmeni-dau-gundem-gazetesi.md
+│   ├── 04-proje-yoneticisi-ajans-cbc.md
+│   ├── 05-kameraman-line-tv.md
+│   ├── 06-yapimci-bidolu-tv.md
+│   └── 07-editor-35mm-studyo-hizmetleri.md
+├── _includes
+│   ├── footer.html
+│   ├── head.html
+│   ├── language-switcher.html
+│   ├── lesson
+│   │   ├── lesson-footer.html
+│   │   ├── lesson-header.html
+│   │   ├── lesson-sidebar.html
+│   │   └── lesson-timetable.html
+│   ├── navigation.html
+│   ├── post
+│   │   ├── post-sidebar.html
+│   │   └── sidebar.html
+│   └── sidebar.html
+├── _layouts
+│   ├── default.html
+│   ├── homepage.html
+│   ├── lesson
+│   │   ├── archive.html
+│   │   └── single.html
+│   ├── lesson-archive.html
+│   ├── lesson.html
+│   ├── page.html
+│   ├── post
+│   │   ├── archive.html
+│   │   ├── sidebar.html
+│   │   └── single.html
+│   ├── post.html
+│   ├── project
+│   │   ├── archive.html
+│   │   └── single.html
+│   ├── project-archive.html
+│   ├── project.html
+│   ├── publication
+│   │   ├── archive.html
+│   │   └── single.html
+│   ├── publication-archive.html
+│   └── publication.html
+├── _lessons
+│   ├── en
+│   │   └── social-media-and-communication
+│   │       └── social-media-and-communication.md
+│   └── tr
+│       ├── bilgisayar-grafikleri-ve-goruntuler
+│       │   └── bilgisayar-grafikleri-ve-goruntuler.md
+│       ├── ekolojik-gazetecilik-atolyesi
+│       │   └── ekolojik-gazetecilik-atolyesi.md
+│       ├── etkilesim-tasarimi
+│       │   └── etkilesim-tasarimi.md
+│       ├── gazete-sayfa-tasarimi
+│       │   ├── gazete-sayfa-tasarimi-2-1.md
+│       │   ├── gazete-sayfa-tasarimi-2-2.md
+│       │   ├── gazete-sayfa-tasarimi-ders-notlari.md
+│       │   └── gazete-sayfa-tasarimi.md
+│       ├── haber-kurgu-teknikleri
+│       │   └── haber-kurgu-teknikleri.md
+│       ├── haber-portali-yaratma
+│       │   ├── haber-portali-yaratma-ders-notlari.md
+│       │   └── haber-portali-yaratma.md
+│       ├── haber-uretimi-dijital-gazetecilik-ve-sosyal-medya
+│       │   └── haber-uretimi-dijital-gazetecilik-ve-sosyal-medya.md
+│       ├── hikaye-anlatim-cesitleri
+│       │   └── hikaye-anlatim-cesitleri.md
+│       ├── ileri-fotografcilik
+│       │   └── ileri-fotografcilik.md
+│       ├── iletisim-caginda-alternatif-medya
+│       │   └── iletisim-caginda-alternatif-medya.md
+│       ├── iletisim-tarihi
+│       │   └── iletisim-tarihi.md
+│       ├── iletisim-teorileri
+│       │   └── iletisim-teorileri.md
+│       ├── internet-gazeteciligi
+│       │   └── internet-gazeteciligi.md
+│       ├── kisilerarasi-iletisim-becerileri
+│       │   └── kisilerarasi-iletisim-becerileri.md
+│       ├── kulturlerarasi-iletisim-becerisi
+│       │   └── kulturlerarasi-iletisim-becerisi.md
+│       ├── sosyal-medya-planlama
+│       │   └── sosyal-medya-planlama.md
+│       ├── sosyal-medya-veri-madenciligi
+│       │   ├── sosyal-medya-veri-madenciligi-4.md
+│       │   ├── sosyal-medya-veri-madenciligi-ders-notlari.md
+│       │   └── sosyal-medya-veri-madenciligi.md
+│       ├── sosyal-medya-yonetimi
+│       │   ├── sosyal-medya-yonetimi-sinav-sorulari.md
+│       │   └── sosyal-medya-yonetimi.md
+│       ├── temel-fotografcilik
+│       │   ├── temel-fotografcilik-ders-notlari.md
+│       │   └── temel-fotografcilik.md
+│       ├── temel-fotografcilik-arucad
+│       │   └── temel-fotografcilik-arucad.md
+│       ├── temel-kurgu-atolyesi
+│       │   └── temel-kurgu-atolyesi.md
+│       ├── veri-gazeteciligi
+│       │   └── veri-gazeteciligi.md
+│       ├── video-gazeteciligi
+│       │   └── video-gazeteciligi.md
+│       ├── video-icerik-uretimi
+│       │   └── video-icerik-uretimi.md
+│       ├── video-produksiyon-studyo-ve-alan
+│       │   └── video-produksiyon-studyo-ve-alan.md
+│       ├── video-ve-ses-yapim-teknikleri
+│       │   ├── video-ve-ses-yapim-teknikleri-1.md
+│       │   ├── video-ve-ses-yapim-teknikleri-2.md
+│       │   ├── video-ve-ses-yapim-teknikleri-3.md
+│       │   ├── video-ve-ses-yapim-teknikleri-4.md
+│       │   ├── video-ve-ses-yapim-teknikleri-5.md
+│       │   ├── video-ve-ses-yapim-teknikleri-6.md
+│       │   └── video-ve-ses-yapim-teknikleri.md
+│       ├── web-teknolojileri
+│       │   └── web-teknolojileri.md
+│       ├── yazma-becerileri
+│       │   └── yazma-becerileri.md
+│       ├── yeni-medya-ortaminda-gazetecilik-uygulamalari
+│       │   └── yeni-medya-ortaminda-gazetecilik-uygulamalari.md
+│       └── yeni-sosyal-medya-okuryazarliklari
+│           └── yeni-sosyal-medya-okuryazarliklari.md
+├── _memberships
+│   ├── 01-project-aware.md
+│   ├── 02-baris-icin-arastirma-ve-iletisim-merkezi.md
+│   ├── 03-greenpeace.md
+│   ├── 04-bursa-cgd.md
+│   ├── 05-bursa-sinema-dernegi.md
+│   └── 06-bursa-genclik-konseyi.md
+├── _person
+│   ├── canbekcan.md
+│   ├── chatgpt.md
+│   └── gemini.md
+├── _posts
+│   ├── en
+│   │   ├── 2023-07-27-reading-pack-for-social-media-and-communication.md
+│   │   └── 2024-12-26-peace-journalism-from-artificial-intelligence.md
+│   └── tr
+│       ├── 2015-07-17-ederginin-bilinmeyenleri.md
+│       ├── 2015-07-19-edergi-hazirlama-asamalari.md
+│       ├── 2016-07-07-dusuk-butceli-proler-icin.md
+│       ├── 2017-01-04-okuma-listesi-ku.md
+│       ├── 2017-01-20-kurgu-programlari.md
+│       ├── 2017-01-30-okuma-listesi-gsu.md
+│       ├── 2017-05-18-sinema-kitaplari-kutuphanesi.md
+│       ├── 2019-12-27-akademi-mi-ticarethane-mi.md
+│       ├── 2020-02-08-video-kurgusu-montaj-baslangic.md
+│       ├── 2020-02-09-profesyonel-vlog-olusturma.md
+│       ├── 2020-09-16-iletisim-ve-medya-calismalari-okuma-listesi.md
+│       ├── 2021-10-24-savetheplanet-tekrar-dusun.md
+│       ├── 2021-11-07-enerji-tasarruflu-isiklandirmalar.md
+│       ├── 2022-01-02-kuzey-kibris-basinindaki-sahiplik-yapisinin-sorunsal-durumu.md
+│       ├── 2022-02-01-yeni-medya-ve-gazetecilik-bolumu.md
+│       ├── 2023-11-26-canin-seyir-defteri.md
+│       ├── 2024-04-06-sosyal-medya-kullanimi.md
+│       ├── 2024-04-07-ogrenciler-icin-sosyal-medyada-etkili-icerik-uretimi-rehberi.md
+│       ├── 2024-04-13-akademisyenler-icin-yapay-zeka-sosyal-bilimlerde-yenilikci-kullanim-yollari.md
+│       ├── 2024-04-13-dusunce-anarsistleri-fikir-ayriliklarina-karsi-duyarlilik-gelistirme.md
+│       ├── 2024-04-13-universite-ogrencileri-icin-haber-kurgu-teknikleri-yeni-medya-ve-iletisimde-ustalasma.md
+│       ├── 2024-04-13-yapay-zeka-ile-video-uretimi-ogrenciler-icin-avantajlar.md
+│       ├── 2024-04-15-yapay-zekanin-urettigi-iceriklerin-ayni-istemle-karsilastirilmasi.md
+│       ├── 2024-05-24-yapay-zeka-ve-insanlarin-uyumu-utopik-bir-gelecekte-teknolojik-isbirligi.md
+│       ├── 2024-07-30-kisa-videolarla-adobe-illustrator.md
+│       ├── 2024-11-17-icerik-uretiminin-sonu-yakin.md
+│       ├── 2024-12-26-yapay-zekadan-baris-gazeteciligi.md
+│       ├── 2025-10-09-bireysellestirilmis-medya-ve-mikro-hedeflemenin-siyasete-etkileri.md
+│       ├── 2025-10-09-dijital-cagda-iletisim-stratejileri-yeni-medya-ve-sosyal-medya-yonetimi.md
+│       ├── 2025-10-09-yapay-zeka-haberciligi-yok-mu-ediyor-otomasyonun-yukselisi-5.md
+│       ├── 2025-10-09-yapay-zeka-yeni-medyada-is-alanlarini-yok-mu-ediyor.md
+│       ├── 2025-10-09-yeni-medya-alaninin-gelecegi-kariyer-olanaklari-ve-trendler.md
+│       ├── 2025-10-09-yeni-medya-caginda-basari-stratejileri-dijital-donusum-rehberi.md
+│       ├── 2025-10-13-sosyal-medya-yasaklarinin-ardindaki-felsefe-ve-medya-calismalari-perspektifi.md
+│       ├── 2025-10-16-dijital-cagda-itibar-yonetimi-stratejileri-ve-kriz-iletisimi.md
+│       ├── 2025-10-16-sosyal-medya-caginda-marka-imaji-yonetimi-stratejiler-ve-en-iyi-uygulamalar.md
+│       ├── 2025-10-21-deneme-kulturu-ve-iletisim-hata-yapmaktan-ogrenmek.md
+│       ├── 2025-10-28-buyuk-veri-duygu-analizi-siyasal-iletisimi-nasil-donusturuyor.md
+│       ├── 2025-11-04-dijital-dunyayi-cozmek-buyuk-veri-ve-veri-gorsellestirme-rehberi.md
+│       ├── 2025-11-11-sosyal-medya-icerik-uretiminin-evrimi-dun-bugun-ve-gelecek-projeksiyonlari.md
+│       ├── 2025-11-22-yapay-zekanin-yeni-dili-prompt-muhendisligi-ve-sosyal-bilimlerin-gelecegi.md
+│       ├── 2025-11-26-sosyal-bilimler-mezunlari-dikkat-yapay-zekanin-gelecegi-sizin-ellerinizde.md
+│       ├── 2025-11-28-algoritma-savaslarini-kazanmanin-yollari-dijital-gorunurluk-rehberi.md
+│       ├── 2025-12-05-seo-ve-yapay-zeka-catismasi-web-sitelerinin-sonu-mu-geliyor.md
+│       ├── 2026-01-05-dijital-cagin-otesi-ag-toplumu-ve-bilgiye-erisim-gercekleri.md
+│       ├── 2026-01-06-kucuk-isletmeler-sosyal-medya-reklamlarindan-neden-verim-alamiyor-buyuk-yanilgilar-ve-etkili-cozumler.md
+│       ├── 2026-01-27-akademik-hayatta-yapay-zeka-devrimi-gelecegin-egitimi-ve-etik-sinirlar.md
+│       ├── 2026-03-10-ogrencilerime-tavsiye.md
+│       └── 2026-07-31-online-anketlerin-gucu-iletisimde-etkin-veri-toplama-stratejileri.md
+├── _project
+│   ├── 02-bana-bir-sebep-ver.md
+│   ├── 03-save-the-planet.md
+│   ├── 04-sosyal-medya-takip.md
+│   ├── 05-kktc-medya-sahiplik-yapisi.md
+│   ├── 06-kutuphane.md
+│   ├── 07-kartpostal-koleksiyonu.md
+│   └── bekcan-enstitusu.md
+├── _publications
+│   ├── en
+│   │   ├── 2017-ethical-issues-in-political-news-coverage.md
+│   │   └── 2019-civil-disobedience-in-spain.md
+│   └── tr
+│       ├── 2017-ethical-issues-in-political-news-coverage.md
+│       └── 2019-civil-disobedience-in-spain.md
+├── _site
+│   ├── CONTRIBUTING.md
+│   ├── LICENSE
+│   ├── academic
+│   │   └── index.html
+│   ├── ag
+│   │   └── index.html
+│   ├── akademik
+│   │   └── index.html
+│   ├── akademik-ag
+│   │   └── index.html
+│   ├── assets
+│   │   ├── css
+│   │   │   ├── bootstrap.css
+│   │   │   ├── font
+│   │   │   │   ├── academicons.svg
+│   │   │   │   ├── academicons.ttf
+│   │   │   │   └── academicons.woff
+│   │   │   ├── font-awesome.min.css
+│   │   │   ├── js_composer.min.css
+│   │   │   ├── master.css
+│   │   │   ├── modules
+│   │   │   │   ├── archive.css
+│   │   │   │   ├── card.css
+│   │   │   │   ├── color.css
+│   │   │   │   ├── contact.css
+│   │   │   │   ├── dates.css
+│   │   │   │   ├── details.css
+│   │   │   │   ├── flags.css
+│   │   │   │   ├── footer.css
+│   │   │   │   ├── forms.css
+│   │   │   │   ├── gallery.css
+│   │   │   │   ├── homepage.css
+│   │   │   │   ├── layout.css
+│   │   │   │   ├── lesson-panel.css
+│   │   │   │   ├── lesson.css
+│   │   │   │   ├── navigation.css
+│   │   │   │   ├── post.css
+│   │   │   │   ├── profile.css
+│   │   │   │   ├── publication.css
+│   │   │   │   ├── sidebar.css
+│   │   │   │   ├── single.css
+│   │   │   │   ├── social.css
+│   │   │   │   ├── timeline.css
+│   │   │   │   ├── typography.css
+│   │   │   │   └── visual-composer.css
+│   │   │   └── style.css
+│   │   ├── fonts
+│   │   │   ├── fontawesome-webfont.ttf
+│   │   │   ├── fontawesome-webfont.woff
+│   │   │   └── fontawesome-webfont.woff2
+│   │   ├── images
+│   │   │   ├── Can-Bekcan-PADI.jpg
+│   │   │   ├── apple-touch-icon.png
+│   │   │   ├── favicon-16x16.png
+│   │   │   ├── favicon-32x32.png
+│   │   │   ├── favicon.ico
+│   │   │   ├── favicon.png
+│   │   │   ├── favicon.svg
+│   │   │   └── publication-bg.jpg
+│   │   └── js
+│   │       ├── bootstrap.min.js
+│   │       ├── jquery.min.js
+│   │       ├── master.js
+│   │       └── modules
+│   │           ├── accordion.js
+│   │           ├── archive.js
+│   │           ├── lesson.js
+│   │           ├── navigation.js
+│   │           ├── publications.js
+│   │           ├── scroll.js
+│   │           └── timeline.js
+│   ├── carmen
+│   │   └── index.html
+│   ├── contact
+│   │   └── index.html
+│   ├── dalis
+│   │   └── index.html
+│   ├── dersler
+│   │   ├── bilgisayar-grafikleri-ve-goruntuler
+│   │   │   └── index.html
+│   │   ├── ekolojik-gazetecilik-atolyesi
+│   │   │   └── index.html
+│   │   ├── etkilesim-tasarimi
+│   │   │   └── index.html
+│   │   ├── gazete-sayfa-tasarimi
+│   │   │   ├── gazete-sayfa-tasarimi-ders-notlari
+│   │   │   │   ├── gazete-sayfa-tasarimi-2-1
+│   │   │   │   │   └── index.html
+│   │   │   │   ├── gazete-sayfa-tasarimi-2-2
+│   │   │   │   │   └── index.html
+│   │   │   │   └── index.html
+│   │   │   └── index.html
+│   │   ├── haber-kurgu-teknikleri
+│   │   │   └── index.html
+│   │   ├── haber-portali-yaratma
+│   │   │   ├── haber-portali-yaratma-ders-notlari
+│   │   │   │   └── index.html
+│   │   │   └── index.html
+│   │   ├── haber-uretimi-dijital-gazetecilik-ve-sosyal-medya
+│   │   │   └── index.html
+│   │   ├── hikaye-anlatim-cesitleri
+│   │   │   └── index.html
+│   │   ├── ileri-fotografcilik
+│   │   │   └── index.html
+│   │   ├── iletisim-caginda-alternatif-medya
+│   │   │   └── index.html
+│   │   ├── iletisim-tarihi
+│   │   │   └── index.html
+│   │   ├── iletisim-teorileri
+│   │   │   └── index.html
+│   │   ├── index.html
+│   │   ├── internet-gazeteciligi
+│   │   │   └── index.html
+│   │   ├── kisilerarasi-iletisim-becerileri
+│   │   │   └── index.html
+│   │   ├── kulturlerarasi-iletisim-becerisi
+│   │   │   └── index.html
+│   │   ├── sosyal-medya-planlama
+│   │   │   └── index.html
+│   │   ├── sosyal-medya-veri-madenciligi
+│   │   │   ├── index.html
+│   │   │   ├── sosyal-medya-veri-madenciligi-4
+│   │   │   │   └── index.html
+│   │   │   └── sosyal-medya-veri-madenciligi-ders-notlari
+│   │   │       └── index.html
+│   │   ├── sosyal-medya-yonetimi
+│   │   │   ├── index.html
+│   │   │   └── sosyal-medya-yonetimi-sinav-sorulari
+│   │   │       └── index.html
+│   │   ├── temel-fotografcilik
+│   │   │   ├── index.html
+│   │   │   └── temel-fotografcilik-ders-notlari
+│   │   │       └── index.html
+│   │   ├── temel-fotografcilik-arucad
+│   │   │   └── index.html
+│   │   ├── temel-kurgu-atolyesi
+│   │   │   └── index.html
+│   │   ├── veri-gazeteciligi
+│   │   │   └── index.html
+│   │   ├── video-gazeteciligi
+│   │   │   └── index.html
+│   │   ├── video-icerik-uretimi
+│   │   │   └── index.html
+│   │   ├── video-produksiyon-studyo-ve-alan
+│   │   │   └── index.html
+│   │   ├── video-ve-ses-yapim-teknikleri
+│   │   │   ├── index.html
+│   │   │   ├── video-ve-ses-yapim-teknikleri-1
+│   │   │   │   └── index.html
+│   │   │   ├── video-ve-ses-yapim-teknikleri-2
+│   │   │   │   └── index.html
+│   │   │   ├── video-ve-ses-yapim-teknikleri-3
+│   │   │   │   └── index.html
+│   │   │   ├── video-ve-ses-yapim-teknikleri-4
+│   │   │   │   └── index.html
+│   │   │   ├── video-ve-ses-yapim-teknikleri-5
+│   │   │   │   └── index.html
+│   │   │   └── video-ve-ses-yapim-teknikleri-6
+│   │   │       └── index.html
+│   │   ├── web-teknolojileri
+│   │   │   └── index.html
+│   │   ├── yazma-becerileri
+│   │   │   └── index.html
+│   │   ├── yeni-medya-ortaminda-gazetecilik-uygulamalari
+│   │   │   └── index.html
+│   │   └── yeni-sosyal-medya-okuryazarliklari
+│   │       └── index.html
+│   ├── diving
+│   │   └── index.html
+│   ├── en
+│   │   ├── academic
+│   │   │   └── index.html
+│   │   ├── carmen
+│   │   │   └── index.html
+│   │   ├── contact
+│   │   │   └── index.html
+│   │   ├── diving
+│   │   │   └── index.html
+│   │   ├── index.html
+│   │   ├── lessons
+│   │   │   └── index.html
+│   │   ├── network
+│   │   │   └── index.html
+│   │   ├── posts
+│   │   │   ├── 2023
+│   │   │   │   └── 07
+│   │   │   │       └── 27
+│   │   │   │           └── reading-pack-for-social-media-and-communication
+│   │   │   │               └── index.html
+│   │   │   ├── 2024
+│   │   │   │   └── 12
+│   │   │   │       └── 26
+│   │   │   │           └── peace-journalism-from-artificial-intelligence
+│   │   │   │               └── index.html
+│   │   │   └── index.html
+│   │   ├── projects
+│   │   │   └── index.html
+│   │   └── publications
+│   │       ├── 2017-ethical-issues-in-political-news-coverage
+│   │       │   └── index.html
+│   │       ├── 2019-civil-disobedience-in-spain
+│   │       │   └── index.html
+│   │       └── index.html
+│   ├── favicon.ico
+│   ├── feed.xml
+│   ├── iletisim
+│   │   └── index.html
+│   ├── index.html
+│   ├── lessons
+│   │   ├── index.html
+│   │   └── social-media-and-communication
+│   │       └── index.html
+│   ├── network
+│   │   └── index.html
+│   ├── post
+│   │   └── index.html
+│   ├── posts
+│   │   └── index.html
+│   ├── projects
+│   │   └── index.html
+│   ├── projeler
+│   │   ├── 02-bana-bir-sebep-ver
+│   │   │   └── index.html
+│   │   ├── 03-save-the-planet
+│   │   │   └── index.html
+│   │   ├── 04-sosyal-medya-takip
+│   │   │   └── index.html
+│   │   ├── 05-kktc-medya-sahiplik-yapisi
+│   │   │   └── index.html
+│   │   ├── 06-kutuphane
+│   │   │   └── index.html
+│   │   ├── 07-kartpostal-koleksiyonu
+│   │   │   └── index.html
+│   │   ├── bekcan-enstitusu
+│   │   │   └── index.html
+│   │   └── index.html
+│   ├── publications
+│   │   └── index.html
+│   ├── redirects.json
+│   ├── robots.txt
+│   ├── scripts
+│   │   └── verify_network.py
+│   ├── sitemap.xml
+│   ├── tr
+│   │   ├── academic
+│   │   │   └── index.html
+│   │   ├── akademik
+│   │   │   └── index.html
+│   │   ├── carmen
+│   │   │   └── index.html
+│   │   ├── contact
+│   │   │   └── index.html
+│   │   ├── dalis
+│   │   │   └── index.html
+│   │   ├── dersler
+│   │   │   └── index.html
+│   │   ├── diving
+│   │   │   └── index.html
+│   │   ├── iletisim
+│   │   │   └── index.html
+│   │   ├── index.html
+│   │   ├── lessons
+│   │   │   └── index.html
+│   │   ├── post
+│   │   │   └── index.html
+│   │   ├── projects
+│   │   │   └── index.html
+│   │   ├── projeler
+│   │   │   └── index.html
+│   │   ├── publications
+│   │   │   └── index.html
+│   │   ├── yayinlar
+│   │   │   └── index.html
+│   │   └── yazilar
+│   │       └── index.html
+│   ├── yayinlar
+│   │   ├── 2017-ethical-issues-in-political-news-coverage
+│   │   │   └── index.html
+│   │   ├── 2019-civil-disobedience-in-spain
+│   │   │   └── index.html
+│   │   └── index.html
+│   └── yazilar
+│       ├── 2015
+│       │   └── 07
+│       │       ├── 17
+│       │       │   └── ederginin-bilinmeyenleri
+│       │       │       └── index.html
+│       │       └── 19
+│       │           └── edergi-hazirlama-asamalari
+│       │               └── index.html
+│       ├── 2016
+│       │   └── 07
+│       │       └── 08
+│       │           └── dusuk-butceli-proler-icin
+│       │               └── index.html
+│       ├── 2017
+│       │   ├── 01
+│       │   │   ├── 04
+│       │   │   │   └── okuma-listesi-ku
+│       │   │   │       └── index.html
+│       │   │   ├── 20
+│       │   │   │   └── kurgu-programlari
+│       │   │   │       └── index.html
+│       │   │   └── 30
+│       │   │       └── okuma-listesi-gsu
+│       │   │           └── index.html
+│       │   └── 05
+│       │       └── 18
+│       │           └── sinema-kitaplari-kutuphanesi
+│       │               └── index.html
+│       ├── 2019
+│       │   └── 12
+│       │       └── 27
+│       │           └── akademi-mi-ticarethane-mi
+│       │               └── index.html
+│       ├── 2020
+│       │   ├── 02
+│       │   │   └── 09
+│       │   │       ├── profesyonel-vlog-olusturma
+│       │   │       │   └── index.html
+│       │   │       └── video-kurgusu-montaj-baslangic
+│       │   │           └── index.html
+│       │   └── 09
+│       │       └── 16
+│       │           └── iletisim-ve-medya-calismalari-okuma-listesi
+│       │               └── index.html
+│       ├── 2021
+│       │   ├── 10
+│       │   │   └── 25
+│       │   │       └── savetheplanet-tekrar-dusun
+│       │   │           └── index.html
+│       │   └── 11
+│       │       └── 08
+│       │           └── enerji-tasarruflu-isiklandirmalar
+│       │               └── index.html
+│       ├── 2022
+│       │   ├── 01
+│       │   │   └── 02
+│       │   │       └── kuzey-kibris-basinindaki-sahiplik-yapisinin-sorunsal-durumu
+│       │   │           └── index.html
+│       │   └── 02
+│       │       └── 01
+│       │           └── yeni-medya-ve-gazetecilik-bolumu
+│       │               └── index.html
+│       ├── 2023
+│       │   └── 11
+│       │       └── 26
+│       │           └── canin-seyir-defteri
+│       │               └── index.html
+│       ├── 2024
+│       │   ├── 04
+│       │   │   ├── 06
+│       │   │   │   └── sosyal-medya-kullanimi
+│       │   │   │       └── index.html
+│       │   │   ├── 07
+│       │   │   │   └── ogrenciler-icin-sosyal-medyada-etkili-icerik-uretimi-rehberi
+│       │   │   │       └── index.html
+│       │   │   ├── 13
+│       │   │   │   ├── akademisyenler-icin-yapay-zeka-sosyal-bilimlerde-yenilikci-kullanim-yollari
+│       │   │   │   │   └── index.html
+│       │   │   │   └── universite-ogrencileri-icin-haber-kurgu-teknikleri-yeni-medya-ve-iletisimde-ustalasma
+│       │   │   │       └── index.html
+│       │   │   ├── 14
+│       │   │   │   ├── dusunce-anarsistleri-fikir-ayriliklarina-karsi-duyarlilik-gelistirme
+│       │   │   │   │   └── index.html
+│       │   │   │   └── yapay-zeka-ile-video-uretimi-ogrenciler-icin-avantajlar
+│       │   │   │       └── index.html
+│       │   │   └── 15
+│       │   │       └── yapay-zekanin-urettigi-iceriklerin-ayni-istemle-karsilastirilmasi
+│       │   │           └── index.html
+│       │   ├── 05
+│       │   │   └── 24
+│       │   │       └── yapay-zeka-ve-insanlarin-uyumu-utopik-bir-gelecekte-teknolojik-isbirligi
+│       │   │           └── index.html
+│       │   ├── 07
+│       │   │   └── 30
+│       │   │       └── kisa-videolarla-adobe-illustrator
+│       │   │           └── index.html
+│       │   ├── 11
+│       │   │   └── 17
+│       │   │       └── icerik-uretiminin-sonu-yakin
+│       │   │           └── index.html
+│       │   └── 12
+│       │       └── 26
+│       │           └── yapay-zekadan-baris-gazeteciligi
+│       │               └── index.html
+│       ├── 2025
+│       │   ├── 10
+│       │   │   ├── 09
+│       │   │   │   ├── bireysellestirilmis-medya-ve-mikro-hedeflemenin-siyasete-etkileri
+│       │   │   │   │   └── index.html
+│       │   │   │   ├── dijital-cagda-iletisim-stratejileri-yeni-medya-ve-sosyal-medya-yonetimi
+│       │   │   │   │   └── index.html
+│       │   │   │   ├── yapay-zeka-haberciligi-yok-mu-ediyor-otomasyonun-yukselisi-5
+│       │   │   │   │   └── index.html
+│       │   │   │   ├── yapay-zeka-yeni-medyada-is-alanlarini-yok-mu-ediyor
+│       │   │   │   │   └── index.html
+│       │   │   │   ├── yeni-medya-alaninin-gelecegi-kariyer-olanaklari-ve-trendler
+│       │   │   │   │   └── index.html
+│       │   │   │   └── yeni-medya-caginda-basari-stratejileri-dijital-donusum-rehberi
+│       │   │   │       └── index.html
+│       │   │   ├── 13
+│       │   │   │   └── sosyal-medya-yasaklarinin-ardindaki-felsefe-ve-medya-calismalari-perspektifi
+│       │   │   │       └── index.html
+│       │   │   ├── 16
+│       │   │   │   ├── dijital-cagda-itibar-yonetimi-stratejileri-ve-kriz-iletisimi
+│       │   │   │   │   └── index.html
+│       │   │   │   └── sosyal-medya-caginda-marka-imaji-yonetimi-stratejiler-ve-en-iyi-uygulamalar
+│       │   │   │       └── index.html
+│       │   │   ├── 22
+│       │   │   │   └── deneme-kulturu-ve-iletisim-hata-yapmaktan-ogrenmek
+│       │   │   │       └── index.html
+│       │   │   └── 28
+│       │   │       └── buyuk-veri-duygu-analizi-siyasal-iletisimi-nasil-donusturuyor
+│       │   │           └── index.html
+│       │   ├── 11
+│       │   │   ├── 05
+│       │   │   │   └── dijital-dunyayi-cozmek-buyuk-veri-ve-veri-gorsellestirme-rehberi
+│       │   │   │       └── index.html
+│       │   │   ├── 11
+│       │   │   │   └── sosyal-medya-icerik-uretiminin-evrimi-dun-bugun-ve-gelecek-projeksiyonlari
+│       │   │   │       └── index.html
+│       │   │   ├── 22
+│       │   │   │   └── yapay-zekanin-yeni-dili-prompt-muhendisligi-ve-sosyal-bilimlerin-gelecegi
+│       │   │   │       └── index.html
+│       │   │   ├── 26
+│       │   │   │   └── sosyal-bilimler-mezunlari-dikkat-yapay-zekanin-gelecegi-sizin-ellerinizde
+│       │   │   │       └── index.html
+│       │   │   └── 28
+│       │   │       └── algoritma-savaslarini-kazanmanin-yollari-dijital-gorunurluk-rehberi
+│       │   │           └── index.html
+│       │   └── 12
+│       │       └── 05
+│       │           └── seo-ve-yapay-zeka-catismasi-web-sitelerinin-sonu-mu-geliyor
+│       │               └── index.html
+│       ├── 2026
+│       │   ├── 01
+│       │   │   ├── 06
+│       │   │   │   ├── dijital-cagin-otesi-ag-toplumu-ve-bilgiye-erisim-gercekleri
+│       │   │   │   │   └── index.html
+│       │   │   │   └── kucuk-isletmeler-sosyal-medya-reklamlarindan-neden-verim-alamiyor-buyuk-yanilgilar-ve-etkili-cozumler
+│       │   │   │       └── index.html
+│       │   │   └── 27
+│       │   │       └── akademik-hayatta-yapay-zeka-devrimi-gelecegin-egitimi-ve-etik-sinirlar
+│       │   │           └── index.html
+│       │   ├── 03
+│       │   │   └── 10
+│       │   │       └── ogrencilerime-tavsiye
+│       │   │           └── index.html
+│       │   └── 07
+│       │       └── 31
+│       │           └── online-anketlerin-gucu-iletisimde-etkin-veri-toplama-stratejileri
+│       │               └── index.html
+│       └── index.html
+├── assets
+│   ├── css
+│   │   ├── bootstrap.css
+│   │   ├── font
+│   │   │   ├── academicons.svg
+│   │   │   ├── academicons.ttf
+│   │   │   └── academicons.woff
+│   │   ├── font-awesome.min.css
+│   │   ├── js_composer.min.css
+│   │   ├── master.css
+│   │   └── modules
+│   │       ├── archive.css
+│   │       ├── card.css
+│   │       ├── color.css
+│   │       ├── contact.css
+│   │       ├── dates.css
+│   │       ├── details.css
+│   │       ├── flags.css
+│   │       ├── footer.css
+│   │       ├── forms.css
+│   │       ├── gallery.css
+│   │       ├── homepage.css
+│   │       ├── layout.css
+│   │       ├── lesson-panel.css
+│   │       ├── lesson.css
+│   │       ├── navigation.css
+│   │       ├── post.css
+│   │       ├── profile.css
+│   │       ├── publication.css
+│   │       ├── sidebar.css
+│   │       ├── single.css
+│   │       ├── social.css
+│   │       ├── timeline.css
+│   │       ├── typography.css
+│   │       └── visual-composer.css
+│   ├── fonts
+│   │   ├── fontawesome-webfont.ttf
+│   │   ├── fontawesome-webfont.woff
+│   │   └── fontawesome-webfont.woff2
+│   ├── images
+│   │   ├── Can-Bekcan-PADI.jpg
+│   │   ├── apple-touch-icon.png
+│   │   ├── favicon-16x16.png
+│   │   ├── favicon-32x32.png
+│   │   ├── favicon.ico
+│   │   ├── favicon.png
+│   │   ├── favicon.svg
+│   │   └── publication-bg.jpg
+│   └── js
+│       ├── bootstrap.min.js
+│       ├── jquery.min.js
+│       ├── master.js
+│       └── modules
+│           ├── accordion.js
+│           ├── archive.js
+│           ├── lesson.js
+│           ├── navigation.js
+│           ├── publications.js
+│           ├── scroll.js
+│           └── timeline.js
+├── favicon.ico
+├── migrate.sh
+├── pages
+│   ├── en
+│   │   ├── academic.md
+│   │   ├── carmen.md
+│   │   ├── contact.md
+│   │   ├── diving.md
+│   │   ├── index.md
+│   │   ├── lessons.md
+│   │   ├── network.md
+│   │   ├── post.md
+│   │   ├── projects.md
+│   │   └── publications.md
+│   └── tr
+│       ├── academic.md
+│       ├── carmen.md
+│       ├── contact.md
+│       ├── diving.md
+│       ├── index.md
+│       ├── lessons.md
+│       ├── network.md
+│       ├── post.md
+│       ├── projects.md
+│       └── publications.md
+├── profile
+│   └── CODES.md
+├── scripts
+│   └── verify_network.py
+└── tree.txt
+
+315 directories, 463 files
