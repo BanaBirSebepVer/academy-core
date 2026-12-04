@@ -64,7 +64,7 @@ layout: default
           <div class="col-md-8 col-sm-12">
             {% if page.image and page.image != "" %}
             <div class="single-featured-image-box">
-              <img src="{{ page.image }}" alt="{{ page.title }}">
+              <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
             </div>
             {% endif %}
 
