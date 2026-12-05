@@ -1,0 +1,39 @@
+name: Validate Academy Theme Gem
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-gem:
+    name: Build & Test Gem Theme (Jekyll 4.3+)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Theme Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild JS Bundle
+        run: python3 scripts/bundle_js.py
+
+      - name: Build Gem Package
+        run: gem build academy-theme.gemspec
+
+      - name: Verify Jekyll Build
+        run: bundle exec jekyll build --trace

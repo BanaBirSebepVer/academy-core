@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
 """
-Academy Engine - Unified Modular Scraper Runner
-Location: scripts/sync_data.py
+Academy Theme - Unified Modular Scraper Runner
+Location: scripts/sync_data.py (exposed as `bundle exec academy-sync`)
 -----------------------------------------------------------------------------
-Executes all registered data scraper modules (or a specific `--module`).
-- Reads `_data/person.yml` and `_config.yml` (`languages`).
-- Synchronizes configured modules across all site languages.
-- Automatically cleans up previously scraped files when a module's identifier
-  (such as `socials.orcid`) is removed from `_data/person.yml`.
-
-Usage:
-  python3 scripts/sync_data.py [--module orcid] [--dry-run]
+Executes all registered data scraper modules (or a specific `--module`) against
+the current downstream repository (`--root` or current working directory).
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -22,14 +17,16 @@ from scrapers import REGISTERED_SCRAPERS, ScraperContext
 
 
 def main(argv=None) -> int:
+    default_root = os.environ.get("ACADEMY_SITE_ROOT") or str(Path.cwd())
     parser = argparse.ArgumentParser(description="Run Academy modular data scrapers.")
+    parser.add_argument("--root", default=default_root, help="Target Jekyll site root directory.")
     parser.add_argument("--module", "-m", help="Run only a specific scraper module (e.g., 'orcid').")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying files.")
     args = parser.parse_args(argv)
 
-    ctx = ScraperContext()
+    ctx = ScraperContext(repo_root=Path(args.root).resolve())
     print("=" * 70)
-    print(f"Academy Modular Data Sync | Languages: {', '.join(ctx.languages)}")
+    print(f"Academy Modular Data Sync | Site: {ctx.repo_root} | Languages: {', '.join(ctx.languages)}")
     if args.dry_run:
         print("Mode: DRY-RUN (no files will be written or deleted)")
     print("=" * 70)

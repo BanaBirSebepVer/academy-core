@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+script = File.expand_path("../scripts/sync_data.py", __dir__)
+ENV["ACADEMY_SITE_ROOT"] ||= Dir.pwd
+exec("python3", script, *ARGV)

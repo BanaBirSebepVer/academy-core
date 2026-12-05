@@ -4,12 +4,10 @@ _site/
 .jekyll-metadata
 .bundle/
 vendor/
+*.gem
 .DS_Store
 *.log
-migrate.sh
-tree.txt
-_config-local.yml
-TASK.md
-public_html/
 __pycache__/
 *.pyc
+_config-local.yml
+public_html/

@@ -1,35 +1,24 @@
 # ==============================================================================
-# SITE CONFIGURATION (_config.yml)
+# ACADEMY THEME DEFAULT CONFIGURATION (_config.yml)
 # ==============================================================================
-# 📝 ACADEMICIANS:
-# - All personal, institutional, social, favicon, and multilingual profile
-#   information is centrally managed in `_data/person.yml` (Single Source of Truth).
-# - Configure hosting URL, supported languages, and site options below.
+# Inherited automatically by downstream Jekyll 4.3+ repositories using
+# `theme: academy-theme`. Downstream sites only need a minimal `_config.yml`
+# defining `url`, `baseurl`, `theme: academy-theme`, `plugins: [academy-theme]`,
+# and optional language overrides; personal profile data lives in `_data/person.yml`.
 # ==============================================================================
 
-# 1. Site URL & Hosting
-# - Custom domain or user site (e.g. username.github.io):  baseurl: ""          | url: "https://example.com"
-# - Project site (e.g. username.github.io/repo):           baseurl: "/Academy"  | url: "https://BanaBirSebepVer.github.io"
-baseurl: "/Academy"
-url: "https://BanaBirSebepVer.github.io"
-repository: "BanaBirSebepVer/Academy"
+# 1. Default Engine & Multilingual Settings
+encoding: utf-8
 github_repo: "https://github.com/BanaBirSebepVer/Academy"
 google_analytics: ""
-encoding: utf-8
-
-# 2. Multilingual Settings (Add any language code, e.g. ["tr", "en", "de"])
 default_lang: "tr"
 languages: ["tr", "en"]
 
-# 3. AI & Machine Readability
-# Automated LLM context manifest is served at /llms.txt and /llms-full.txt
-# Structured AI knowledge endpoint is served at /ai.json
-# Standard robots.txt with mandatory citation requirements is served at /robots.txt
+# 2. AI & Machine Readability (GEO)
+# Built-in endpoints served automatically at /robots.txt, /llms.txt, /llms-full.txt, /ai.json
 ai_citation_required: true
 
-# 4. Community Open Analytics
-# Anonymously shares page visit counts to the public dashboard at academy.banabirsebepver.com.
-# Set enabled: false to disable all tracking.
+# 3. Community Open Analytics
 analytics:
   enabled: true
   endpoint: "https://academy.banabirsebepver.com"
@@ -37,15 +26,13 @@ analytics:
   register_path: "/api/register.php"
   dashboard_url: "https://academy.banabirsebepver.com"
 
-# ==============================================================================
-# FRAMEWORK & ARCHITECTURE SETTINGS (No need to edit below this line)
-# ==============================================================================
-
-theme: null
-
+# 4. Build, Markdown & Stylesheet Engine
 sass:
   sass_dir: _sass
   style: compressed
+  quiet_deps: true
+  silence_deprecations:
+    - import
 
 markdown: kramdown
 future: true
@@ -55,7 +42,7 @@ kramdown:
 
 permalink: /yazilar/:year/:month/:day/:title/
 
-# Collections Registration
+# 5. Collections Registration
 collections:
   posts:
     output: true
@@ -82,7 +69,7 @@ collections:
   person:
     output: false
 
-# Scoped Defaults for Automated Language & Routing Assignment
+# 6. Scoped Front-Matter Defaults (Additional languages in `languages:` are synthesized automatically)
 defaults:
   # --- Lessons ---
   - scope:
@@ -172,17 +159,20 @@ defaults:
       layout: "page"
       lang: "en"
 
-# Core Jekyll Plugins
+# 7. Core Plugins
 plugins:
+  - academy-theme
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-redirect-from
 
-# Ignored Files & Directories
+# 8. Ignored Files & Directories
 exclude:
   - Gemfile
   - Gemfile.lock
+  - "*.gemspec"
+  - "*.gem"
   - _config-local.yml
   - _config-EXAMPLE.yml
   - README.md
@@ -194,11 +184,10 @@ exclude:
   - TUTORIAL.md
   - LICENSE
   - TASK.md
-  - public_html
-  - migrate.sh
-  - tree.txt
-  - serve.sh
+  - lib/
+  - exe/
   - scripts/
+  - serve.sh
   - .github/
   - node_modules
   - vendor

@@ -22,11 +22,9 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
-from bs4 import BeautifulSoup
-import requests
 import yaml
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SITE_ROOT = Path(os.environ.get("ACADEMY_SITE_ROOT") or Path.cwd()).resolve()
 
 HEADER_COMMENT = """# ==============================================================================
 # Academic Network Registry
@@ -119,7 +117,7 @@ def validate_front_matter(repo_root=None):
     Returns (is_valid: bool, errors: list[str]).
     """
     if repo_root is None:
-        repo_root = REPO_ROOT
+        repo_root = DEFAULT_SITE_ROOT
 
     errors = []
     scanned_counts = {"publications": 0, "lessons": 0, "posts": 0}
@@ -292,11 +290,11 @@ def validate_front_matter(repo_root=None):
 # ACADEMIC NETWORK REGISTRY VERIFICATION
 # ==============================================================================
 
-def find_registry_files():
+def find_registry_files(site_root=None):
     """Locate all existing academic_network.yml registry files."""
+    target_root = Path(site_root or DEFAULT_SITE_ROOT).resolve()
     candidates = [
-        REPO_ROOT / "_data" / "academic_network.yml",
-        Path("_data/academic_network.yml"),
+        target_root / "_data" / "academic_network.yml",
     ]
     found = [p for p in candidates if p.is_file()]
     return list(dict.fromkeys(found))
@@ -314,6 +312,7 @@ def extract_avatar(html_content, base_url):
         return None
 
     try:
+        from bs4 import BeautifulSoup
         soup = BeautifulSoup(html_content, "html.parser")
     except Exception:
         return None
@@ -351,6 +350,8 @@ def verify_entry(entry, timeout=10):
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     }
+
+    import requests
 
     try:
         response = requests.get(url, headers=headers, timeout=timeout, allow_redirects=True)
@@ -397,14 +398,17 @@ def dump_yaml_clean(entries):
 
 
 def main():
+    default_root = os.environ.get("ACADEMY_SITE_ROOT") or str(Path.cwd())
     parser = argparse.ArgumentParser(
         description="Audit academic network registry and validate markdown front-matter integrity (CI linter)."
     )
+    parser.add_argument("--root", default=default_root, help="Target Jekyll site root directory.")
     parser.add_argument("--dry-run", action="store_true", help="Audit without saving changes.")
     parser.add_argument("--timeout", type=int, default=10, help="HTTP request timeout in seconds (default: 10).")
     parser.add_argument("--skip-lint", action="store_true", help="Skip markdown front-matter integrity validation.")
     parser.add_argument("--skip-network", action="store_true", help="Skip academic network registry audit.")
     args = parser.parse_args()
+    site_root = Path(args.root).resolve()
 
     lint_passed = True
 
@@ -415,7 +419,7 @@ def main():
         print("=" * 70)
         print("Academy Engine - Markdown Front-Matter Integrity Linter (CI)")
         print("=" * 70)
-        is_valid, errors = validate_front_matter(repo_root=REPO_ROOT)
+        is_valid, errors = validate_front_matter(repo_root=site_root)
         if not is_valid:
             lint_passed = False
             print(f"\n[FAIL] Front-matter validation failed with {len(errors)} error(s):")
@@ -437,7 +441,7 @@ def main():
         print("[INFO] Academic network registry audit skipped (--skip-network).")
         sys.exit(0)
 
-    registry_files = find_registry_files()
+    registry_files = find_registry_files(site_root=site_root)
     if not registry_files:
         print("[INFO] No _data/academic_network.yml file found. Academic network is dynamically managed via central database API.")
         sys.exit(0)

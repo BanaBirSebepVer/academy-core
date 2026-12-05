@@ -1,6 +1,6 @@
 /**
- * Academy Academic Engine - Unified JavaScript Bundle
- * Generated automatically by scripts/bundle_js.py
+ * Academy Theme - Unified JavaScript Bundle
+ * Generated automatically by academy-bundle-js (scripts/bundle_js.py)
  * DO NOT EDIT DIRECTLY. Edit individual modules under assets/js/modules/
  */
 

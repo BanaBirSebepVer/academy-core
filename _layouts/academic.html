@@ -1,0 +1,111 @@
+---
+layout: page
+---
+{% include resolve-person.html %}
+{% assign current_lang = resolved_lang %}
+{% assign locale = site.data.locales[current_lang] %}
+{% assign lang_slash = "/" | append: current_lang | append: "/" %}
+
+{% assign lessons_page = site.pages | where: "ref", "lessons" | where: "lang", current_lang | first %}
+{% assign pubs_page = site.pages | where: "ref", "publications" | where: "lang", current_lang | first %}
+{% assign default_lessons_url = "/dersler/" %}
+{% assign default_pubs_url = "/yayinlar/" %}
+{% if current_lang != site.default_lang %}
+  {% assign default_lessons_url = "/" | append: current_lang | append: "/lessons/" %}
+  {% assign default_pubs_url = "/" | append: current_lang | append: "/publications/" %}
+{% endif %}
+{% assign lessons_url = lessons_page.url | default: default_lessons_url | relative_url %}
+{% assign pubs_url = pubs_page.url | default: default_pubs_url | relative_url %}
+
+<div class="fac-page academic-archive-page">
+  <div class="archive-page-container">
+    <div class="container-fluid">
+
+      <div class="archive-header">
+        <h1>{{ page.title | default: locale.ui.academic_title | default: "Academic Portfolio" }}</h1>
+        {% if page.description %}
+        <p>{{ page.description }}</p>
+        {% endif %}
+      </div>
+
+      {% if person_keywords and person_keywords.size > 0 %}
+      <div class="row" style="margin-bottom: 30px;">
+        <div class="col-xs-12">
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px 24px;">
+            <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #2d3748; text-transform: uppercase; letter-spacing: 0.5px;">
+              {% include icon.html name="tags" style="color: var(--primary); margin-right: 6px;" %} {{ locale.ui.keywords | default: "Research Interests" }}:
+            </h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              {% for kw in person_keywords %}
+              <span class="label label-default" style="background-color: #fff; color: #333; border: 1px solid #cbd5e0; font-size: 13px; padding: 6px 12px; font-weight: 500;">{{ kw }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="row flex-masonry-grid" id="academicGrid">
+        <!-- Hub Card: Lessons -->
+        <div class="col-md-6 col-sm-12 archive-card-col academic-card-item flex-masonry-item" data-category="hub">
+          <div class="archive-card" style="border-top: 4px solid var(--primary);">
+            <div class="archive-card-body">
+              <h3 class="archive-card-title">
+                <a href="{{ lessons_url }}">{{ locale.ui.lessons_title | default: "Taught Courses" }}</a>
+              </h3>
+              <div class="archive-card-subtitle">
+                {% include icon.html name="graduation-cap" %} {{ locale.ui.syllabus | default: "Course Syllabi & Weekly Schedules" }}
+              </div>
+              <div class="archive-card-footer">
+                <a href="{{ lessons_url }}" class="btn btn-sm btn-archive-primary">
+                  {{ locale.ui.view_all_lessons | default: "View All Courses" }} &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hub Card: Publications -->
+        <div class="col-md-6 col-sm-12 archive-card-col academic-card-item flex-masonry-item" data-category="hub">
+          <div class="archive-card" style="border-top: 4px solid var(--info);">
+            <div class="archive-card-body">
+              <h3 class="archive-card-title">
+                <a href="{{ pubs_url }}">{{ locale.ui.publications_title | default: "Publications" }}</a>
+              </h3>
+              <div class="archive-card-subtitle">
+                {% include icon.html name="book" %} {{ locale.ui.all_publications_nav | default: "All Publications" }}
+              </div>
+              <div class="archive-card-footer">
+                <a href="{{ pubs_url }}" class="btn btn-sm btn-primary">
+                  {{ locale.ui.all_publications_nav | default: "All Publications" }} &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% for conf in site.conferences %}
+          {% if conf.lang == current_lang or conf.path contains lang_slash %}
+          <div class="col-md-6 col-sm-12 archive-card-col academic-card-item flex-masonry-item" data-category="conference">
+            <div class="archive-card">
+              <div class="archive-card-body">
+                <div class="archive-card-meta">
+                  <span class="label label-primary">{{ locale.cv.conferences | default: "Conference" }}</span>
+                  {% if conf.year %}<span class="status-badge status-completed">{{ conf.year }}</span>{% endif %}
+                </div>
+                <h3 class="archive-card-title">{{ conf.title }}</h3>
+                {% if conf.conference %}
+                <div class="archive-card-subtitle">{% include icon.html name="scroll" %} {{ conf.conference }}</div>
+                {% endif %}
+                {% if conf.location %}<p class="archive-card-desc">{{ conf.location }}</p>{% endif %}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {{ content }}
+    </div>
+  </div>
+</div>

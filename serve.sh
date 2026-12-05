@@ -1,22 +1,36 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Academy Local Development Server
-# Automatically detects and applies local dev overrides if present.
+# Academy Theme - Local Development Helper
+# Usage:
+#   ./serve.sh           -> Rebuild JS bundle & serve ../academy-starter at http://localhost:4000
+#   ./serve.sh --build   -> Rebuild JS bundle & build ../academy-starter (or theme) locally
 # ==============================================================================
 set -e
 
-BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$BASE_DIR"
-
-CONFIGS="_config.yml"
-
-if [ -f "_config-local.yml" ]; then
-  CONFIGS="${CONFIGS},_config-local.yml"
-  echo "[INFO] Using local overrides: _config-local.yml"
+if [ -d "$HOME/.rbenv/shims" ]; then
+  export PATH="$HOME/.rbenv/shims:$PATH"
 fi
 
-echo "[INFO] Bundling JavaScript modules..."
-python3 scripts/bundle_js.py
+THEME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+STARTER_DIR="$(cd "$THEME_DIR/.." && pwd)/academy-starter"
 
-echo "[INFO] Starting Jekyll with configs: ${CONFIGS}"
-bundle exec jekyll serve --config "${CONFIGS}" --livereload "$@"
+if [ -d "$STARTER_DIR" ] && [ -f "$STARTER_DIR/serve.sh" ]; then
+  echo "[INFO] Delegating local preview/build to sibling starter site: $STARTER_DIR"
+  ACADEMY_THEME_PATH="$THEME_DIR" exec "$STARTER_DIR/serve.sh" "$@"
+fi
+
+echo "[INFO] Bundling theme JavaScript modules..."
+python3 "$THEME_DIR/scripts/bundle_js.py" --root "$THEME_DIR"
+
+cd "$THEME_DIR"
+CONFIGS="_config.yml"
+if [ -f "_config-local.yml" ]; then
+  CONFIGS="${CONFIGS},_config-local.yml"
+fi
+
+if [ "${1:-}" = "--build" ]; then
+  shift
+  bundle exec jekyll build --config "${CONFIGS}" "$@"
+else
+  bundle exec jekyll serve --config "${CONFIGS}" --livereload "$@"
+fi

@@ -1,10 +1,12 @@
 # ==============================================================================
 # LOCAL DEVELOPMENT OVERRIDES (_config-local.yml)
 # ==============================================================================
-# Loaded automatically by `./serve.sh` on top of `_config.yml`.
-# Personal & multilingual profile data lives in `_data/person.yml`.
+# Layered automatically on top of `_config.yml` by `./serve.sh` during local
+# theme development (gitignored and excluded from academy-theme.gemspec).
 # ==============================================================================
 
-baseurl: ""
 url: "http://localhost:4000"
-theme: null
+baseurl: ""
+
+analytics:
+  enabled: false

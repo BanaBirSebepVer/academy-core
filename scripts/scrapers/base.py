@@ -1,31 +1,34 @@
 #!/usr/bin/env python3
 """
-Base Pluggable Scraper Architecture for Academy Engine
+Base Pluggable Scraper Architecture for Academy Theme
 Location: scripts/scrapers/base.py
 -----------------------------------------------------------------------------
 Provides a language-agnostic, extensible base class (`BaseScraper`) and shared
-`ScraperContext` so new scrapers (ORCID publications, university course lists,
-project registries, etc.) can be added as independent modules.
-
-Key guarantees:
-  1. Reads centralized academician configuration from `_data/person.yml`.
-  2. Dynamically resolves ALL configured languages (`site.languages` in
-     `_config.yml` + any existing language subdirectories) — never hardcodes
-     only `tr` or `en`.
-  3. Tags generated Markdown files with `scraped_by: "<module_name>"` so
-     when a user removes an identifier (e.g. `orcid: ""`), all scraped files
-     for that module are cleanly removed across every language folder without
-     touching manually authored files.
+`ScraperContext` so scrapers (ORCID publications, university course lists,
+project registries, etc.) run cleanly in any downstream site consuming
+`academy-theme`.
 """
 
 from abc import ABC, abstractmethod
 from pathlib import Path
+import os
 import re
 import sys
 import yaml
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+GEM_ROOT = Path(__file__).resolve().parent.parent.parent
+DEFAULT_SITE_ROOT = Path(os.environ.get("ACADEMY_SITE_ROOT") or Path.cwd()).resolve()
+
+
+def deep_merge(base: dict, override: dict) -> dict:
+    result = dict(base)
+    for k, v in override.items():
+        if isinstance(result.get(k), dict) and isinstance(v, dict):
+            result[k] = deep_merge(result[k], v)
+        else:
+            result[k] = v
+    return result
 
 
 def load_yaml_file(path: Path) -> dict:
@@ -57,18 +60,21 @@ def parse_front_matter(md_path: Path) -> dict:
 
 
 class ScraperContext:
-    """Holds repository paths, `_config.yml`, `_data/person.yml`, and active languages."""
+    """Holds target site paths, merged `_config.yml`, `_data/person.yml`, and active locales."""
 
-    def __init__(self, repo_root: Path = REPO_ROOT):
-        self.repo_root = repo_root
-        self.config = load_yaml_file(repo_root / "_config.yml")
-        self.person = load_yaml_file(repo_root / "_data" / "person.yml")
+    def __init__(self, repo_root: Path | None = None):
+        self.repo_root = (repo_root or DEFAULT_SITE_ROOT).resolve()
+        theme_config = load_yaml_file(GEM_ROOT / "_config.yml")
+        site_config = load_yaml_file(self.repo_root / "_config.yml")
+        self.config = deep_merge(theme_config, site_config)
+        self.person = load_yaml_file(self.repo_root / "_data" / "person.yml")
         self.default_lang = str(self.config.get("default_lang") or "tr").strip()
         self.languages = self._discover_languages()
-        self.locales = {
-            lang: load_yaml_file(repo_root / "_data" / "locales" / f"{lang}.yml")
-            for lang in self.languages
-        }
+        self.locales = {}
+        for lang in self.languages:
+            theme_loc = load_yaml_file(GEM_ROOT / "lib" / "academy_theme" / "locales" / f"{lang}.yml")
+            user_loc = load_yaml_file(self.repo_root / "_data" / "locales" / f"{lang}.yml")
+            self.locales[lang] = deep_merge(theme_loc, user_loc)
 
     def _discover_languages(self) -> list[str]:
         langs = []
@@ -81,7 +87,6 @@ class ScraperContext:
         if self.default_lang and self.default_lang not in langs:
             langs.insert(0, self.default_lang)
 
-        # Also include any language locale file present in _data/locales/
         locales_dir = self.repo_root / "_data" / "locales"
         if locales_dir.is_dir():
             for yml in sorted(locales_dir.glob("*.yml")):
