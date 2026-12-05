@@ -1,14 +1,11 @@
 /**
  * Color System & Variables
- * Central color definitions and CSS custom properties (variables)
- * Used across all CSS stylesheets via var(--variable-name)
+ * Central 4-color theme definitions (`primary`, `secondary`, `tertiary`, `quaternary`)
+ * Configurable in `_config.yml` under `colors:` with automatic fallback defaults.
  */
 
-/* ===================================================
-   COLOR VARIABLES ROOT TEMPLATE
-   =================================================== */
 :root {
-  /* Brand / Primary Accent (Emerald Green) */
+  /* 1. Primary Brand Accent */
   --primary: #03cc85;
   --primary-hover: #029a64;
   --primary-active: #028a59;
@@ -17,26 +14,34 @@
   --primary-rgb: 3, 204, 133;
   --primary-shadow: rgba(3, 204, 133, 0.25);
 
-  /* Secondary Accent (Sea Green) */
+  /* 2. Secondary Accent */
   --secondary: #03bb7a;
   --secondary-hover: #029f68;
   --secondary-rgb: 3, 187, 122;
 
-  /* Dark Theme & Hero Surfaces (Sidebar, Banner, Dark Cards) */
-  --dark: #2b2b36;
+  /* 3. Tertiary Surface & Sidebar Color */
+  --tertiary: #2b2b36;
+  --tertiary-hover: #3c3c4a;
+  --dark: var(--tertiary);
   --dark-hero: #1e1e24;
   --dark-surface: #262630;
   --dark-border: #3c3c4a;
   --dark-footer: #202020;
   --dark-footer-border: #1a1a1a;
-  --dark-nav-item: #2b2b36;
+  --dark-nav-item: var(--tertiary);
   --dark-nav-hover: #363636;
   --dark-nav-border-top: #373737;
   --dark-nav-border-bottom: #2b2b2b;
-  --dark-submenu: #2b2b36;
+  --dark-submenu: var(--tertiary);
+
+  /* 4. Quaternary Highlight & Info Color */
+  --quaternary: #3182ce;
+  --quaternary-hover: #2b6cb0;
+  --quaternary-light: #ebf8ff;
+  --quaternary-border: #bee3f8;
 
   /* Text Colors */
-  --text-main: #2b2b36;
+  --text-main: var(--tertiary);
   --text-body: #333333;
   --text-secondary: #4a5568;
   --text-muted: #666666;
@@ -57,8 +62,8 @@
   --bg-hover: #edf2f7;
   --bg-tag: #f1f5f9;
   --bg-subtle: #f8fafc;
-  --bg-notice: #f3fbf7;
-  --bg-notice-border: #c3f0dc;
+  --bg-notice: var(--primary-light);
+  --bg-notice-border: var(--primary-border);
 
   /* Borders & Dividers */
   --border-main: #e5e8ec;
@@ -75,17 +80,17 @@
   --color-text: var(--text-body);
 
   /* Semantic Status Colors */
-  --success: #03cc85;
-  --success-hover: #029a64;
-  --success-bg: #e6faf2;
-  --success-text: #028a59;
-  --success-border: #c3fae8;
+  --success: var(--primary);
+  --success-hover: var(--primary-hover);
+  --success-bg: var(--primary-light);
+  --success-text: var(--primary-active);
+  --success-border: var(--primary-border);
 
-  --info: #3182ce;
-  --info-hover: #2b6cb0;
-  --info-bg: #ebf8ff;
-  --info-text: #2b6cb0;
-  --info-border: #bee3f8;
+  --info: var(--quaternary);
+  --info-hover: var(--quaternary-hover);
+  --info-bg: var(--quaternary-light);
+  --info-text: var(--quaternary-hover);
+  --info-border: var(--quaternary-border);
 
   --warning: #dd6b20;
   --warning-hover: #c05621;
@@ -103,9 +108,9 @@
   --accent-purple: #8b5cf6;
   --accent-purple-bg: #f5f3ff;
   --accent-purple-border: #ddd6fe;
-  --accent-blue: #0284c7;
-  --accent-blue-bg: #f0f9ff;
-  --accent-blue-border: #bae6fd;
+  --accent-blue: var(--quaternary);
+  --accent-blue-bg: var(--quaternary-light);
+  --accent-blue-border: var(--quaternary-border);
   --accent-amber: #d97706;
   --accent-amber-bg: #fffbeb;
   --accent-amber-border: #fef3c7;
@@ -144,9 +149,9 @@
 
   /* Version Status Tokens */
   --version-status-uptodate: var(--primary, #03cc85);
-  --version-status-uptodate-bg: #f0fdf7;
-  --version-status-uptodate-border: #a7f3d0;
-  --version-status-uptodate-text: #065f46;
+  --version-status-uptodate-bg: var(--primary-light, #f0fdf7);
+  --version-status-uptodate-border: var(--primary-border, #a7f3d0);
+  --version-status-uptodate-text: var(--primary-active, #065f46);
 
   --version-status-warning: #f59e0b;
   --version-status-warning-bg: #fffbeb;
@@ -171,6 +176,8 @@
    =================================================== */
 .text-primary { color: var(--primary) !important; }
 .text-secondary { color: var(--secondary) !important; }
+.text-tertiary { color: var(--tertiary) !important; }
+.text-quaternary { color: var(--quaternary) !important; }
 .text-dark { color: var(--dark) !important; }
 .text-muted { color: var(--text-muted) !important; }
 .text-light { color: var(--text-light) !important; }
@@ -178,19 +185,24 @@
 
 .bg-primary { background-color: var(--primary) !important; }
 .bg-secondary { background-color: var(--secondary) !important; }
+.bg-tertiary { background-color: var(--tertiary) !important; }
+.bg-quaternary { background-color: var(--quaternary) !important; }
 .bg-dark { background-color: var(--dark) !important; }
 .bg-light { background-color: var(--bg-alt) !important; }
 .bg-white { background-color: var(--bg-body) !important; }
 
 .border-primary { border-color: var(--primary) !important; }
+.border-secondary { border-color: var(--secondary) !important; }
+.border-tertiary { border-color: var(--tertiary) !important; }
+.border-quaternary { border-color: var(--quaternary) !important; }
 .border-main { border-color: var(--border-main) !important; }
 .border-light { border-color: var(--border-light) !important; }
 
 /* Legacy helper backgrounds */
 .color-1 { background: var(--bg-body); }
 .color-2 { background: var(--bg-alt); }
-.color-3 { background: var(--dark); color: var(--text-inverse); }
-.color-4 { background: #000000; color: var(--text-inverse); }
+.color-3 { background: var(--tertiary); color: var(--text-inverse); }
+.color-4 { background: var(--quaternary); color: var(--text-inverse); }
 
 /* ===================================================
    VERSION STATUS CLASSES (Engine Update Checker)

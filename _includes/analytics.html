@@ -1,10 +1,17 @@
 {% if site.analytics.enabled != false %}
 <!-- Community Open Analytics & Directory Configuration (assets/js/modules/analytics.js) -->
 {% include resolve-person.html lang=site.default_lang %}
-{% assign build_commit = site.data.version.commit | default: "v1" %}
+{% assign build_commit = site.data.version.commit | default: "main" %}
 {% assign build_epoch = site.time | date: "%s" %}
 {% assign build_date = site.time | date_to_xmlschema %}
 {% assign build_id = build_commit | append: "_" | append: build_epoch %}
+
+{% assign site_root_url = '/' | absolute_url %}
+{% assign root_last_idx = site_root_url.size | minus: 1 %}
+{% assign root_last_ch = site_root_url | slice: root_last_idx, 1 %}
+{% if root_last_ch == '/' and site_root_url.size > 8 %}
+  {% assign site_root_url = site_root_url | slice: 0, root_last_idx %}
+{% endif %}
 
 {% if person_avatar contains "://" %}
   {% assign full_avatar = person_avatar %}
@@ -12,12 +19,16 @@
   {% assign full_avatar = person_avatar | absolute_url %}
 {% endif %}
 
+{% assign client_repo_url = site.repository | default: site.client_repo | default: site.github_repo | default: "https://github.com/BanaBirSebepVer/Academy" %}
+{% assign core_repo_url = site.core_repo | default: "https://github.com/BanaBirSebepVer/academy-core" %}
+
 <meta name="academy-analytics" content="enabled"
       data-endpoint="{{ site.analytics.endpoint | default: 'https://academy.banabirsebepver.com' }}"
       data-tracker="{{ site.analytics.tracker_path | default: '/api/event.php' }}"
       data-register="{{ site.analytics.register_path | default: '/api/register.php' }}"
       data-baseurl="{{ site.baseurl }}"
-      data-site-url="{{ site.url | default: '' | append: site.baseurl }}"
+      data-site-url="{{ site_root_url }}"
+      data-default-avatar="{{ '/assets/images/default-avatar.svg' | absolute_url }}"
       data-build-id="{{ build_id }}"
       data-build-date="{{ build_date }}">
 
@@ -27,11 +38,12 @@
 {
   "build_id": {{ build_id | jsonify }},
   "build_time": {{ build_date | jsonify }},
+  "engine_version": {{ site.data.version.tag | default: "v0.2.0" | jsonify }},
   "profile": {
-    "title": {{ person_full_name | default: site.title | default: "" | jsonify }},
-    "author": {{ person_name | default: site.author | default: site.title | default: "" | jsonify }},
+    "title": {{ person_full_name | default: "" | jsonify }},
+    "author": {{ person_name | default: "" | jsonify }},
     "email": {{ person_email | default: "" | jsonify }},
-    "description": {{ person_bio | default: site.description | default: "" | jsonify }},
+    "description": {{ person_bio | default: "" | jsonify }},
     "institution": {{ en_prof.institution | default: person_institution | default: "" | jsonify }},
     "faculty": {{ en_prof.faculty | default: person_faculty | default: "" | jsonify }},
     "department": {{ en_prof.department | default: person_department | default: "" | jsonify }},
@@ -39,9 +51,9 @@
     "fields": {{ en_prof.fields | default: person_fields | default: "" | jsonify }},
     "keywords": {{ en_prof.keywords | default: person_keywords | jsonify }},
     "avatar": {{ full_avatar | jsonify }},
-    "site_url": {{ site.url | default: "" | append: site.baseurl | jsonify }},
-    "repository": {{ site.repository | default: site.github_repo | default: "" | jsonify }},
-    "github_repo": {{ site.github_repo | default: "" | jsonify }},
+    "site_url": {{ site_root_url | jsonify }},
+    "repository": {{ client_repo_url | jsonify }},
+    "core_repo": {{ core_repo_url | jsonify }},
     "bio_tr": {{ tr_prof.bio | default: "" | jsonify }},
     "bio_en": {{ en_prof.bio | default: "" | jsonify }},
     "social": {{ person_socials | jsonify }}
@@ -50,7 +62,7 @@
     {% for lang_code in site.languages %}
     {% assign l_prof = site.data.person.profiles[lang_code] %}
     {{ lang_code | jsonify }}: {
-      "title": {{ l_prof.title | default: site.title | jsonify }},
+      "title": {{ l_prof.title | default: "" | jsonify }},
       "name": {{ person_name | jsonify }},
       "institution": {{ l_prof.institution | default: person_institution | jsonify }},
       "faculty": {{ l_prof.faculty | default: person_faculty | jsonify }},

@@ -1,23 +1,86 @@
 /**
- * Academic Network Live Directory & Filter Module
- * -------------------------------------------------------------------
- * Dynamically loads verified academic sites from the central database API,
- * renders member cards with fully-qualified avatars, and provides instant
- * live search & multi-dimensional dropdown filtering for:
- *   - Countries
- *   - Universities / Institutions
- *   - Academic Fields
- *   - Keywords
+ * Academic Network Live Directory, URL Normalizer & GitHub Engine Version Checker
+ * - Client Starter Repo : https://github.com/BanaBirSebepVer/Academy
+ * - Core Engine Repo    : https://github.com/BanaBirSebepVer/academy-core
  */
 
-const CACHE_KEY = 'academy_network_cache_v2';
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes cache
+const CACHE_KEY = 'academy_network_cache_v3';
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const INLINE_AVATAR_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='64' fill='%23e2e8f0'/%3E%3Ccircle cx='64' cy='48' r='22' fill='%2394a3b8'/%3E%3Cpath d='M24 114c6-22 23-34 40-34s34 12 40 34' fill='%2394a3b8'/%3E%3C/svg%3E";
+
+function cleanNetworkSiteUrl(rawUrl) {
+  let url = (rawUrl || '').trim();
+  if (!url || url === '#') return '#';
+
+  url = url.replace(/^(https?):\/+([^/])/i, '$1://$2');
+  if (!/^https?:\/\//i.test(url)) {
+    url = 'https://' + url.replace(/^\/+/, '');
+  }
+
+  try {
+    const u = new URL(url);
+    const segments = u.pathname.split('/').filter(Boolean);
+    while (segments.length > 0 && segments[0].toLowerCase() === u.hostname.toLowerCase()) {
+      segments.shift();
+    }
+    const deduped = [];
+    for (let i = 0; i < segments.length; i++) {
+      if (deduped.length === 0 || deduped[deduped.length - 1].toLowerCase() !== segments[i].toLowerCase()) {
+        deduped.push(segments[i]);
+      }
+    }
+    return u.origin + (deduped.length ? '/' + deduped.join('/') : '');
+  } catch (e) {
+    return url.replace(/\/+$/, '');
+  }
+}
+
+function cleanNetworkAvatarUrl(rawAvatar, cleanSiteUrl, defaultAvatar) {
+  let avatar = (rawAvatar || '').trim();
+  if (!avatar || avatar === '/assets/images/default-avatar.svg') {
+    return defaultAvatar || INLINE_AVATAR_SVG;
+  }
+  if (avatar.startsWith('data:image/')) return avatar;
+
+  avatar = avatar.replace(/^(https?):\/+([^/])/i, '$1://$2');
+
+  if (/^https?:\/\//i.test(avatar)) {
+    try {
+      const u = new URL(avatar);
+      const segments = u.pathname.split('/').filter(Boolean);
+      while (segments.length > 0 && segments[0].toLowerCase() === u.hostname.toLowerCase()) {
+        segments.shift();
+      }
+      const deduped = [];
+      for (let i = 0; i < segments.length; i++) {
+        if (
+          deduped.length > 0 &&
+          deduped[deduped.length - 1].toLowerCase() === segments[i].toLowerCase() &&
+          segments[i].toLowerCase() !== 'images'
+        ) {
+          continue;
+        }
+        deduped.push(segments[i]);
+      }
+      return u.origin + '/' + deduped.join('/') + u.search;
+    } catch (e) {
+      return avatar;
+    }
+  }
+
+  const rel = '/' + avatar.replace(/^\/+/, '').replace(/\/+/g, '/');
+  if (cleanSiteUrl && cleanSiteUrl !== '#') {
+    return cleanSiteUrl.replace(/\/+$/, '') + rel;
+  }
+  return defaultAvatar || INLINE_AVATAR_SVG;
+}
 
 export default function initNetwork() {
   const networkContainer = document.querySelector('.network-page');
   if (!networkContainer) return;
 
   const endpoint = networkContainer.getAttribute('data-endpoint') || 'https://academy.banabirsebepver.com/api/network.php';
+  const defaultAvatar = networkContainer.getAttribute('data-default-avatar') || INLINE_AVATAR_SVG;
   const gridEl = document.getElementById('networkGrid');
   const loadingEl = document.getElementById('networkLoading');
   const searchInput = document.getElementById('networkSearchInput');
@@ -87,7 +150,6 @@ export default function initNetwork() {
       return;
     }
 
-    const defaultAvatar = '/assets/images/default-avatar.svg';
     let html = '';
 
     members.forEach(item => {
@@ -96,8 +158,9 @@ export default function initNetwork() {
       const faculty = item.faculty || item.department || '';
       const fields = item.fields || '';
       const country = item.country || '';
-      const url = item.site_url || item.url || '#';
-      const avatar = item.avatar || defaultAvatar;
+      const url = cleanNetworkSiteUrl(item.site_url || item.url || '#');
+      const avatar = cleanNetworkAvatarUrl(item.avatar, url, defaultAvatar);
+      const webpAlt = /\.(jpe?g|png)(\?.*)?$/i.test(avatar) ? avatar.replace(/\.(jpe?g|png)(\?.*)?$/i, '.webp$2') : '';
       const keywords = normalizeKeywords(item.keywords);
       const keywordsJoined = keywords.join(', ');
 
@@ -124,7 +187,11 @@ export default function initNetwork() {
              data-search="${escapeHtml(searchHaystack)}">
           <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="network-compact-card" itemscope itemtype="https://schema.org/Person">
             <div class="network-compact-avatar">
-              <img src="${escapeHtml(avatar)}" onerror="this.onerror=null;this.src='${defaultAvatar}';" alt="${escapeHtml(name)}" itemprop="image">
+              <img src="${escapeHtml(avatar)}"
+                   data-webp="${escapeHtml(webpAlt)}"
+                   data-default="${escapeHtml(defaultAvatar)}"
+                   onerror="if(this.dataset.webp){var w=this.dataset.webp;this.dataset.webp='';this.src=w;}else if(this.dataset.default&&this.src!==this.dataset.default){var d=this.dataset.default;this.dataset.default='';this.src=d;}else{this.onerror=null;this.src='${INLINE_AVATAR_SVG}';}"
+                   alt="${escapeHtml(name)}" itemprop="image">
             </div>
             <div class="network-compact-info">
               <h4 class="network-compact-name" itemprop="name">${escapeHtml(name)}</h4>
@@ -155,7 +222,6 @@ export default function initNetwork() {
     if (totalCountEl) totalCountEl.textContent = cards.length;
     if (currentCountEl) currentCountEl.textContent = cards.length;
 
-    // Build unique sets
     const countries = new Set();
     const institutions = new Set();
     const fields = new Set();
@@ -265,6 +331,7 @@ export default function initNetwork() {
     applyFilter();
   }
 
+  // Dynamically resolves `academy-core` version directly from GitHub (`BanaBirSebepVer/academy-core`)
   function checkEngineVersion() {
     const card = document.getElementById('versionStatusCard');
     if (!card || card.getAttribute('data-version-checked') === 'true') return;
@@ -272,7 +339,8 @@ export default function initNetwork() {
 
     const localVer = card.getAttribute('data-local-version') || 'v0.1.1';
     const localDateStr = card.getAttribute('data-local-date') || '';
-    const upstreamUrl = card.getAttribute('data-upstream-url') || 'https://raw.githubusercontent.com/BanaBirSebepVer/Academy/main/_data/version.yml';
+    const coreRepo = card.getAttribute('data-core-repo') || 'BanaBirSebepVer/academy-core';
+    const repoUrl = card.getAttribute('data-core-repo-url') || ('https://github.com/' + coreRepo);
 
     const msgPillUptodate = card.getAttribute('data-msg-pill-uptodate') || 'Up to date';
     const msgPillUpdate   = card.getAttribute('data-msg-pill-update') || 'Update';
@@ -284,18 +352,8 @@ export default function initNetwork() {
 
     const pill = document.getElementById('versionStatusPill');
     const statusText = document.getElementById('versionStatusText');
-
-    function parseYaml(str) {
-      const res = {};
-      const rbMatch = str.match(/VERSION\s*=\s*["']([^"']+)["']/);
-      if (rbMatch) res.tag = 'v' + rbMatch[1].trim();
-      const lines = str.split('\n');
-      for (let i = 0; i < lines.length; i++) {
-        const m = lines[i].match(/^\s*([a-zA-Z0-9_-]+)\s*:\s*["']?(.*?)["']?\s*$/);
-        if (m) res[m[1]] = m[2].trim();
-      }
-      return res;
-    }
+    const badgeEl = document.getElementById('versionBadgeVal');
+    const dateEl = document.getElementById('versionDateVal');
 
     function parseSemVer(v) {
       return (v || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
@@ -330,23 +388,64 @@ export default function initNetwork() {
       if (statusText) statusText.innerHTML = textHtml;
     }
 
-    fetch(upstreamUrl, { cache: 'no-cache' })
-      .then(res => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.text();
-      })
-      .then(yamlText => {
-        const upstream = parseYaml(yamlText);
-        const upstreamVer = upstream.tag || upstream.version || '';
-        const upstreamDateStr = upstream.build_date || '';
+    async function fetchGithubCoreVersion() {
+      const apiBase = 'https://api.github.com/repos/' + coreRepo;
+      const opts = { headers: { 'Accept': 'application/vnd.github+json' } };
 
-        if (!upstreamVer && !upstreamDateStr) return;
+      // 1. Latest GitHub Release
+      try {
+        const relRes = await fetch(apiBase + '/releases/latest', opts);
+        if (relRes.ok) {
+          const rel = await relRes.json();
+          if (rel && rel.tag_name) {
+            return { tag: rel.tag_name, date: rel.published_at || '' };
+          }
+        }
+      } catch (e) {}
 
-        const vDiff = compareSemVer(upstreamVer, localVer);
+      // 2. Latest Git Tag + Commit Timestamp
+      let latestTag = '';
+      try {
+        const tagRes = await fetch(apiBase + '/tags?per_page=1', opts);
+        if (tagRes.ok) {
+          const tags = await tagRes.json();
+          if (Array.isArray(tags) && tags.length > 0 && tags[0].name) {
+            latestTag = tags[0].name;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const comRes = await fetch(apiBase + '/commits/main', opts);
+        if (comRes.ok) {
+          const com = await comRes.json();
+          const cDate = (com && com.commit && com.commit.committer && com.commit.committer.date) || '';
+          const cSha = (com && com.sha) ? com.sha.slice(0, 7) : '';
+          return { tag: latestTag || cSha, date: cDate };
+        }
+      } catch (e) {}
+
+      return latestTag ? { tag: latestTag, date: '' } : null;
+    }
+
+    fetchGithubCoreVersion()
+      .then(upstream => {
+        if (!upstream || !upstream.tag) return;
+
+        const upstreamVer = upstream.tag;
+        const upstreamDateStr = upstream.date || '';
+
+        if (badgeEl && (!localVer || localVer === 'theme')) {
+          badgeEl.textContent = upstreamVer;
+        }
+        if (dateEl && (!localDateStr || localDateStr === '-') && upstreamDateStr) {
+          dateEl.textContent = upstreamDateStr.slice(0, 10);
+        }
+
+        const isSemverTag = /^\s*v?\d+(\.\d+)+/i.test(upstreamVer) && /^\s*v?\d+(\.\d+)+/i.test(localVer);
+        const vDiff = isSemverTag ? compareSemVer(upstreamVer, localVer) : 0;
         const localDate = parseDateMs(localDateStr);
         const upstreamDate = parseDateMs(upstreamDateStr);
-
-        const repoUrl = 'https://github.com/BanaBirSebepVer/academy-core';
 
         if (vDiff > 0) {
           const pUp = parseSemVer(upstreamVer);
@@ -358,27 +457,27 @@ export default function initNetwork() {
             const text = msgNewRelease.replace('%s', upstreamVer);
             setStatus('warn', msgPillUpdate, `<svg class="icon" aria-hidden="true"><use href="#icon-arrow-circle-up"></use></svg> <a href="${repoUrl}/releases" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">${escapeHtml(text)}</a>`);
           }
-        } else if (vDiff === 0 && upstreamDate > (localDate + (3600 * 1000))) {
+        } else if (vDiff === 0 && localDate > 0 && upstreamDate > (localDate + (3600 * 1000))) {
           setStatus('warn', msgPillUpdate, `<svg class="icon" aria-hidden="true"><use href="#icon-arrow-circle-up"></use></svg> <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">${escapeHtml(msgPatch)}</a>`);
         } else {
+          if (badgeEl && isSemverTag && vDiff === 0) {
+            badgeEl.textContent = upstreamVer;
+          }
           setStatus('ok', msgPillUptodate, `<svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> <span>${escapeHtml(msgUptodate)}</span>`);
         }
       })
       .catch(err => {
-        console.warn('[Academy Version] Could not check upstream version.yml:', err);
+        console.warn('[Academy Version] Could not query GitHub repo version:', err);
       });
   }
 
-  // 1. Check version status against upstream version.yml
   checkEngineVersion();
 
-  // 2. Check local session cache first for instant render
   const cached = getCachedMembers();
   if (cached) {
     renderMembers(cached);
   }
 
-  // 2. Fetch fresh members from database API
   fetch(endpoint, {
     method: 'GET',
     headers: { 'Accept': 'application/json' }
@@ -394,7 +493,6 @@ export default function initNetwork() {
     })
     .catch(err => {
       console.warn('[Academy Network] Failed to load from central database API:', err);
-      // If we already rendered from cache, keep it; otherwise show empty state
       if (!cached) {
         if (loadingEl) loadingEl.style.display = 'none';
         if (noResultsEl) noResultsEl.style.display = 'block';

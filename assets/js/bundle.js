@@ -1619,25 +1619,88 @@
 // =============================================================================
 (function () {
   /**
-   * Academic Network Live Directory & Filter Module
-   * -------------------------------------------------------------------
-   * Dynamically loads verified academic sites from the central database API,
-   * renders member cards with fully-qualified avatars, and provides instant
-   * live search & multi-dimensional dropdown filtering for:
-   *   - Countries
-   *   - Universities / Institutions
-   *   - Academic Fields
-   *   - Keywords
+   * Academic Network Live Directory, URL Normalizer & GitHub Engine Version Checker
+   * - Client Starter Repo : https://github.com/BanaBirSebepVer/Academy
+   * - Core Engine Repo    : https://github.com/BanaBirSebepVer/academy-core
    */
 
-  const CACHE_KEY = 'academy_network_cache_v2';
-  const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes cache
+  const CACHE_KEY = 'academy_network_cache_v3';
+  const CACHE_TTL_MS = 5 * 60 * 1000;
+  const INLINE_AVATAR_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='64' fill='%23e2e8f0'/%3E%3Ccircle cx='64' cy='48' r='22' fill='%2394a3b8'/%3E%3Cpath d='M24 114c6-22 23-34 40-34s34 12 40 34' fill='%2394a3b8'/%3E%3C/svg%3E";
+
+  function cleanNetworkSiteUrl(rawUrl) {
+    let url = (rawUrl || '').trim();
+    if (!url || url === '#') return '#';
+
+    url = url.replace(/^(https?):\/+([^/])/i, '$1://$2');
+    if (!/^https?:\/\//i.test(url)) {
+      url = 'https://' + url.replace(/^\/+/, '');
+    }
+
+    try {
+      const u = new URL(url);
+      const segments = u.pathname.split('/').filter(Boolean);
+      while (segments.length > 0 && segments[0].toLowerCase() === u.hostname.toLowerCase()) {
+        segments.shift();
+      }
+      const deduped = [];
+      for (let i = 0; i < segments.length; i++) {
+        if (deduped.length === 0 || deduped[deduped.length - 1].toLowerCase() !== segments[i].toLowerCase()) {
+          deduped.push(segments[i]);
+        }
+      }
+      return u.origin + (deduped.length ? '/' + deduped.join('/') : '');
+    } catch (e) {
+      return url.replace(/\/+$/, '');
+    }
+  }
+
+  function cleanNetworkAvatarUrl(rawAvatar, cleanSiteUrl, defaultAvatar) {
+    let avatar = (rawAvatar || '').trim();
+    if (!avatar || avatar === '/assets/images/default-avatar.svg') {
+      return defaultAvatar || INLINE_AVATAR_SVG;
+    }
+    if (avatar.startsWith('data:image/')) return avatar;
+
+    avatar = avatar.replace(/^(https?):\/+([^/])/i, '$1://$2');
+
+    if (/^https?:\/\//i.test(avatar)) {
+      try {
+        const u = new URL(avatar);
+        const segments = u.pathname.split('/').filter(Boolean);
+        while (segments.length > 0 && segments[0].toLowerCase() === u.hostname.toLowerCase()) {
+          segments.shift();
+        }
+        const deduped = [];
+        for (let i = 0; i < segments.length; i++) {
+          if (
+            deduped.length > 0 &&
+            deduped[deduped.length - 1].toLowerCase() === segments[i].toLowerCase() &&
+            segments[i].toLowerCase() !== 'images'
+          ) {
+            continue;
+          }
+          deduped.push(segments[i]);
+        }
+        return u.origin + '/' + deduped.join('/') + u.search;
+      } catch (e) {
+        return avatar;
+      }
+    }
+
+    const rel = '/' + avatar.replace(/^\/+/, '').replace(/\/+/g, '/');
+    if (cleanSiteUrl && cleanSiteUrl !== '#') {
+      return cleanSiteUrl.replace(/\/+$/, '') + rel;
+    }
+    return defaultAvatar || INLINE_AVATAR_SVG;
+  }
 
   function initNetwork() {
     const networkContainer = document.querySelector('.network-page');
     if (!networkContainer) return;
 
     const endpoint = networkContainer.getAttribute('data-endpoint') || 'https://academy.banabirsebepver.com/api/network.php';
+    const defaultAvatar = networkContainer.getAttribute('data-default-avatar') || INLINE_AVATAR_SVG;
     const gridEl = document.getElementById('networkGrid');
     const loadingEl = document.getElementById('networkLoading');
     const searchInput = document.getElementById('networkSearchInput');
@@ -1707,7 +1770,6 @@
         return;
       }
 
-      const defaultAvatar = '/assets/images/default-avatar.svg';
       let html = '';
 
       members.forEach(item => {
@@ -1716,8 +1778,9 @@
         const faculty = item.faculty || item.department || '';
         const fields = item.fields || '';
         const country = item.country || '';
-        const url = item.site_url || item.url || '#';
-        const avatar = item.avatar || defaultAvatar;
+        const url = cleanNetworkSiteUrl(item.site_url || item.url || '#');
+        const avatar = cleanNetworkAvatarUrl(item.avatar, url, defaultAvatar);
+        const webpAlt = /\.(jpe?g|png)(\?.*)?$/i.test(avatar) ? avatar.replace(/\.(jpe?g|png)(\?.*)?$/i, '.webp$2') : '';
         const keywords = normalizeKeywords(item.keywords);
         const keywordsJoined = keywords.join(', ');
 
@@ -1744,7 +1807,11 @@
                data-search="${escapeHtml(searchHaystack)}">
             <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="network-compact-card" itemscope itemtype="https://schema.org/Person">
               <div class="network-compact-avatar">
-                <img src="${escapeHtml(avatar)}" onerror="this.onerror=null;this.src='${defaultAvatar}';" alt="${escapeHtml(name)}" itemprop="image">
+                <img src="${escapeHtml(avatar)}"
+                     data-webp="${escapeHtml(webpAlt)}"
+                     data-default="${escapeHtml(defaultAvatar)}"
+                     onerror="if(this.dataset.webp){var w=this.dataset.webp;this.dataset.webp='';this.src=w;}else if(this.dataset.default&&this.src!==this.dataset.default){var d=this.dataset.default;this.dataset.default='';this.src=d;}else{this.onerror=null;this.src='${INLINE_AVATAR_SVG}';}"
+                     alt="${escapeHtml(name)}" itemprop="image">
               </div>
               <div class="network-compact-info">
                 <h4 class="network-compact-name" itemprop="name">${escapeHtml(name)}</h4>
@@ -1775,7 +1842,6 @@
       if (totalCountEl) totalCountEl.textContent = cards.length;
       if (currentCountEl) currentCountEl.textContent = cards.length;
 
-      // Build unique sets
       const countries = new Set();
       const institutions = new Set();
       const fields = new Set();
@@ -1885,6 +1951,7 @@
       applyFilter();
     }
 
+    // Dynamically resolves `academy-core` version directly from GitHub (`BanaBirSebepVer/academy-core`)
     function checkEngineVersion() {
       const card = document.getElementById('versionStatusCard');
       if (!card || card.getAttribute('data-version-checked') === 'true') return;
@@ -1892,7 +1959,8 @@
 
       const localVer = card.getAttribute('data-local-version') || 'v0.1.1';
       const localDateStr = card.getAttribute('data-local-date') || '';
-      const upstreamUrl = card.getAttribute('data-upstream-url') || 'https://raw.githubusercontent.com/BanaBirSebepVer/Academy/main/_data/version.yml';
+      const coreRepo = card.getAttribute('data-core-repo') || 'BanaBirSebepVer/academy-core';
+      const repoUrl = card.getAttribute('data-core-repo-url') || ('https://github.com/' + coreRepo);
 
       const msgPillUptodate = card.getAttribute('data-msg-pill-uptodate') || 'Up to date';
       const msgPillUpdate   = card.getAttribute('data-msg-pill-update') || 'Update';
@@ -1904,18 +1972,8 @@
 
       const pill = document.getElementById('versionStatusPill');
       const statusText = document.getElementById('versionStatusText');
-
-      function parseYaml(str) {
-        const res = {};
-        const rbMatch = str.match(/VERSION\s*=\s*["']([^"']+)["']/);
-        if (rbMatch) res.tag = 'v' + rbMatch[1].trim();
-        const lines = str.split('\n');
-        for (let i = 0; i < lines.length; i++) {
-          const m = lines[i].match(/^\s*([a-zA-Z0-9_-]+)\s*:\s*["']?(.*?)["']?\s*$/);
-          if (m) res[m[1]] = m[2].trim();
-        }
-        return res;
-      }
+      const badgeEl = document.getElementById('versionBadgeVal');
+      const dateEl = document.getElementById('versionDateVal');
 
       function parseSemVer(v) {
         return (v || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
@@ -1950,23 +2008,64 @@
         if (statusText) statusText.innerHTML = textHtml;
       }
 
-      fetch(upstreamUrl, { cache: 'no-cache' })
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.text();
-        })
-        .then(yamlText => {
-          const upstream = parseYaml(yamlText);
-          const upstreamVer = upstream.tag || upstream.version || '';
-          const upstreamDateStr = upstream.build_date || '';
+      async function fetchGithubCoreVersion() {
+        const apiBase = 'https://api.github.com/repos/' + coreRepo;
+        const opts = { headers: { 'Accept': 'application/vnd.github+json' } };
 
-          if (!upstreamVer && !upstreamDateStr) return;
+        // 1. Latest GitHub Release
+        try {
+          const relRes = await fetch(apiBase + '/releases/latest', opts);
+          if (relRes.ok) {
+            const rel = await relRes.json();
+            if (rel && rel.tag_name) {
+              return { tag: rel.tag_name, date: rel.published_at || '' };
+            }
+          }
+        } catch (e) {}
 
-          const vDiff = compareSemVer(upstreamVer, localVer);
+        // 2. Latest Git Tag + Commit Timestamp
+        let latestTag = '';
+        try {
+          const tagRes = await fetch(apiBase + '/tags?per_page=1', opts);
+          if (tagRes.ok) {
+            const tags = await tagRes.json();
+            if (Array.isArray(tags) && tags.length > 0 && tags[0].name) {
+              latestTag = tags[0].name;
+            }
+          }
+        } catch (e) {}
+
+        try {
+          const comRes = await fetch(apiBase + '/commits/main', opts);
+          if (comRes.ok) {
+            const com = await comRes.json();
+            const cDate = (com && com.commit && com.commit.committer && com.commit.committer.date) || '';
+            const cSha = (com && com.sha) ? com.sha.slice(0, 7) : '';
+            return { tag: latestTag || cSha, date: cDate };
+          }
+        } catch (e) {}
+
+        return latestTag ? { tag: latestTag, date: '' } : null;
+      }
+
+      fetchGithubCoreVersion()
+        .then(upstream => {
+          if (!upstream || !upstream.tag) return;
+
+          const upstreamVer = upstream.tag;
+          const upstreamDateStr = upstream.date || '';
+
+          if (badgeEl && (!localVer || localVer === 'theme')) {
+            badgeEl.textContent = upstreamVer;
+          }
+          if (dateEl && (!localDateStr || localDateStr === '-') && upstreamDateStr) {
+            dateEl.textContent = upstreamDateStr.slice(0, 10);
+          }
+
+          const isSemverTag = /^\s*v?\d+(\.\d+)+/i.test(upstreamVer) && /^\s*v?\d+(\.\d+)+/i.test(localVer);
+          const vDiff = isSemverTag ? compareSemVer(upstreamVer, localVer) : 0;
           const localDate = parseDateMs(localDateStr);
           const upstreamDate = parseDateMs(upstreamDateStr);
-
-          const repoUrl = 'https://github.com/BanaBirSebepVer/academy-core';
 
           if (vDiff > 0) {
             const pUp = parseSemVer(upstreamVer);
@@ -1978,27 +2077,27 @@
               const text = msgNewRelease.replace('%s', upstreamVer);
               setStatus('warn', msgPillUpdate, `<svg class="icon" aria-hidden="true"><use href="#icon-arrow-circle-up"></use></svg> <a href="${repoUrl}/releases" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">${escapeHtml(text)}</a>`);
             }
-          } else if (vDiff === 0 && upstreamDate > (localDate + (3600 * 1000))) {
+          } else if (vDiff === 0 && localDate > 0 && upstreamDate > (localDate + (3600 * 1000))) {
             setStatus('warn', msgPillUpdate, `<svg class="icon" aria-hidden="true"><use href="#icon-arrow-circle-up"></use></svg> <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">${escapeHtml(msgPatch)}</a>`);
           } else {
+            if (badgeEl && isSemverTag && vDiff === 0) {
+              badgeEl.textContent = upstreamVer;
+            }
             setStatus('ok', msgPillUptodate, `<svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> <span>${escapeHtml(msgUptodate)}</span>`);
           }
         })
         .catch(err => {
-          console.warn('[Academy Version] Could not check upstream version.yml:', err);
+          console.warn('[Academy Version] Could not query GitHub repo version:', err);
         });
     }
 
-    // 1. Check version status against upstream version.yml
     checkEngineVersion();
 
-    // 2. Check local session cache first for instant render
     const cached = getCachedMembers();
     if (cached) {
       renderMembers(cached);
     }
 
-    // 2. Fetch fresh members from database API
     fetch(endpoint, {
       method: 'GET',
       headers: { 'Accept': 'application/json' }
@@ -2014,7 +2113,6 @@
       })
       .catch(err => {
         console.warn('[Academy Network] Failed to load from central database API:', err);
-        // If we already rendered from cache, keep it; otherwise show empty state
         if (!cached) {
           if (loadingEl) loadingEl.style.display = 'none';
           if (noResultsEl) noResultsEl.style.display = 'block';
@@ -2695,15 +2793,6 @@
   /**
    * Community Open Analytics & Directory Registration Module
    * (academy.banabirsebepver.com)
-   * -------------------------------------------------------------
-   * 1. Automatically submits complete profile & network metadata on first visit
-   *    and upon every site rebuild / settings update.
-   * 2. Uses build-aware signature caching to guarantee data is refreshed when
-   *    settings or builds change, while keeping routine pageviews lightweight.
-   * 3. Self-heals: if the central database ever misses profile data for this site,
-   *    it detects the server signal and immediately submits full registration.
-   * 4. Resolves fully-qualified avatar and canonical URLs across all hosting providers.
-   * 5. Automatically ignores local development/testing environments.
    */
 
   function computeSignature(str) {
@@ -2712,37 +2801,95 @@
       hash = ((hash << 5) - hash) + str.charCodeAt(i);
       hash |= 0;
     }
-    return 'build_sig_' + Math.abs(hash);
+    return 'build_sig_v2_' + Math.abs(hash);
   }
 
-  function resolveFullUrl(urlStr, baseUrl) {
-    if (!urlStr) return '';
-    if (urlStr.startsWith('http://') || urlStr.startsWith('https://')) {
-      // If referencing template demo on an adopter domain, correct it
-      if (urlStr.toLowerCase().includes('banabirsebepver.github.io') && !window.location.hostname.toLowerCase().includes('banabirsebepver')) {
-        try {
-          const u = new URL(urlStr);
-          return window.location.origin + u.pathname;
-        } catch (e) {}
-      }
-      return urlStr;
+  function normalizeSiteUrlJs(rawUrl, hostHint) {
+    let url = (rawUrl || '').trim();
+    const host = (hostHint || window.location.hostname || '').toLowerCase();
+    if (!url) return host ? ('https://' + host) : '';
+
+    url = url.replace(/^(https?):\/+([^/])/i, '$1://$2');
+    if (!/^https?:\/\//i.test(url)) {
+      url = 'https://' + url.replace(/^\/+/, '');
     }
+
     try {
-      return new URL(urlStr, baseUrl || window.location.href).href;
+      const u = new URL(url);
+      const segments = u.pathname.split('/').filter(Boolean);
+      while (segments.length > 0 && segments[0].toLowerCase() === u.hostname.toLowerCase()) {
+        segments.shift();
+      }
+      const deduped = [];
+      for (let i = 0; i < segments.length; i++) {
+        if (deduped.length === 0 || deduped[deduped.length - 1].toLowerCase() !== segments[i].toLowerCase()) {
+          deduped.push(segments[i]);
+        }
+      }
+      return u.origin + (deduped.length ? '/' + deduped.join('/') : '');
     } catch (e) {
-      return urlStr;
+      return url.replace(/\/+$/, '');
     }
+  }
+
+  function normalizeAvatarUrlJs(rawAvatar, cleanSiteUrl) {
+    let avatar = (rawAvatar || '').trim();
+    const siteUrl = normalizeSiteUrlJs(cleanSiteUrl);
+    if (!avatar) return siteUrl ? (siteUrl + '/assets/images/default-avatar.svg') : '';
+    if (avatar.startsWith('data:image/')) return avatar;
+
+    avatar = avatar.replace(/^(https?):\/+([^/])/i, '$1://$2');
+
+    if (/^https?:\/\//i.test(avatar)) {
+      try {
+        const u = new URL(avatar);
+        // Rewrite template demo origin if running on a forked adopter domain
+        const curHost = window.location.hostname.toLowerCase();
+        if (u.hostname.toLowerCase().includes('banabirsebepver.github.io') && !curHost.includes('banabirsebepver')) {
+          const assetIdx = u.pathname.indexOf('/assets/');
+          if (assetIdx !== -1 && siteUrl) {
+            return siteUrl + u.pathname.slice(assetIdx);
+          }
+        }
+        const segments = u.pathname.split('/').filter(Boolean);
+        while (segments.length > 0 && segments[0].toLowerCase() === u.hostname.toLowerCase()) {
+          segments.shift();
+        }
+        const deduped = [];
+        for (let i = 0; i < segments.length; i++) {
+          if (
+            deduped.length > 0 &&
+            deduped[deduped.length - 1].toLowerCase() === segments[i].toLowerCase() &&
+            segments[i].toLowerCase() !== 'images'
+          ) {
+            continue;
+          }
+          deduped.push(segments[i]);
+        }
+        return u.origin + '/' + deduped.join('/') + u.search;
+      } catch (e) {
+        return avatar;
+      }
+    }
+
+    const rel = '/' + avatar.replace(/^\/+/, '').replace(/\/+/g, '/');
+    if (siteUrl) {
+      try {
+        const su = new URL(siteUrl);
+        if (su.pathname && su.pathname !== '/' && rel.startsWith(su.pathname + '/')) {
+          return su.origin + rel;
+        }
+      } catch (e) {}
+      return siteUrl.replace(/\/+$/, '') + rel;
+    }
+    return rel;
   }
 
   function initAnalytics() {
     const meta = document.querySelector('meta[name="academy-analytics"]');
-    if (!meta) {
-      return;
-    }
+    if (!meta) return;
 
     const hostname = window.location.hostname;
-
-    // Automatically ignore local testing environments
     if (
       hostname === 'localhost' ||
       hostname === '127.0.0.1' ||
@@ -2757,46 +2904,49 @@
     const registerPath = meta.getAttribute('data-register') || '/api/register.php';
     const metaBaseurl = (meta.getAttribute('data-baseurl') || '').trim();
     const metaSiteUrl = (meta.getAttribute('data-site-url') || '').trim();
+    const metaDefaultAvatar = (meta.getAttribute('data-default-avatar') || '').trim();
     const metaBuildId = (meta.getAttribute('data-build-id') || '').trim();
     const metaBuildDate = (meta.getAttribute('data-build-date') || '').trim();
 
-    // Compute unique per-site storage key so different repos never block each other
     let detectedSubpath = '';
     if (metaBaseurl) {
       detectedSubpath = metaBaseurl.replace(/^\/+|\/+$/g, '');
+      if (detectedSubpath.toLowerCase() === hostname.toLowerCase()) {
+        detectedSubpath = '';
+      }
     } else if (hostname.endsWith('.github.io')) {
       const parts = window.location.pathname.split('/').filter(Boolean);
-      if (parts.length > 0 && !['tr', 'en', 'yazilar', 'lessons', 'posts'].includes(parts[0]) && !parts[0].includes('.')) {
+      const reserved = ['tr', 'en', 'de', 'fr', 'es', 'yazilar', 'dersler', 'yayinlar', 'projeler', 'iletisim', 'istatistik', 'ag', 'akademik', 'lessons', 'posts', 'publications', 'projects', 'contact', 'stats', 'network', 'academic'];
+      if (parts.length > 0 && !reserved.includes(parts[0].toLowerCase()) && !parts[0].includes('.')) {
         detectedSubpath = parts[0];
       }
     }
 
-    // Canonical site URL: auto-correct if _config.yml still points to template repository
-    let canonicalSiteUrl = metaSiteUrl;
+    let canonicalSiteUrl = normalizeSiteUrlJs(metaSiteUrl, hostname);
     if (!canonicalSiteUrl || !canonicalSiteUrl.toLowerCase().includes(hostname.toLowerCase())) {
-      canonicalSiteUrl = window.location.origin + (detectedSubpath ? '/' + detectedSubpath : '');
+      canonicalSiteUrl = normalizeSiteUrlJs(
+        window.location.origin + (detectedSubpath ? '/' + detectedSubpath : ''),
+        hostname
+      );
     }
 
     const siteKey = hostname + (detectedSubpath ? '_' + detectedSubpath : '');
     const storageKey = 'academy_build_' + siteKey;
 
-    // Check registration script and signature
     const regScript = document.getElementById('academy-registration-data');
     const rawContent = regScript ? regScript.textContent.trim() : '';
-    const currentSig = rawContent ? computeSignature(rawContent) : ('fallback_' + siteKey + '_' + (metaBuildId || 'v1'));
+    const currentSig = rawContent ? computeSignature(rawContent + '|' + canonicalSiteUrl) : ('fallback_' + siteKey + '_' + (metaBuildId || 'v1'));
     const isUpToDate = Boolean(localStorage.getItem(storageKey) === currentSig);
 
-    // Construct standard pageview payload
     const payload = {
       hostname: hostname,
       site_url: canonicalSiteUrl,
-      path: window.location.pathname + window.location.search,
+      path: (window.location.pathname + window.location.search).replace(/\/{2,}/g, '/'),
       referrer: document.referrer || '',
       title: document.title || '',
       timestamp: new Date().toISOString()
     };
 
-    // If not yet registered or if site has been rebuilt / settings changed, attach full profile
     let profile = null;
     let indexData = null;
     let buildId = metaBuildId;
@@ -2819,15 +2969,11 @@
         author: document.querySelector('meta[name="author"]')?.getAttribute('content') || document.title,
         title: document.title,
         site_url: canonicalSiteUrl,
-        avatar: resolveFullUrl('/assets/images/default-avatar.svg', canonicalSiteUrl)
+        avatar: normalizeAvatarUrlJs(metaDefaultAvatar || '/assets/images/default-avatar.svg', canonicalSiteUrl)
       };
     } else {
-      // If site_url in profile points to template on an adopter site, update it
-      if (!profile.site_url || !profile.site_url.toLowerCase().includes(hostname.toLowerCase())) {
-        profile.site_url = canonicalSiteUrl;
-      }
-      // Ensure avatar is a fully-qualified URL
-      profile.avatar = resolveFullUrl(profile.avatar || '/assets/images/default-avatar.svg', canonicalSiteUrl);
+      profile.site_url = canonicalSiteUrl;
+      profile.avatar = normalizeAvatarUrlJs(profile.avatar || metaDefaultAvatar || '/assets/images/default-avatar.svg', canonicalSiteUrl);
     }
 
     function sendFullRegistration() {
@@ -2851,7 +2997,6 @@
         }).then(function(res) {
           if (res.ok) {
             localStorage.setItem(storageKey, currentSig);
-            console.info('[Academy Analytics] Site metadata synced via directory registrar.');
           }
         }).catch(function(err) {
           console.warn('[Academy Analytics] Register request failed:', err);
@@ -2865,10 +3010,8 @@
       payload.build_id = buildId;
       payload.build_time = buildTime;
       payload.needs_registration = true;
-      console.info('[Academy Analytics] Submitting updated site metadata for:', (profile.author || hostname), '(' + canonicalSiteUrl + ')');
     }
 
-    // 1. Send to event tracker (which also auto-registers/updates profile if attached)
     const trackerUrl = endpoint + trackerPath;
     if (window.fetch) {
       fetch(trackerUrl, {
@@ -2883,12 +3026,10 @@
         return {};
       }).then(function(data) {
         if (data && data.needs_profile) {
-          console.info('[Academy Analytics] Central directory requested profile sync, self-healing...');
           localStorage.removeItem(storageKey);
           sendFullRegistration();
         } else if (payload.needs_registration) {
           localStorage.setItem(storageKey, currentSig);
-          console.info('[Academy Analytics] Site metadata synced via event collector.');
         }
       }).catch(function(err) {
         console.warn('[Academy Analytics] Event tracking failed:', err);
@@ -2902,7 +3043,6 @@
       } catch (e) {}
     }
 
-    // 2. Also send dedicated registration/sync ping if rebuilt or settings changed
     if (!isUpToDate) {
       sendFullRegistration();
     }

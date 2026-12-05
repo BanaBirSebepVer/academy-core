@@ -1,0 +1,107 @@
+{%- comment -%}
+  Dynamic 4-Color Theme Palette Resolver (_includes/theme-colors.html)
+  Reads `site.colors.primary`, `site.colors.secondary`, `site.colors.tertiary`,
+  and `site.colors.quaternary` from `_config.yml`, falling back to built-in
+  defaults whenever any color is omitted or empty.
+{%- endcomment -%}
+
+{%- assign raw_c1 = site.colors.primary | default: "" | strip -%}
+{%- assign raw_c2 = site.colors.secondary | default: "" | strip -%}
+{%- assign raw_c3 = site.colors.tertiary | default: "" | strip -%}
+{%- assign raw_c4 = site.colors.quaternary | default: "" | strip -%}
+
+{%- assign c_primary = raw_c1 -%}
+{%- if c_primary == "" -%}{%- assign c_primary = "#03cc85" -%}{%- endif -%}
+{%- assign c_secondary = raw_c2 -%}
+{%- if c_secondary == "" -%}{%- assign c_secondary = "#03bb7a" -%}{%- endif -%}
+{%- assign c_tertiary = raw_c3 -%}
+{%- if c_tertiary == "" -%}{%- assign c_tertiary = "#2b2b36" -%}{%- endif -%}
+{%- assign c_quaternary = raw_c4 -%}
+{%- if c_quaternary == "" -%}{%- assign c_quaternary = "#3182ce" -%}{%- endif -%}
+
+{%- assign hex_chars = "0123456789abcdef" -%}
+
+{%- assign h1 = c_primary | remove: "#" | downcase -%}
+{%- if h1.size == 3 -%}
+  {%- assign c0 = h1 | slice: 0, 1 -%}{%- assign c1 = h1 | slice: 1, 1 -%}{%- assign c2 = h1 | slice: 2, 1 -%}
+  {%- assign h1 = c0 | append: c0 | append: c1 | append: c1 | append: c2 | append: c2 -%}
+{%- endif -%}
+{%- if h1.size == 6 -%}
+  {%- assign d0 = h1 | slice: 0, 1 -%}{%- assign d1 = h1 | slice: 1, 1 -%}
+  {%- assign d2 = h1 | slice: 2, 1 -%}{%- assign d3 = h1 | slice: 3, 1 -%}
+  {%- assign d4 = h1 | slice: 4, 1 -%}{%- assign d5 = h1 | slice: 5, 1 -%}
+  {%- assign r_hi = hex_chars | split: d0 | first | size -%}{%- assign r_lo = hex_chars | split: d1 | first | size -%}
+  {%- assign g_hi = hex_chars | split: d2 | first | size -%}{%- assign g_lo = hex_chars | split: d3 | first | size -%}
+  {%- assign b_hi = hex_chars | split: d4 | first | size -%}{%- assign b_lo = hex_chars | split: d5 | first | size -%}
+  {%- if r_hi < 16 and r_lo < 16 and g_hi < 16 and g_lo < 16 and b_hi < 16 and b_lo < 16 -%}
+    {%- assign p_r = r_hi | times: 16 | plus: r_lo -%}
+    {%- assign p_g = g_hi | times: 16 | plus: g_lo -%}
+    {%- assign p_b = b_hi | times: 16 | plus: b_lo -%}
+    {%- assign primary_rgb = p_r | append: ", " | append: p_g | append: ", " | append: p_b -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign primary_rgb = primary_rgb | default: "3, 204, 133" -%}
+
+{%- assign h2 = c_secondary | remove: "#" | downcase -%}
+{%- if h2.size == 3 -%}
+  {%- assign c0 = h2 | slice: 0, 1 -%}{%- assign c1 = h2 | slice: 1, 1 -%}{%- assign c2 = h2 | slice: 2, 1 -%}
+  {%- assign h2 = c0 | append: c0 | append: c1 | append: c1 | append: c2 | append: c2 -%}
+{%- endif -%}
+{%- if h2.size == 6 -%}
+  {%- assign d0 = h2 | slice: 0, 1 -%}{%- assign d1 = h2 | slice: 1, 1 -%}
+  {%- assign d2 = h2 | slice: 2, 1 -%}{%- assign d3 = h2 | slice: 3, 1 -%}
+  {%- assign d4 = h2 | slice: 4, 1 -%}{%- assign d5 = h2 | slice: 5, 1 -%}
+  {%- assign r_hi = hex_chars | split: d0 | first | size -%}{%- assign r_lo = hex_chars | split: d1 | first | size -%}
+  {%- assign g_hi = hex_chars | split: d2 | first | size -%}{%- assign g_lo = hex_chars | split: d3 | first | size -%}
+  {%- assign b_hi = hex_chars | split: d4 | first | size -%}{%- assign b_lo = hex_chars | split: d5 | first | size -%}
+  {%- if r_hi < 16 and r_lo < 16 and g_hi < 16 and g_lo < 16 and b_hi < 16 and b_lo < 16 -%}
+    {%- assign s_r = r_hi | times: 16 | plus: r_lo -%}
+    {%- assign s_g = g_hi | times: 16 | plus: g_lo -%}
+    {%- assign s_b = b_hi | times: 16 | plus: b_lo -%}
+    {%- assign secondary_rgb = s_r | append: ", " | append: s_g | append: ", " | append: s_b -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign secondary_rgb = secondary_rgb | default: "3, 187, 122" -%}
+
+<style id="academy-theme-colors">
+  :root {
+    --primary: {{ c_primary }};
+    --primary-rgb: {{ primary_rgb }};
+    --primary-hover: color-mix(in srgb, var(--primary) 82%, black);
+    --primary-active: color-mix(in srgb, var(--primary) 72%, black);
+    --primary-light: color-mix(in srgb, var(--primary) 10%, white);
+    --primary-border: color-mix(in srgb, var(--primary) 28%, white);
+    --primary-shadow: rgba(var(--primary-rgb), 0.25);
+
+    --secondary: {{ c_secondary }};
+    --secondary-rgb: {{ secondary_rgb }};
+    --secondary-hover: color-mix(in srgb, var(--secondary) 84%, black);
+
+    --tertiary: {{ c_tertiary }};
+    --tertiary-hover: color-mix(in srgb, var(--tertiary) 86%, white);
+    --dark: var(--tertiary);
+    --dark-hero: color-mix(in srgb, var(--tertiary) 75%, black);
+    --dark-surface: color-mix(in srgb, var(--tertiary) 90%, black);
+    --dark-border: color-mix(in srgb, var(--tertiary) 85%, white);
+    --dark-footer: color-mix(in srgb, var(--tertiary) 72%, black);
+    --dark-footer-border: color-mix(in srgb, var(--tertiary) 62%, black);
+    --dark-nav-item: var(--tertiary);
+    --dark-nav-hover: color-mix(in srgb, var(--tertiary) 88%, white);
+    --dark-nav-border-top: color-mix(in srgb, var(--tertiary) 88%, white);
+    --dark-nav-border-bottom: color-mix(in srgb, var(--tertiary) 94%, black);
+    --dark-submenu: var(--tertiary);
+
+    --quaternary: {{ c_quaternary }};
+    --quaternary-hover: color-mix(in srgb, var(--quaternary) 84%, black);
+    --quaternary-light: color-mix(in srgb, var(--quaternary) 10%, white);
+    --quaternary-border: color-mix(in srgb, var(--quaternary) 28%, white);
+    --info: var(--quaternary);
+    --info-hover: var(--quaternary-hover);
+    --info-bg: var(--quaternary-light);
+    --info-text: var(--quaternary-hover);
+    --info-border: var(--quaternary-border);
+    --accent-blue: var(--quaternary);
+    --accent-blue-bg: var(--quaternary-light);
+    --accent-blue-border: var(--quaternary-border);
+  }
+</style>

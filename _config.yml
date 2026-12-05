@@ -1,24 +1,35 @@
 # ==============================================================================
 # ACADEMY THEME DEFAULT CONFIGURATION (_config.yml)
 # ==============================================================================
-# Inherited automatically by downstream Jekyll 4.3+ repositories using
-# `theme: academy-theme`. Downstream sites only need a minimal `_config.yml`
-# defining `url`, `baseurl`, `theme: academy-theme`, `plugins: [academy-theme]`,
-# and optional language overrides; personal profile data lives in `_data/person.yml`.
+# Client Starter Repo : https://github.com/BanaBirSebepVer/Academy
+# Core Theme Gem Repo : https://github.com/BanaBirSebepVer/academy-core
 # ==============================================================================
 
-# 1. Default Engine & Multilingual Settings
+# 1. Default Engine, Repository & Multilingual Settings
 encoding: utf-8
 github_repo: "https://github.com/BanaBirSebepVer/Academy"
+client_repo: "https://github.com/BanaBirSebepVer/Academy"
+core_repo: "https://github.com/BanaBirSebepVer/academy-core"
 google_analytics: ""
 default_lang: "tr"
 languages: ["tr", "en"]
 
-# 2. AI & Machine Readability (GEO)
-# Built-in endpoints served automatically at /robots.txt, /llms.txt, /llms-full.txt, /ai.json
+# 2. Default 4-Color Theme Palette (Override any or all in client `_config.yml`)
+colors:
+  primary: "#03cc85"
+  secondary: "#03bb7a"
+  tertiary: "#2b2b36"
+  quaternary: "#3182ce"
+
+# 3. Automated WebP Image Optimization (Falls back to JPG/PNG when unavailable)
+webp:
+  enabled: true
+  quality: 82
+
+# 4. AI & Machine Readability (GEO)
 ai_citation_required: true
 
-# 3. Community Open Analytics
+# 5. Community Open Analytics
 analytics:
   enabled: true
   endpoint: "https://academy.banabirsebepver.com"
@@ -26,7 +37,7 @@ analytics:
   register_path: "/api/register.php"
   dashboard_url: "https://academy.banabirsebepver.com"
 
-# 4. Build, Markdown & Stylesheet Engine
+# 6. Build, Markdown & Stylesheet Engine
 sass:
   sass_dir: _sass
   style: compressed
@@ -42,7 +53,11 @@ kramdown:
 
 permalink: /yazilar/:year/:month/:day/:title/
 
-# 5. Collections Registration
+include:
+  - .htaccess
+  - .nojekyll
+
+# 7. Collections Registration
 collections:
   posts:
     output: true
@@ -69,9 +84,8 @@ collections:
   person:
     output: false
 
-# 6. Scoped Front-Matter Defaults (Additional languages in `languages:` are synthesized automatically)
+# 8. Scoped Front-Matter Defaults (Additional languages in `languages:` are synthesized automatically)
 defaults:
-  # --- Lessons ---
   - scope:
       path: "_lessons/tr"
       type: "lessons"
@@ -87,7 +101,6 @@ defaults:
       lang: "en"
       permalink: "/en/lessons/:name/"
 
-  # --- Posts ---
   - scope:
       path: "_posts/tr"
       type: "posts"
@@ -103,7 +116,6 @@ defaults:
       lang: "en"
       permalink: "/en/posts/:year/:month/:day/:title/"
 
-  # --- Publications ---
   - scope:
       path: "_publications/tr"
       type: "publications"
@@ -119,7 +131,6 @@ defaults:
       lang: "en"
       permalink: "/en/publications/:name/"
 
-  # --- Project Items ---
   - scope:
       path: "_project/tr"
       type: "project"
@@ -135,7 +146,6 @@ defaults:
       lang: "en"
       permalink: "/en/projects/:name/"
 
-  # --- Persons ---
   - scope:
       path: "_person/tr"
       type: "person"
@@ -147,7 +157,6 @@ defaults:
     values:
       lang: "en"
 
-  # --- Pages ---
   - scope:
       path: "pages/tr"
     values:
@@ -159,7 +168,7 @@ defaults:
       layout: "page"
       lang: "en"
 
-# 7. Core Plugins
+# 9. Core Plugins
 plugins:
   - academy-theme
   - jekyll-feed
@@ -167,13 +176,14 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 
-# 8. Ignored Files & Directories
+# 10. Ignored Files & Directories
 exclude:
   - Gemfile
   - Gemfile.lock
   - "*.gemspec"
   - "*.gem"
   - _config-local.yml
+  - _config-ci.yml
   - _config-EXAMPLE.yml
   - README.md
   - AI.md
