@@ -12,14 +12,14 @@ Gem::Specification.new do |spec|
   spec.description   = "A modular Jekyll 4.3+ gem-based theme for academicians and researchers featuring " \
                        "centralized multilingual profiles, interactive course syllabi, scholarly citation " \
                        "generators, ORCID publication scraping, and full Schema.org / LLM readability."
-  spec.homepage      = "https://github.com/BanaBirSebepVer/Academy"
+  spec.homepage      = "https://github.com/BanaBirSebepVer/academy-core"
   spec.license       = "MIT"
 
   spec.required_ruby_version = ">= 3.0.0"
 
   spec.metadata = {
-    "source_code_uri"   => "https://github.com/BanaBirSebepVer/Academy/tree/main",
-    "bug_tracker_uri"   => "https://github.com/BanaBirSebepVer/Academy/issues",
+    "source_code_uri"   => "https://github.com/BanaBirSebepVer/academy-core/tree/main",
+    "bug_tracker_uri"   => "https://github.com/BanaBirSebepVer/academy-core/issues",
     "plugin_type"       => "theme",
   }
 

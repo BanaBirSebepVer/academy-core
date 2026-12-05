@@ -14,7 +14,7 @@ A modular, multilingual, SEO & GEO-optimized **Jekyll 4.3+ Gem-Based Theme** for
 
 ---
 
-## Quick Start (Downstream Site / `Academy-Starter`)
+## Quick Start (Downstream Site / `BanaBirSebepVer/Academy`)
 
 ### 1. `Gemfile`
 
@@ -26,7 +26,7 @@ source "https://rubygems.org"
 gem "jekyll", "~> 4.3"
 
 group :jekyll_plugins do
-  gem "academy-theme", git: "https://github.com/BanaBirSebepVer/Academy.git"
+  gem "academy-theme", git: "https://github.com/BanaBirSebepVer/academy-core.git", branch: "main"
 end
 ```
 

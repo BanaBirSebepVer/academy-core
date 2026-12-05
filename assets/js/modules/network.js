@@ -287,6 +287,8 @@ export default function initNetwork() {
 
     function parseYaml(str) {
       const res = {};
+      const rbMatch = str.match(/VERSION\s*=\s*["']([^"']+)["']/);
+      if (rbMatch) res.tag = 'v' + rbMatch[1].trim();
       const lines = str.split('\n');
       for (let i = 0; i < lines.length; i++) {
         const m = lines[i].match(/^\s*([a-zA-Z0-9_-]+)\s*:\s*["']?(.*?)["']?\s*$/);
@@ -344,7 +346,7 @@ export default function initNetwork() {
         const localDate = parseDateMs(localDateStr);
         const upstreamDate = parseDateMs(upstreamDateStr);
 
-        const repoUrl = 'https://github.com/BanaBirSebepVer/Academy';
+        const repoUrl = 'https://github.com/BanaBirSebepVer/academy-core';
 
         if (vDiff > 0) {
           const pUp = parseSemVer(upstreamVer);

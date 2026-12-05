@@ -2,8 +2,8 @@
 # ==============================================================================
 # Academy Theme - Local Development Helper
 # Usage:
-#   ./serve.sh           -> Rebuild JS bundle & serve ../academy-starter at http://localhost:4000
-#   ./serve.sh --build   -> Rebuild JS bundle & build ../academy-starter (or theme) locally
+#   ./serve.sh           -> Rebuild JS bundle & serve ../Academy at http://localhost:4000
+#   ./serve.sh --build   -> Rebuild JS bundle & build ../Academy (or theme) locally
 # ==============================================================================
 set -e
 
@@ -12,7 +12,7 @@ if [ -d "$HOME/.rbenv/shims" ]; then
 fi
 
 THEME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-STARTER_DIR="$(cd "$THEME_DIR/.." && pwd)/academy-starter"
+STARTER_DIR="$(cd "$THEME_DIR/.." && pwd)/Academy"
 
 if [ -d "$STARTER_DIR" ] && [ -f "$STARTER_DIR/serve.sh" ]; then
   echo "[INFO] Delegating local preview/build to sibling starter site: $STARTER_DIR"
