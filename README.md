@@ -1,26 +1,28 @@
-# Academy Theme (`academy-theme`)
+# Academy Core (`academy-theme`)
 
-A modular, multilingual, SEO & GEO-optimized **Jekyll 4.3+ Gem-Based Theme** for academicians, researchers, and university laboratories.
+**Academy Core** is a Jekyll 4.3+ gem-based theme (`academy-theme`) for academic websites, course syllabi, and research portfolios.
 
----
-
-## Features
-
-- **Zero-Config Theme Inheritance (Jekyll 4.3+):** Automatically inherits collections (`lessons`, `publications`, `project`, `educations`, `awards`, `academic_positions`, `conferences`, `experiences`, `memberships`, `certificates`, `person`), permalink structures, front-matter defaults, and dynamic multi-language scopes.
-- **Single Source of Truth (`_data/person.yml`):** Centralizes academician identity, prefix, titles, affiliations, social/ORCID profiles, avatar, favicon, and localized biographies across any number of configured languages.
-- **Deep-Merged Localization (`tr` & `en` built-in):** Bundled Turkish and English UI/CV dictionaries (`lib/academy_theme/locales/`) with recursive deep-merge support for partial `_data/locales/<lang>.yml` overrides or brand-new languages.
-- **Built-in SEO, Schema.org & GEO Endpoints:** Automatically serves `/robots.txt`, `/llms.txt`, `/llms-full.txt`, and `/ai.json` alongside JSON-LD structured data and Google Scholar `citation_*` tags.
-- **Bundled CLI Utilities:** Run `bundle exec academy-sync` (modular ORCID/Crossref scraper), `bundle exec academy-verify` (front-matter & network linter), and `bundle exec academy-bundle-js` without copying script files.
+It separates the **theme engine** (this repository) from **personal academic content** (stored in [`BanaBirSebepVer/Academy`](https://github.com/BanaBirSebepVer/Academy)).
 
 ---
 
-## Quick Start (Downstream Site / `BanaBirSebepVer/Academy`)
+## What It Includes
+
+- **Automatic Setup:** Downstream sites inherit all collections, page routes, and front-matter defaults from the gem.
+- **One Profile File (`_data/person.yml`):** Name, title, institution, photo, favicon, social links, and multilingual bios live in one place.
+- **Built-in Languages (`tr` & `en`):** Turkish and English labels load automatically. Users can override single phrases in `_data/locales/<lang>.yml` or add new languages.
+- **Custom 4-Color Palette:** Sites can set `primary`, `secondary`, `tertiary`, and `quaternary` colors in `_config.yml`.
+- **Automatic WebP Images:** Converts `.jpg` and `.png` images to `.webp` during build, with automatic `.jpg`/`.png` fallback.
+- **SEO & AI Readability:** Generates JSON-LD structured data, Google Scholar tags, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, and `/ai.json`.
+- **Bundled CLI Tools:** Includes `academy-sync`, `academy-verify`, and `academy-bundle-js`.
+
+---
+
+## Quick Start for a Site Repository
 
 ### 1. `Gemfile`
 
 ```ruby
-# frozen_string_literal: true
-
 source "https://rubygems.org"
 
 gem "jekyll", "~> 4.3"
@@ -30,7 +32,7 @@ group :jekyll_plugins do
 end
 ```
 
-### 2. Minimal `_config.yml`
+### 2. `_config.yml`
 
 ```yaml
 url: "https://yourdomain.edu"
@@ -39,9 +41,16 @@ theme: academy-theme
 
 default_lang: "tr"
 languages: ["tr", "en"]
+
+# Optional 4-color palette
+colors:
+  primary: "#03cc85"
+  secondary: "#03bb7a"
+  tertiary: "#2b2b36"
+  quaternary: "#3182ce"
 ```
 
-### 3. Central Academician Profile (`_data/person.yml`)
+### 3. `_data/person.yml`
 
 ```yaml
 name: "Jane Doe"
@@ -52,7 +61,7 @@ avatar: "/assets/images/default-avatar.svg"
 favicon: "/assets/images/favicon.ico"
 
 socials:
-  orcid: "0000-0002-1825-0097" # Set "" to remove scraped ORCID publications
+  orcid: "0000-0002-1825-0097" # Leave "" to remove synced ORCID publications
   google_scholar: "https://scholar.google.com/citations?user=YOUR_ID"
   github: "https://github.com/janedoe"
 
@@ -65,7 +74,7 @@ profiles:
     department: "Yeni Medya Bölümü"
     fields: "Dijital İletişim"
     keywords: ["Veri Bilimi", "Ağ Analizi"]
-    bio: "Türkçe akademik özgeçmiş metni."
+    bio: "Kısa Türkçe akademik özgeçmiş."
   en:
     prefix: "Assoc. Prof. Dr."
     title: "Associate Professor"
@@ -74,37 +83,31 @@ profiles:
     department: "Department of New Media"
     fields: "Digital Communication"
     keywords: ["Data Science", "Network Analysis"]
-    bio: "English academic biography."
+    bio: "Short English academic biography."
 ```
 
 ---
 
-## Customization & Overrides
+## How to Customize
 
-Standard Jekyll gem-theme resolution applies across every layer:
-
-- **Locale Partial Overrides:** Create `_data/locales/tr.yml` or `_data/locales/en.yml` containing *only* the keys you want to change (e.g., `ui: { home: "Ana Sayfa" }`); `academy-theme` deep-merges your keys onto its built-in dictionaries. Add `_data/locales/de.yml` and `"de"` in `languages:` to introduce a new language.
-- **Layouts & Includes:** Place matching files in `_layouts/` or `_includes/` to override the theme's templates.
-- **Sass Partials & Colors:** Place matching partials in `_sass/` (e.g., `_sass/_color.scss`) to customize design tokens or component styles.
-- **Static Assets & GEO Endpoints:** Place matching files in `assets/` (or `robots.txt`, `llms.txt`, `llms-full.txt`, `ai.json` at root) to override built-in assets or endpoints.
+- **Change text labels:** Add only the keys you want to change in `_data/locales/tr.yml` or `_data/locales/en.yml`.
+- **Override templates:** Add matching files in `_layouts/` or `_includes/`.
+- **Override styles:** Add matching partials in `_sass/`.
+- **Override assets or endpoints:** Add files in `assets/` or place `robots.txt`, `llms.txt`, `llms-full.txt`, or `ai.json` at the site root.
 
 ---
 
-## CLI Tools
+## Documentation
 
-```bash
-# Synchronize ORCID publications across all configured languages (or clean up if orcid: "")
-bundle exec academy-sync
-
-# Validate Markdown front-matter & course module integrity
-bundle exec academy-verify --skip-network
-
-# Rebuild assets/js/bundle.js (with optional local module overrides in assets/js/modules/)
-bundle exec academy-bundle-js
-```
+- [TUTORIAL.md](TUTORIAL.md) — Step-by-step guide for academicians (no coding required)
+- [ARCHITECTURE.md](ARCHITECTURE.md) — How the gem, hooks, and folders work together
+- [CONTRIBUTING.md](CONTRIBUTING.md) — How to contribute code, fixes, or translations
+- [SUPPORT.md](SUPPORT.md) — Common fixes and where to ask for help
+- [SECURITY.md](SECURITY.md) — How to report security issues privately
+- [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md) — Community behavior standards
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE).
+MIT License — see [LICENSE](LICENSE).

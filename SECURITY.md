@@ -1,55 +1,43 @@
 # Security Policy
 
-The **Academy** theme engine powers academic websites, course syllabi, and departmental portals. We prioritize the security and integrity of our codebase, GitHub Actions workflows, and automated network verification pipelines.
+We take the security of **Academy** (`BanaBirSebepVer/Academy`) and **academy-core** (`BanaBirSebepVer/academy-core`) seriously.
 
 ---
 
 ## 1. Supported Versions
 
-We provide security updates and bug fixes for the current active release line:
-
-| Version | Supported          |
-| :------ | :----------------- |
-| `1.x`   | :white_check_mark: |
-| `< 1.0` | :x:                |
-
-We encourage all users and institutions to keep their forks and deployments aligned with the latest upstream release on the `main` branch.
+Security fixes are released on the `main` branch of `academy-core` for the current `0.x` / `1.x` gem line. Keep your site up to date by rebuilding or updating your bundle.
 
 ---
 
-## 2. Reporting a Vulnerability
+## 2. Reporting a Security Issue
 
-**Please do not report security vulnerabilities through public GitHub issues, pull requests, or public discussions.**
+**Please do not post security bugs in public GitHub issues or pull requests.**
 
-If you discover a potential vulnerability (e.g., Cross-Site Scripting (XSS) in Liquid templates, workflow script injection in GitHub Actions, or insecure asset exposure):
+Report vulnerabilities privately using one of these options:
 
-1. **GitHub Private Security Advisory (Preferred):**
-   * Go to the [Security Advisories](https://github.com/BanaBirSebepVer/Academy/security/advisories) tab of this repository.
-   * Click **"Report a vulnerability"** to submit a private draft report directly to the repository maintainers.
+1. **GitHub Security Advisories (Preferred):**
+   - Open the [Security Advisories](https://github.com/BanaBirSebepVer/academy-core/security/advisories) page.
+   - Click **"Report a vulnerability"** and submit the details privately.
+2. **Email:**
+   - Send details to **security@banabirsebepver.org**.
 
-2. **Direct Contact:**
-   * Alternatively, send an email detailing the vulnerability to **security@banabirsebepver.org** (or your designated institutional address).
-
-### What to Include in Your Report
-To help us triage and resolve the issue quickly, please provide:
-* A description of the vulnerability and its potential impact.
-* Steps to reproduce the issue, including proof-of-concept (PoC) code or sample inputs.
-* The Jekyll and Ruby versions used, as well as browser or OS details if client-side rendering is affected.
-* Any potential mitigations or patches you have identified.
+### What to Include
+- A short description of the problem and its impact.
+- Steps or sample input needed to reproduce it.
+- Ruby, Jekyll, and browser details (if relevant).
 
 ---
 
-## 3. Our Response Process
+## 3. What to Expect
 
-* **Acknowledgment:** We will acknowledge receipt of your vulnerability report within **48 hours**.
-* **Assessment & Fix:** We will evaluate the report, verify the impact, and develop a fix in a private branch or advisory workspace.
-* **Coordinated Disclosure:** Once the fix is ready, we will publish a release containing the patch alongside a public advisory crediting your discovery (unless you prefer to remain anonymous).
+- We aim to acknowledge reports within **48 hours**.
+- We will verify the issue, prepare a fix privately, and publish an update with credit to you (unless you prefer to stay anonymous).
 
 ---
 
-## 4. Security Best Practices for Adopters
+## 4. Good Practices for Site Owners
 
-If you are running the Academy theme on your own domain or university server:
-* Keep your GitHub Actions dependencies and runner versions updated.
-* Ensure user-submitted inputs in course schedules, publication abstracts, or network links do not contain unescaped HTML/scripts.
-* Host your site over HTTPS with an active Content Security Policy (CSP).
+- Keep GitHub Actions workflows and gem dependencies updated.
+- Never store passwords, API keys, or private tokens inside `_config.yml` or `_data/person.yml`.
+- Serve your site over HTTPS.
