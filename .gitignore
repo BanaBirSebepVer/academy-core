@@ -11,3 +11,4 @@ __pycache__/
 *.pyc
 _config-local.yml
 public_html/
+Gemfile.lock
