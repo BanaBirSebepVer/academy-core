@@ -1,6 +1,19 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+require "open3"
+
 script = File.expand_path("../scripts/sync_data.py", __dir__)
 ENV["ACADEMY_SITE_ROOT"] ||= Dir.pwd
-exec("python3", script, *ARGV)
+
+search_dirs = (ENV.fetch("PATH", "").split(File::PATH_SEPARATOR) + ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]).uniq
+python_bin = search_dirs.lazy.map { |d| File.join(d, "python3") }.find do |bin|
+  next false unless File.file?(bin) && File.executable?(bin)
+
+  _out, status = Open3.capture2(bin, "-c", "import yaml", err: File::NULL)
+  status.success?
+rescue StandardError
+  false
+end || "python3"
+
+exec(python_bin, script, *ARGV)

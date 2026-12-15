@@ -1,6 +1,35 @@
 # English Localization Dictionary (en.yml)
 # Note: Navigation links and page URLs are dynamically discovered from pages/en/
 
+publication_types:
+  journal-article: "Article"
+  book: "Book"
+  edited-book: "Edited Book"
+  book-chapter: "Book Chapter"
+  conference-paper: "Conference Paper"
+  conference-abstract: "Conference Abstract"
+  conference-poster: "Conference Poster"
+  proceedings-article: "Conference Paper"
+  dissertation-thesis: "Thesis"
+  dissertation: "Thesis"
+  supervised-student-publication: "Thesis"
+  report: "Report"
+  working-paper: "Working Paper"
+  preprint: "Preprint"
+  posted-content: "Preprint"
+  book-review: "Book Review"
+  review: "Review"
+  magazine-article: "Magazine Article"
+  newspaper-article: "Newspaper Article"
+  encyclopedia-entry: "Encyclopedia Entry"
+  dictionary-entry: "Dictionary Entry"
+  dataset: "Dataset"
+  software: "Software"
+  patent: "Patent"
+  translation: "Translation"
+  online-resource: "Online Resource"
+  other: "Other"
+
 cv:
   education: "Education"
   awards: "Honors & Fellowships"

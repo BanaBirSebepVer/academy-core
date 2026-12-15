@@ -1,6 +1,35 @@
 # Turkish Localization Dictionary (tr.yml)
 # Note: Navigation links and page URLs are dynamically discovered from pages/tr/
 
+publication_types:
+  journal-article: "Makale"
+  book: "Kitap"
+  edited-book: "Editörlü Kitap"
+  book-chapter: "Kitap Bölümü"
+  conference-paper: "Bildiri"
+  conference-abstract: "Bildiri Özeti"
+  conference-poster: "Poster Sunumu"
+  proceedings-article: "Bildiri"
+  dissertation-thesis: "Tez"
+  dissertation: "Tez"
+  supervised-student-publication: "Tez"
+  report: "Rapor"
+  working-paper: "Çalışma Tebliği"
+  preprint: "Ön Baskı"
+  posted-content: "Ön Baskı"
+  book-review: "Kitap İncelemesi"
+  review: "İnceleme"
+  magazine-article: "Dergi Yazısı"
+  newspaper-article: "Gazete Yazısı"
+  encyclopedia-entry: "Ansiklopedi Maddesi"
+  dictionary-entry: "Sözlük Maddesi"
+  dataset: "Veri Seti"
+  software: "Yazılım"
+  patent: "Patent"
+  translation: "Çeviri"
+  online-resource: "Çevrimiçi Kaynak"
+  other: "Diğer"
+
 cv:
   education: "Eğitim"
   awards: "Ödüller ve Burslar"

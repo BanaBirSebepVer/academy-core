@@ -1,0 +1,62 @@
+# ==============================================================================
+# Academy Publication Metadata Schema (APA 7th Grouped Template)
+# Single Source of Truth for publication front-matter keys and default values.
+# Add new keys under any section below to expose them automatically in `academy-sync`.
+# ==============================================================================
+
+# Core Metadata
+ref: ""
+lang: ""
+layout: "publication/single"
+scraped_by: ""
+scraped_orcid: ""
+title: ""
+publication_type: ""
+type_label: ""
+type_url: ""
+entryType: ""
+
+# Authors & Contributors
+author: ""
+authors: []
+editors: ""
+
+# Source Details (Journal, Book, Conference, Thesis)
+journal: ""
+volume: ""
+issue: ""
+article_number: ""
+issn: ""
+book_title: ""
+edition: ""
+isbn: ""
+conference_name: ""
+conference_location: ""
+conference_date: ""
+degree: ""
+institution: ""
+faculty: ""
+department: ""
+advisor: ""
+
+# Publication & Pagination
+year: ""
+date: ""
+publisher: ""
+publisher_place: ""
+pages: ""
+
+# Identifiers & Online Access
+doi: ""
+link: ""
+pdf: ""
+
+# Keywords
+keywords: []
+
+# Visual & Sorting
+image: ""
+image_srcset: ""
+image_width: ""
+image_height: ""
+order: ""
