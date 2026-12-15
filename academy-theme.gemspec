@@ -33,7 +33,7 @@ Gem::Specification.new do |spec|
     assets/css/**/*
     assets/js/**/*
     assets/images/default-avatar.svg
-    assets/images/publication-bg.jpg
+    assets/images/publication-bg.webp
     assets/images/apple-touch-icon.png
     assets/images/favicon.ico
     assets/images/favicon.png
