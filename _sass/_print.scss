@@ -305,6 +305,69 @@
       }
     }
 
+    // Grouped Publications on CV
+    .publication-type-group {
+      margin-bottom: 0.8rem;
+
+      .publication-type-title {
+        font-size: 11pt !important;
+        font-weight: bold !important;
+        border-bottom: none !important;
+        margin: 0.4rem 0 0.3rem 0 !important;
+        padding: 0 !important;
+      }
+
+      li.dates {
+        margin-bottom: 0.5rem;
+
+        > .year-label {
+          float: right !important;
+          width: auto !important;
+          padding: 0 !important;
+          background: none !important;
+          color: #000 !important;
+          box-shadow: none !important;
+          font-weight: bold !important;
+          font-size: 10pt !important;
+          text-align: right !important;
+        }
+
+        > ul.publication-items {
+          margin: 0 70px 0 0 !important;
+          padding: 0 !important;
+          list-style: none !important;
+
+          > li.publication-item {
+            margin-bottom: 0.45rem !important;
+            padding-bottom: 0 !important;
+            border-bottom: none !important;
+          }
+        }
+
+        .pub-thumb,
+        .publinks {
+          display: none !important;
+        }
+
+        .pubtitle {
+          font-size: 10.5pt !important;
+          font-weight: bold !important;
+          margin: 0 0 1px 0 !important;
+        }
+
+        .pubauthor {
+          font-size: 10pt !important;
+          margin-bottom: 1px !important;
+        }
+
+        .pubcite {
+          font-size: 10pt !important;
+          font-style: italic !important;
+          margin-bottom: 0 !important;
+        }
+      }
+    }
+
     // Publications on CV
     .fac-publications {
       margin-bottom: 0.6rem;

@@ -417,13 +417,33 @@ layout: default
   {% endif %}
 
   <!-- 4. Publications -->
+  {% assign pub_lang = page.lang | default: current_lang | default: site.default_lang %}
+  {% assign pub_lang_slash = "/" | append: pub_lang | append: "/" %}
+  {% assign active_locale = site.data.locales[pub_lang] | default: locale %}
+  {% assign pub_types_map = active_locale.publication_types %}
   {% assign pubs = "" | split: "" %}
   {% for item in site.publications %}
+    {% assign item_lang = item.lang | default: "" | strip %}
     {% assign match = false %}
-    {% if item.lang == current_lang or item.path contains lang_slash %}
+    {% if item_lang != "" %}
+      {% if item_lang == pub_lang %}
+        {% assign match = true %}
+      {% endif %}
+    {% elsif item.path contains pub_lang_slash %}
       {% assign match = true %}
-    {% elsif current_lang == site.default_lang %}
-      {% unless item.path contains "/en/" or item.lang == "en" %}
+    {% elsif pub_lang == site.default_lang %}
+      {% assign belongs_to_other = false %}
+      {% if site.languages %}
+        {% for cfg_lang in site.languages %}
+          {% if cfg_lang != pub_lang %}
+            {% assign other_slash = "/" | append: cfg_lang | append: "/" %}
+            {% if item.path contains other_slash %}
+              {% assign belongs_to_other = true %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      {% unless belongs_to_other %}
         {% assign match = true %}
       {% endunless %}
     {% endif %}
@@ -431,49 +451,251 @@ layout: default
       {% assign pubs = pubs | push: item %}
     {% endif %}
   {% endfor %}
-  {% assign pubs = pubs | sort: "order" %}
 
   {% if pubs.size > 0 %}
+  {% assign pub_resolved_types = "" | split: "" %}
+  {% assign pub_resolved_years = "" | split: "" %}
+  {% assign pub_sort_tokens = "" | split: "" %}
+  {% assign seen_type_labels = "" | split: "" %}
+  {% assign type_group_sort_entries = "" | split: "" %}
+
+  {% for pub in pubs %}
+    {% assign raw_pt = pub.publication_type | default: pub.type_label | default: "" | strip %}
+    {% assign norm_pt = raw_pt | downcase | replace: "_", "-" | replace: " ", "-" %}
+    {% assign raw_pt_down = raw_pt | downcase %}
+    {% assign resolved_type_label = "" %}
+
+    {% if raw_pt != "" and pub_types_map %}
+      {% for pair in pub_types_map %}
+        {% assign pt_key = pair[0] | strip | downcase %}
+        {% assign pt_val = pair[1] | strip %}
+        {% assign pt_val_down = pt_val | downcase %}
+        {% if pt_key == norm_pt or pt_val_down == raw_pt_down %}
+          {% assign resolved_type_label = pt_val %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      {% if resolved_type_label == "" and site.data.locales %}
+        {% assign matched_cross_key = "" %}
+        {% for loc_entry in site.data.locales %}
+          {% assign other_pt_map = loc_entry[1].publication_types %}
+          {% if other_pt_map %}
+            {% for opair in other_pt_map %}
+              {% assign oval_down = opair[1] | strip | downcase %}
+              {% if oval_down == raw_pt_down %}
+                {% assign matched_cross_key = opair[0] | strip %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% if matched_cross_key != "" %}{% break %}{% endif %}
+        {% endfor %}
+        {% if matched_cross_key != "" and pub_types_map[matched_cross_key] %}
+          {% assign resolved_type_label = pub_types_map[matched_cross_key] | strip %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+
+    {% if resolved_type_label == "" and raw_pt != "" %}
+      {% assign resolved_type_label = raw_pt %}
+    {% endif %}
+
+    {% if resolved_type_label == "" and pub_types_map %}
+      {% assign et_norm = pub.entryType | default: "" | strip | downcase %}
+      {% assign mapped_slug = "" %}
+      {% case et_norm %}
+        {% when "article" %}{% assign mapped_slug = "journal-article" %}
+        {% when "inproceedings" or "conference" %}{% assign mapped_slug = "conference-paper" %}
+        {% when "incollection" or "inbook" %}{% assign mapped_slug = "book-chapter" %}
+        {% when "book" %}{% assign mapped_slug = "book" %}
+        {% when "phdthesis" or "mastersthesis" %}{% assign mapped_slug = "dissertation-thesis" %}
+        {% when "techreport" %}{% assign mapped_slug = "report" %}
+        {% when "preprint" %}{% assign mapped_slug = "preprint" %}
+      {% endcase %}
+      {% if mapped_slug != "" and pub_types_map[mapped_slug] %}
+        {% assign resolved_type_label = pub_types_map[mapped_slug] | strip %}
+      {% elsif pub_types_map["other"] %}
+        {% assign resolved_type_label = pub_types_map["other"] | strip %}
+      {% endif %}
+    {% endif %}
+
+    {% if resolved_type_label == "" %}
+      {% assign resolved_type_label = active_locale.cv.other | strip %}
+    {% endif %}
+
+    {% assign canonical_rank = 19000 %}
+    {% if pub_types_map %}
+      {% assign r_idx = 10000 %}
+      {% for pair in pub_types_map %}
+        {% assign r_idx = r_idx | plus: 1 %}
+        {% assign pval = pair[1] | strip %}
+        {% if pval == resolved_type_label %}
+          {% assign canonical_rank = r_idx %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% unless seen_type_labels contains resolved_type_label %}
+      {% assign seen_type_labels = seen_type_labels | push: resolved_type_label %}
+      {% assign tg_entry = canonical_rank | append: ":::_:::" | append: resolved_type_label %}
+      {% assign type_group_sort_entries = type_group_sort_entries | push: tg_entry %}
+    {% endunless %}
+
+    {% assign p_year = pub.year | append: "" | strip %}
+    {% if p_year == "" and pub.date %}
+      {% assign p_year = pub.date | date: "%Y" | strip %}
+    {% endif %}
+
+    {% assign p_order_raw = pub.order | append: "" | strip %}
+    {% if p_order_raw != "" %}
+      {% assign p_order_num = p_order_raw | plus: 100000 %}
+      {% assign p_sort_tok = "0_" | append: p_order_num %}
+    {% else %}
+      {% assign p_ymd = pub.date | date: "%Y%m%d" | default: "00000000" | plus: 0 %}
+      {% assign inv_ymd = 99999999 | minus: p_ymd %}
+      {% assign p_sort_tok = "1_" | append: inv_ymd %}
+    {% endif %}
+
+    {% assign pub_resolved_types = pub_resolved_types | push: resolved_type_label %}
+    {% assign pub_resolved_years = pub_resolved_years | push: p_year %}
+    {% assign pub_sort_tokens = pub_sort_tokens | push: p_sort_tok %}
+  {% endfor %}
+
+  {% assign sorted_type_entries = type_group_sort_entries | sort %}
+
   <section class="cv-section">
     <div class="container-fluid">
       <div class="row">
         <div class="col-sm-3 col-md-3">
-          <h2 class="cv-section-title">{{ locale.cv.publications }}</h2>
+          <h2 class="cv-section-title">{{ active_locale.cv.publications }}</h2>
         </div>
         <div class="col-sm-6 col-md-6">
-          {% for pub in pubs %}
-          <div class="fac-publications">
-            <h2>{{ pub.publication_type }}</h2>
-            <div class="pitems">
-              <div class="item">
-                <div class="pubmain {% if pub.image %}pub-has-thumbnail{% endif %}">
-                  {% if pub.image %}
-                  <div class="pub-thumb">
-                    <img src="{{ pub.image | relative_url }}" alt="{{ pub.title }}" class="attachment-medium size-medium wp-post-image" />
-                  </div>
-                  {% endif %}
-                  <div class="pub-contents">
-                    <h4 class="pubtitle"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h4>
-                    <div class="pubcontents">
-                      {% if pub.type_label %}
-                      <a href="{{ pub.type_url | default: '#' }}"><span class="label label-warning">{{ pub.type_label }}</span></a>
-                      {% endif %}
-                      {% if pub.author %}
-                      <div class="pubauthor">{{ pub.author }}</div>
-                      {% endif %}
-                      {% if pub.citation %}
-                      <div class="pubcite">{{ pub.citation }}</div>
-                      {% endif %}
-                      {% if pub.year %}
-                      <div class="pubyear">{{ locale.cv.pub_year }}: {{ pub.year }}</div>
-                      {% endif %}
-                    </div>
-                  </div>
-                  <div class="clearfix"></div>
-                </div>
-              </div>
+          {% for tg_entry in sorted_type_entries %}
+            {% assign tg_parts = tg_entry | split: ":::_:::" %}
+            {% assign resolved_type_label = tg_parts[1] %}
+
+            {% assign type_years = "" | split: "" %}
+            {% assign type_item_tokens = "" | split: "" %}
+            {% for pub in pubs %}
+              {% assign p_idx = forloop.index0 %}
+              {% if pub_resolved_types[p_idx] == resolved_type_label %}
+                {% assign yr_val = pub_resolved_years[p_idx] %}
+                {% unless type_years contains yr_val %}
+                  {% assign type_years = type_years | push: yr_val %}
+                {% endunless %}
+                {% assign item_tok = pub_sort_tokens[p_idx] | append: ":::_:::" | append: p_idx %}
+                {% assign type_item_tokens = type_item_tokens | push: item_tok %}
+              {% endif %}
+            {% endfor %}
+            {% assign sorted_years = type_years | sort | reverse %}
+            {% assign sorted_type_items = type_item_tokens | sort %}
+
+            <div class="publication-type-group">
+              <h3 class="publication-type-title">{{ resolved_type_label }}</h3>
+              <ul class="ul-dates">
+                {% for yr_name in sorted_years %}
+                  <li class="dates">
+                    <span class="year-label">{% if yr_name != "" %}{{ yr_name }}{% else %}&mdash;{% endif %}</span>
+                    <ul class="publication-items">
+                      {% for item_tok in sorted_type_items %}
+                        {% assign tok_parts = item_tok | split: ":::_:::" %}
+                        {% assign p_idx = tok_parts[1] | plus: 0 %}
+                        {% if pub_resolved_years[p_idx] == yr_name %}
+                          {% assign pub = pubs[p_idx] %}
+                          {% assign pub_img = pub.image | default: "" | strip %}
+                          {% assign pub_authors_str = pub.author | default: "" | strip %}
+                          {% if pub_authors_str == "" and pub.authors and pub.authors.size > 0 %}
+                            {% assign pub_authors_str = pub.authors | join: ", " | strip %}
+                          {% endif %}
+
+                          {% assign pub_cite = pub.citation | default: "" | strip %}
+                          {% if pub_cite == "" %}
+                            {% assign venue_parts = "" | split: "" %}
+                            {% assign p_journal = pub.journal | default: "" | strip %}
+                            {% assign p_book = pub.book_title | default: "" | strip %}
+                            {% assign p_conf = pub.conference_name | default: "" | strip %}
+                            {% assign p_deg = pub.degree | default: "" | strip %}
+                            {% assign p_inst = pub.institution | default: "" | strip %}
+                            {% assign p_pub = pub.publisher | default: "" | strip %}
+                            {% assign p_vol = pub.volume | default: "" | strip %}
+                            {% assign p_iss = pub.issue | default: "" | strip %}
+                            {% assign p_pages = pub.pages | default: "" | strip %}
+
+                            {% if p_journal != "" %}
+                              {% assign j_line = p_journal %}
+                              {% if p_vol != "" %}
+                                {% assign j_line = j_line | append: ", " | append: p_vol %}
+                                {% if p_iss != "" %}
+                                  {% assign j_line = j_line | append: "(" | append: p_iss | append: ")" %}
+                                {% endif %}
+                              {% endif %}
+                              {% assign venue_parts = venue_parts | push: j_line %}
+                            {% elsif p_book != "" %}
+                              {% assign venue_parts = venue_parts | push: p_book %}
+                            {% elsif p_conf != "" %}
+                              {% assign venue_parts = venue_parts | push: p_conf %}
+                            {% elsif p_deg != "" %}
+                              {% assign venue_parts = venue_parts | push: p_deg %}
+                            {% endif %}
+
+                            {% if p_inst != "" %}
+                              {% assign venue_parts = venue_parts | push: p_inst %}
+                            {% endif %}
+                            {% if p_pub != "" %}
+                              {% assign venue_parts = venue_parts | push: p_pub %}
+                            {% endif %}
+                            {% if p_pages != "" %}
+                              {% assign venue_parts = venue_parts | push: p_pages %}
+                            {% endif %}
+                            {% assign pub_cite = venue_parts | join: ", " %}
+                          {% endif %}
+
+                          {% assign p_doi = pub.doi | default: "" | strip | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "https://dx.doi.org/" | remove: "http://dx.doi.org/" | strip %}
+                          {% assign p_pdf = pub.pdf | default: "" | strip %}
+                          {% assign p_link = pub.link | default: "" | strip %}
+
+                          <li class="publication-item{% if pub_img != '' %} pub-has-thumbnail{% endif %}">
+                            {% if pub_img != "" %}
+                              <div class="pub-thumb">
+                                <img src="{{ pub_img | relative_url }}" alt="{{ pub.title }}" class="attachment-medium size-medium wp-post-image" />
+                              </div>
+                            {% endif %}
+                            <div class="pub-contents">
+                              <h4 class="pubtitle"><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h4>
+                              {% if pub_authors_str != "" %}
+                                <div class="pubauthor">{{ pub_authors_str }}</div>
+                              {% endif %}
+                              {% if pub_cite != "" %}
+                                <div class="pubcite">{{ pub_cite }}</div>
+                              {% endif %}
+                              {% if p_doi != "" or p_pdf != "" or p_link != "" %}
+                                <div class="publinks">
+                                  {% if p_doi != "" %}
+                                    <a href="https://doi.org/{{ p_doi }}" class="pub-link pub-doi-link" target="_blank" rel="noopener noreferrer">{% if active_locale.ui.doi %}{{ active_locale.ui.doi }}: {% endif %}{{ p_doi }}</a>
+                                  {% endif %}
+                                  {% if p_pdf != "" %}
+                                    {% assign pdf_href = p_pdf %}
+                                    {% unless p_pdf contains "://" %}
+                                      {% assign pdf_href = p_pdf | relative_url %}
+                                    {% endunless %}
+                                    <a href="{{ pdf_href }}" class="pub-link pub-pdf-link" target="_blank" rel="noopener noreferrer">{{ active_locale.ui.download_pdf }}</a>
+                                  {% endif %}
+                                  {% if p_link != "" and p_doi == "" %}
+                                    <a href="{{ p_link }}" class="pub-link pub-ext-link" target="_blank" rel="noopener noreferrer">{{ active_locale.ui.view_online }}</a>
+                                  {% endif %}
+                                </div>
+                              {% endif %}
+                            </div>
+                          </li>
+                        {% endif %}
+                      {% endfor %}
+                    </ul>
+                  </li>
+                {% endfor %}
+              </ul>
             </div>
-          </div>
           {% endfor %}
         </div>
         <div class="col-sm-3 col-md-3"></div>
