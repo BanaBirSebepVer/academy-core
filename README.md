@@ -99,7 +99,8 @@ profiles:
 
 ## Documentation
 
-- [TUTORIAL.md](TUTORIAL.md) — Step-by-step guide for academicians (no coding required)
+- [TUTORIAL.md](TUTORIAL.md) — Step-by-step guide for academicians in English (zero coding required)
+- [TUTORIAL.tr.md](TUTORIAL.tr.md) — Akademisyenler için adım adım Türkçe kurulum ve yönetim rehberi
 - [ARCHITECTURE.md](ARCHITECTURE.md) — How the gem, hooks, and folders work together
 - [CONTRIBUTING.md](CONTRIBUTING.md) — How to contribute code, fixes, or translations
 - [SUPPORT.md](SUPPORT.md) — Common fixes and where to ask for help

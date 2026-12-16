@@ -192,6 +192,7 @@ exclude:
   - SUPPORT.md
   - SECURITY.md
   - TUTORIAL.md
+  - TUTORIAL.tr.md
   - LICENSE
   - TASK.md
   - lib/
