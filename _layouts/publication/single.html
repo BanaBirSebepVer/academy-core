@@ -343,6 +343,9 @@ layout: default
                 </a>
                 <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-default" title="Facebook">
                   {% include icon.html name="facebook" %}
+                <a href="https://api.whatsapp.com/send?text={{ page.title | url_encode }}%20{{ page.url | absolute_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-default" title="WhatsApp">
+                  {% include icon.html name="whatsapp" %}
+                </a>
                 </a>
               </div>
             </div>
