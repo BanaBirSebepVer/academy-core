@@ -10,7 +10,7 @@ encoding: utf-8
 github_repo: "https://github.com/BanaBirSebepVer/Academy"
 client_repo: "https://github.com/BanaBirSebepVer/Academy"
 core_repo: "https://github.com/BanaBirSebepVer/academy-core"
-google_analytics: ""
+# google_analytics: "" // This information moved into person.yml file
 default_lang: "tr"
 languages: ["tr", "en"]
 
